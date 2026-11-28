@@ -1,0 +1,40 @@
+name: Deploy Accom dashboard to Contabo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: accom-contabo-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Configure existing restricted SSH access
+        shell: bash
+        env:
+          DEPLOY_KEY: ${{ secrets.ACCOM_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.ACCOM_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS"
+          install -d -m 700 "$HOME/.ssh"
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/accom_deploy_key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/accom_deploy_key" "$HOME/.ssh/known_hosts"
+
+      - name: Deploy and verify dashboard code
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh -T -i "$HOME/.ssh/accom_deploy_key" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+            deploy@91.90.83.21 deploy-accom-dashboard | tee /tmp/dashboard-release.log
+          grep -E '^SUCCESS: dashboard release [a-f0-9]{40}, database revision ' /tmp/dashboard-release.log
