@@ -2,6 +2,10 @@ name: Deploy Accom dashboard to Contabo
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/ops/accom-dashboard-release.txt'
 
 permissions:
   contents: read
@@ -15,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Configure existing restricted SSH access
         shell: bash
         env:
@@ -38,3 +45,8 @@ jobs:
             -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
             deploy@91.90.83.21 deploy-accom-dashboard | tee /tmp/dashboard-release.log
           grep -E '^SUCCESS: dashboard release [a-f0-9]{40}, database revision ' /tmp/dashboard-release.log
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            expected=$(cat .github/ops/accom-dashboard-release.txt)
+            [[ "$expected" =~ ^[a-f0-9]{40}$ ]]
+            grep -F "SUCCESS: dashboard release $expected, database revision " /tmp/dashboard-release.log
+          fi
