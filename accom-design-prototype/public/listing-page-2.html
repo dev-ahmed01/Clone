@@ -3240,6 +3240,7 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 @media(min-width:901px) and (max-height:520px){html body .cta-aside .cta-sticky{position:static!important}}
 </style>
 <link rel="stylesheet" href="responsive.css?v=1">
+<link rel="stylesheet" href="assets/accom-glass-navigation.css?v=20261129-nav">
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to listing details</a>
@@ -3267,10 +3268,10 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 <symbol id="spark" viewbox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1Z"></path></symbol>
 <symbol id="star" viewbox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"></path></symbol>
 </svg>
-<header class="site-header" id="top"><div class="header-inner">
+<header class="site-header ae-glass-header" id="top"><div class="header-inner">
 <a class="logo" href="/" aria-label="Accom by Emlen home"><span class="logo-mark"><i></i></span><span class="logo-name">accom<small>BY EMLEN</small></span></a>
-<nav aria-label="Top navigation" class="header-links"><a class="ae-site-home" href="/">Home</a><a class="ae-site-listings" href="listing-archive.html">Listings</a><a href="#rooms">Explore rooms</a><a href="#amenities">Amenities</a><a href="#location">Location</a></nav>
-<div class="header-actions"><button aria-label="Save property" aria-pressed="false" class="icon-button save-toggle" type="button"><svg><use href="#heart"></use></svg></button><button class="header-contact" data-enquire="" type="button">Get help <svg><use href="#arrow"></use></svg></button></div>
+<nav aria-label="Top navigation" class="header-links" id="aeHeaderLinks"><a class="ae-site-home" href="/">Home</a><a class="ae-site-listings" href="listing-archive.html">Listings</a><a href="#rooms">Explore rooms</a><a href="#amenities">Amenities</a><a href="#location">Location</a></nav>
+<div class="header-actions"><button aria-label="Save property" aria-pressed="false" class="icon-button save-toggle" type="button"><svg><use href="#heart"></use></svg></button><button class="header-contact" data-enquire="" type="button">Get help <svg><use href="#arrow"></use></svg></button><button type="button" class="ae-header-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="aeHeaderLinks"><span></span><span></span><span></span></button></div>
 </div></header>
 <nav aria-label="Jump to listing sections" class="section-nav listing-wide-nav ae-nav-ready" id="scrollNav">
  <div class="section-nav-track" id="navTrack">
@@ -4460,4 +4461,5 @@ if(orderedOverview){
  window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule();
 })();
 </script>
+<script src="assets/accom-glass-navigation.js?v=20261129-nav" defer></script>
 </body></html>
