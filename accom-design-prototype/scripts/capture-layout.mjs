@@ -64,7 +64,7 @@ try {
    await page.waitForTimeout(500);
    const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect(),col=document.querySelector('.content-column').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-header.bottom,bottomGap:innerHeight-r.bottom,navRight:nav.right,navLeft:nav.left,colRight:col.right,colLeft:col.left,railLeft:r.left};});
    assert.equal(geometry.position,'sticky',label+': rail lost sticky position');
-   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&geometry.bottomGap>=Number.parseFloat(padding.edge)-3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
+   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&Math.abs(geometry.bottomGap-Number.parseFloat(padding.edge))<3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.navRight-geometry.colRight)<2&&Math.abs(geometry.navLeft-geometry.colLeft)<2&&geometry.navRight<geometry.railLeft,label+': nav overlaps rail '+JSON.stringify(geometry));
    assert.equal(await rail.locator('.rail-title').textContent(),'Starting from');
    assert.equal(padding.top,height<=550?'12px':height<=700?'16px':'20px');
