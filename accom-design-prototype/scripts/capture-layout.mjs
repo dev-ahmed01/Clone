@@ -7,7 +7,7 @@ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-
 const base='http://127.0.0.1:4173';
 const results=[];
 try {
- for(const [label,width,height] of [['wide',1920,1080],['desktop-large',1536,864],['desktop',1440,900],['laptop',1280,800],['tablet-wide',1024,768],['tablet',768,1024],['mobile-large',430,932],['mobile',390,844],['small-mobile',360,800]]){
+ for(const [label,width,height] of [['wide',1920,1080],['desktop-large',1536,864],['desktop',1440,900],['laptop',1280,800],['short-desktop',1366,600],['very-short-desktop',1280,480],['tablet-wide',1024,768],['tablet',768,1024],['mobile-large',430,932],['mobile',390,844],['small-mobile',360,800]]){
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const response=await page.goto(base+'/listing-page-2.html',{waitUntil:'domcontentloaded'});
@@ -57,7 +57,18 @@ try {
    await page.waitForFunction(()=>document.querySelector('#scrollNav').classList.contains('shown'));
    await page.waitForTimeout(500);
    const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-nav.bottom,bottomGap:innerHeight-r.bottom};});
-   if(geometry.position==='sticky'){assert.ok(Math.abs(geometry.topGap-24)<3&&Math.abs(geometry.bottomGap-24)<3,label+': unequal sticky edge clearance '+JSON.stringify(geometry));}
+   assert.equal(geometry.position,'sticky',label+': rail lost sticky position');
+   assert.ok(Math.abs(geometry.topGap-24)<3&&geometry.bottomGap>=21,label+': bad sticky edge clearance '+JSON.stringify(geometry));
+   assert.equal(await rail.locator('.rail-title').textContent(),'Starting from');
+   assert.equal(padding.top,'20px');assert.equal(padding.bottom,'20px');
+   const oldY=(await rail.boundingBox()).y;
+   await page.evaluate(()=>window.scrollBy({top:400,behavior:'instant'}));
+   await page.waitForTimeout(200);
+   assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
+   const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
+   assert.equal(scrollable.overflow,'auto');
+   if(scrollable.scroll>scrollable.client+2){await rail.evaluate(el=>el.scrollTop=el.scrollHeight);assert.ok(await rail.evaluate(el=>el.scrollTop>0));await rail.evaluate(el=>el.scrollTop=0);}
+
    await page.screenshot({path:new URL('client-rail-spacing-'+label+'.png',output).pathname});
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   }
@@ -88,6 +99,11 @@ try {
   const offers=page.locator('#offers.ae-offers-ticket'),more=offers.locator('#aeOffersMore');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
   assert.equal(await offers.locator('.ae-ticket-saving').count(),0);
+  assert.equal(await offers.locator('.offers-terms-note').count(),0);
+  const iconChecks=await offers.locator('.ae-ticket-icon svg').evaluateAll(icons=>icons.filter(el=>el.getBoundingClientRect().width>0).map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,path:el.querySelector('path').getTotalLength(),stroke:getComputedStyle(el).stroke,namespace:el.namespaceURI})));
+  assert.equal(iconChecks.length,3);
+  assert.ok(iconChecks.every(x=>x.width>0&&x.height>0&&x.path>0&&x.stroke!=='none'&&x.namespace==='http://www.w3.org/2000/svg'));
+
   const ticketSpacing=await offers.locator('.ae-ticket-offer').first().evaluate(el=>{const s=getComputedStyle(el);return {top:parseFloat(s.paddingTop),bottom:parseFloat(s.paddingBottom),minHeight:parseFloat(s.minHeight),height:el.getBoundingClientRect().height};});
   assert.equal(ticketSpacing.top,9);assert.equal(ticketSpacing.bottom,9);assert.equal(ticketSpacing.minHeight,44);
   if(width>=1440)assert.ok(ticketSpacing.height<=54,label+': offer row too tall');
