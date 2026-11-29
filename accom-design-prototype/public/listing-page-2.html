@@ -3243,6 +3243,7 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 <link rel="stylesheet" href="assets/accom-reading-offers.css?v=20261129-icons">
 <link rel="stylesheet" href="assets/accom-amenities-categories.css?v=20261129">
 <link rel="stylesheet" href="assets/accom-location-clean.css?v=20261129">
+<link rel="stylesheet" href="assets/accom-room-cards.css?v=20261129">
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to listing details</a>
@@ -3431,7 +3432,7 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 <section class="section section-rooms rooms-redesign" id="rooms" aria-labelledby="roomsTitle">
   <div class="rooms-wrap">
     <header class="rooms-heading">
-      <div><h2 id="roomsTitle">Find a room that fits.</h2></div>
+      <div><h2 id="roomsTitle">Find a <span>room that fits.</span></h2><p>Explore en suite rooms and studios to find the right space for you.</p></div>
     </header>
     <nav class="rooms-toolbar" aria-label="Room type categories">
       <div class="room-filter" role="group" aria-label="Filter rooms by type">
@@ -4077,10 +4078,11 @@ function renderRoomCard(room){
    <div class="room-media">${image}</div>
    <div class="room-details">
     <div class="room-title-line"><h3>${room.name}</h3></div>
+    <p class="room-description">${room.type==='studio'?'Your own space to study, cook and unwind.':'Your own bedroom and bathroom, with a shared kitchen.'}</p>
     <div class="room-facts" aria-label="Room features">
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM7 9h10M7 13h10"/></svg>${room.size}</span>
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V7m0 9h18v3M3 11h18v5H3zM7 11V8h10v3"/></svg>${room.bathroom}</span>
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V5h14v16M8 9h8M8 13h8M8 17h8"/></svg>${room.kitchen}</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${room.size}</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${room.bathroom}</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${room.kitchen}</span>
     </div>
     <div class="room-tenancy-row" aria-label="Tenancy information for ${room.name}">
     <div class="room-tenancy-dates" aria-label="Tenancy dates">
