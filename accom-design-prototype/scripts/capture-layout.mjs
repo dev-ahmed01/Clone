@@ -30,9 +30,13 @@ try {
    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
    assert.ok(await toggle.evaluate(el=>el===document.activeElement));
   }else assert.equal(await header.locator('.header-links a:visible').count(),5);
-  const save=header.locator('.save-toggle'),previous=await save.getAttribute('aria-pressed');
+  assert.equal(await header.locator('.save-toggle').count(),0,label+': save remains in navigation');
+  const railSave=page.locator('.cta-aside .rail-save-toggle');
+  assert.equal(await railSave.count(),1);
+  const save=await railSave.isVisible()?railSave:page.locator('#overview .save-toggle'),previous=await save.getAttribute('aria-pressed');
   await save.click();assert.notEqual(await save.getAttribute('aria-pressed'),previous);
   await save.click();assert.equal(await save.getAttribute('aria-pressed'),previous);
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await header.locator('.header-contact').click();
   await page.locator('#enquiryDialog').waitFor({state:'visible'});
   await page.keyboard.press('Escape');
@@ -74,6 +78,8 @@ try {
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
    const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
    assert.ok(railGaps.every(g=>g<=24&&g>=0),label+': excessive empty spacing '+JSON.stringify(railGaps));
+   assert.ok(railGaps[0]<=17&&railGaps[1]<=17,label+': top booking card spacing '+JSON.stringify(railGaps));
+   assert.ok(await railSave.evaluate(el=>{const b=el.getBoundingClientRect(),h=el.closest('.rail-property-head').getBoundingClientRect();return Math.abs((b.y+b.height/2)-(h.y+(h.height-parseFloat(getComputedStyle(el.closest('.rail-property-head')).paddingBottom))/2))<3}),label+': save not vertically aligned');
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
    assert.equal(scrollable.overflow,'visible');
    assert.ok(scrollable.scroll<=scrollable.client+2,label+': rail clips content');
