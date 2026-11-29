@@ -96,6 +96,25 @@ try {
   await drawer.waitFor({state:'hidden'});
   assert.ok(await opener.evaluate(el=>el===document.activeElement));
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  const amenityDrawer=page.locator('#amenitiesDialog');
+  assert.equal(await page.locator('#amenities [data-amx-open]').count(),3);
+  for(const [category,title,count,subcount] of [['special','Special Amenities',9,4],['bills','Bills Included',5,3],['common','Common Amenities',8,3]]){
+   const trigger=page.locator('#amenities [data-amx-open="'+category+'"]');
+   await trigger.click();
+   await amenityDrawer.waitFor({state:'visible'});
+   await page.waitForFunction(()=>{const r=document.querySelector('#amenitiesDialog').getBoundingClientRect();return Math.abs(r.right-innerWidth)<2&&Math.abs(r.top)<2;});
+   assert.equal(await amenityDrawer.locator('#amenitiesDialogTitle').textContent(),title);
+   assert.equal(await amenityDrawer.locator('[data-amx-category]:visible').count(),1);
+   assert.equal(await amenityDrawer.locator('[data-amx-category]:visible li').count(),count);
+   assert.equal(await amenityDrawer.locator('[data-amx-category]:visible h3').count(),subcount);
+   assert.ok(await amenityDrawer.evaluate(el=>Math.abs(el.getBoundingClientRect().height-innerHeight)<2));
+   if(width>550)assert.ok((await amenityDrawer.boundingBox()).x>0);
+   await page.screenshot({path:new URL('client-amenities-'+category+'-'+label+'.png',output).pathname});
+   if(category==='bills')await amenityDrawer.locator('[data-amx-close]').click();else await page.keyboard.press('Escape');
+   await amenityDrawer.waitFor({state:'hidden'});
+   assert.ok(await trigger.evaluate(el=>el===document.activeElement));
+  }
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const offers=page.locator('#offers.ae-offers-ticket'),more=offers.locator('#aeOffersMore');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
   assert.equal(await offers.locator('.ae-ticket-saving').count(),0);
