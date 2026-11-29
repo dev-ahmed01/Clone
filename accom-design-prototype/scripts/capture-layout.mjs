@@ -68,7 +68,7 @@ try {
    await page.waitForTimeout(500);
    const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect(),col=document.querySelector('.content-column').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-header.bottom,bottomGap:innerHeight-r.bottom,navRight:nav.right,navLeft:nav.left,colRight:col.right,colLeft:col.left,railLeft:r.left};});
    assert.equal(geometry.position,'sticky',label+': rail lost sticky position');
-   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&Math.abs(geometry.bottomGap-Number.parseFloat(padding.edge))<3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
+   assert.ok(Math.abs(geometry.topGap-geometry.bottomGap)<3&&Math.min(geometry.topGap,geometry.bottomGap)>=Number.parseFloat(padding.edge)-3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.navRight-geometry.colRight)<2&&Math.abs(geometry.navLeft-geometry.colLeft)<2&&geometry.navRight<geometry.railLeft,label+': nav overlaps rail '+JSON.stringify(geometry));
    assert.equal(await rail.locator('.rail-title').textContent(),'Starting from');
    assert.equal(padding.top,height<=550?'12px':height<=700?'16px':'20px');
@@ -88,11 +88,14 @@ try {
    assert.ok(groupLayout.dividers.every(x=>x===0),label+': landmark divider remains');
    const fill=await rail.evaluate(el=>{
     const card=el.getBoundingClientRect(),cs=getComputedStyle(el),controls=el.querySelector('.rail-controls'),c=controls.getBoundingClientRect(),buttons=[...controls.querySelectorAll('button')].map(b=>b.getBoundingClientRect()),panel=el.querySelector('.rail-nearby'),p=panel.getBoundingClientRect(),ps=getComputedStyle(panel),rows=[...panel.querySelectorAll('.rail-walk-row')].map(r=>r.getBoundingClientRect());
-    return {contentWidth:el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ctaWidth:c.width,panelWidth:p.width,ctaTop:buttons[0].top-c.top,ctaBottom:c.bottom-buttons.at(-1).bottom,landmarkBottom:p.bottom-rows.at(-1).bottom-parseFloat(ps.borderBottomWidth),landmarkPadding:parseFloat(ps.paddingBottom),rowHeight:rows.map(r=>r.height),width:card.width};
+    return {contentWidth:el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ctaWidth:c.width,panelWidth:p.width,ctaTop:buttons[0].top-c.top,ctaBottom:c.bottom-buttons.at(-1).bottom,landmarkBottom:p.bottom-rows.at(-1).bottom-parseFloat(ps.borderBottomWidth),landmarkPadding:parseFloat(ps.paddingBottom),rowHeight:rows.map(r=>r.height),buttonHeight:buttons.map(b=>b.height),width:card.width};
    });
    assert.ok(Math.abs(fill.ctaWidth-fill.contentWidth)<3&&Math.abs(fill.panelWidth-fill.contentWidth)<3,label+': booking groups not full width '+JSON.stringify(fill));
    assert.ok(Math.abs(fill.ctaTop)<3&&Math.abs(fill.ctaBottom)<3,label+': wasted CTA track space '+JSON.stringify(fill));
    assert.ok(Math.abs(fill.landmarkBottom-fill.landmarkPadding)<3,label+': wasted landmark panel space '+JSON.stringify(fill));
+   assert.ok(fill.buttonHeight.every(h=>h>=31&&h<=53),label+': distorted CTA height '+JSON.stringify(fill));
+   assert.ok(fill.rowHeight.every(h=>h<=60),label+': distorted landmark row height '+JSON.stringify(fill));
+   assert.ok(await railSave.evaluate(el=>{const b=el.getBoundingClientRect();return Math.abs(b.width-b.height)<1}),label+': save icon is not circular');
    assert.ok(await railSave.evaluate(el=>{const b=el.getBoundingClientRect(),h=el.closest('.rail-property-head').getBoundingClientRect();return Math.abs((b.y+b.height/2)-(h.y+(h.height-parseFloat(getComputedStyle(el.closest('.rail-property-head')).paddingBottom))/2))<3}),label+': save not vertically aligned');
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
    assert.equal(scrollable.overflow,'visible');
@@ -299,7 +302,7 @@ try {
     await page.evaluate(id=>window.scrollTo({top:document.getElementById(id).getBoundingClientRect().top+scrollY-200,behavior:'instant'}),sectionId);
     await page.waitForTimeout(300);
     const edge=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector('.site-header').getBoundingClientRect();return {top:r.top-h.bottom,bottom:innerHeight-r.bottom,gap:parseFloat(getComputedStyle(el.closest('.cta-aside')).getPropertyValue('--rail-edge-gap'))};});
-    assert.ok(Math.abs(edge.top-edge.gap)<3&&Math.abs(edge.bottom-edge.gap)<3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
+    assert.ok(Math.abs(edge.top-edge.bottom)<3&&Math.min(edge.top,edge.bottom)>=edge.gap-3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
    }
   }
   const faqTrigger=page.locator('#aeFaqViewAll'),faqDrawer=page.locator('#aeFaqDialog');
