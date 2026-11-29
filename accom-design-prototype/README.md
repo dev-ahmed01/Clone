@@ -8,7 +8,9 @@ A high-fidelity, student-first property-detail concept for iQ Kingston. It is de
 npm start
 ```
 
-Open **http://127.0.0.1:4173**.
+Open **http://127.0.0.1:4173/listing-page-2.html** for the approved property detail.
+
+`listing-page-2.html` is the sole maintained property-detail template. `listing.html` and `listing-page-3.html` are compatibility redirects only; they preserve query strings and fragments and contain no independent layout. The homepage, listing archive and login remain separate site routes.
 
 If Windows PowerShell blocks the `npm.ps1` shim, use `npm.cmd start` or `node server.mjs`.
 
