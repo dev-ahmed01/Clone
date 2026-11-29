@@ -74,6 +74,8 @@ try {
   await drawer.waitFor({state:'visible'});
   await page.waitForFunction(()=>document.querySelector('#aboutDetailsDialog').classList.contains('is-visible'));
   await page.waitForFunction(()=>{const r=document.querySelector('#aboutDetailsDialog').getBoundingClientRect();return Math.abs(r.right-innerWidth)<2&&Math.abs(r.top)<2;});
+  assert.equal(await drawer.locator('.about-detail-room-grid,.about-detail-chip-row,.about-detail-landmarks').count(),0,label+': drawer cards or pills remain');
+  assert.equal(await drawer.locator('.about-detail-section h3').count(),6);
   const drawerRect=await drawer.boundingBox();
   assert.ok(drawerRect.height>=height-2,label+': drawer not full height');
   if(width>550)assert.ok(drawerRect.x>0,label+': drawer not right aligned');
@@ -82,6 +84,21 @@ try {
   await page.keyboard.press('Escape');
   await drawer.waitFor({state:'hidden'});
   assert.ok(await opener.evaluate(el=>el===document.activeElement));
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  const offers=page.locator('#offers.ae-offers-ticket'),more=offers.locator('#aeOffersMore');
+  assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
+  await more.click();assert.equal(await more.getAttribute('aria-expanded'),'true');
+  assert.equal(await offers.locator('.ae-ticket-row:visible').count(),4);
+  for(const offer of await offers.locator('.ae-ticket-offer').all()){
+   const name=await offer.getAttribute('data-offer');
+   await offer.click();
+   const enquiry=page.locator('#enquiryDialog');
+   await enquiry.waitFor({state:'visible'});
+   assert.ok((await enquiry.locator('.modal-context').textContent()).includes(name));
+   await page.keyboard.press('Escape');await enquiry.waitFor({state:'hidden'});
+  }
+  await more.click();assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
+  await page.screenshot({path:new URL('client-offers-ticket-'+label+'.png',output).pathname});
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const gallery=page.locator('#weGalGrid .we-tile');
   await page.locator('#gDock button').first().waitFor({state:'visible'});
