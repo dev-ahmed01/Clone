@@ -59,9 +59,9 @@ html body dialog#aboutDetailsDialog .about-detail-hero>p:last-child{font:400 var
   box-sizing:border-box;display:flex!important;flex-direction:column;
   justify-content:flex-start!important;gap:14px!important;
   height:auto!important;min-height:0!important;
-  max-height:max(80px,var(--ae-rail-available,calc(100dvh - var(--ae-rail-top,108px) - var(--rail-edge-gap))))!important;
-  padding:var(--rail-card-padding)!important;overflow-y:auto!important;overflow-x:hidden!important;
-  overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;
+  max-height:none!important;
+  padding:var(--rail-card-padding)!important;overflow:visible!important;
+  scrollbar-width:none;
  }
  html body .site-container .cta-aside .booking-card.booking-card--compact>*{flex:0 0 auto;min-width:0}
  html body .site-container .cta-aside .booking-card--compact .rail-property-head{padding:0 0 12px!important}
@@ -70,4 +70,51 @@ html body dialog#aboutDetailsDialog .about-detail-hero>p:last-child{font:400 var
  html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:12px!important}
  html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{min-height:34px!important;padding:6px 0!important}
  html body .site-container .cta-aside .booking-card--compact:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+}
+
+/* Match the secondary navigation to the measured content column, not the viewport. */
+html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail]{
+ left:var(--ae-nav-left,32px)!important;width:var(--ae-nav-width,70vw)!important;
+ transform:none!important;box-sizing:border-box;
+}
+html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail]:not(.shown){transform:translateY(8px)!important}
+html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail] .section-nav-track{gap:0}
+html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail] .section-nav-track a{flex:1 0 auto;justify-content:center;padding-inline:clamp(6px,.65vw,11px);font-size:13px!important}
+@media(min-width:901px){
+ html body .site-container .cta-aside .booking-card.booking-card--compact{gap:12px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-property-name{font-size:clamp(26px,2.4vw,36px)!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-nearby-header{flex-wrap:wrap;gap:2px 6px;margin-bottom:4px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-walk-row{grid-template-columns:18px minmax(0,1fr) auto!important}
+}
+@media(min-width:901px) and (max-height:700px){
+ html body .site-container .layout > .cta-aside{--rail-card-padding:16px}
+ html body .site-container .cta-aside .booking-card.booking-card--compact{gap:10px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-property-head{padding-bottom:8px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-property-name{font-size:28px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > button,html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{min-height:38px!important;padding:7px 10px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:9px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{min-height:28px!important;padding:4px 0!important;font-size:12px!important}
+}
+@media(min-width:901px) and (max-height:550px){
+ html body .site-container .layout > .cta-aside{--rail-card-padding:12px;--rail-edge-gap:16px}
+ html body .site-container .cta-aside .booking-card.booking-card--compact{gap:7px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-property-head{padding-bottom:5px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-property-name{font-size:22px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-title{font-size:16px!important}
+ html body .site-container .cta-aside .booking-card--compact .price-line{margin-top:2px!important}
+ html body .site-container .cta-aside .booking-card.booking-card--compact .price-line #railPrice{font-size:22px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls{gap:5px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > button,html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{min-height:32px!important;padding:5px 8px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:7px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-nearby-header strong{font-size:16px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-nearby-header span{font-size:10px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{min-height:24px!important;padding:3px 0!important;gap:5px!important;font-size:11px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row>strong{font-size:11px!important}
+}
+/* If the viewport is exceptionally short, do not trap or clip content:
+   use the existing mobile enquiry bar and put the full card in normal flow. */
+@media(min-width:1200px) and (max-height:400px){
+ html body .site-container .cta-aside .cta-sticky{position:static!important}
+ html body .mobile-cta{display:flex!important;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;padding:8px 20px;justify-content:space-between;align-items:center}
+ html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail]{width:var(--ae-nav-width)!important}
 }
