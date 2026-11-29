@@ -89,6 +89,10 @@ try {
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
   await more.click();assert.equal(await more.getAttribute('aria-expanded'),'true');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),4);
+  assert.equal(await offers.locator('.ae-ticket-title,.ae-ticket-description').count(),0);
+  assert.deepEqual(await offers.locator('.ae-ticket-copy').allTextContents(),["Book any room and Accomm by Emlen will give assured Cashback of upto £100*","Book any room and Property will give assured Cashback of upto £0*","Increase benefit with friends & get additional Group Discount of £50*","AE students get internship opportunities to earn upto £500/month*"]);
+  assert.equal(await offers.locator('.ae-ticket-copy strong').count(),4);
+
   for(const offer of await offers.locator('.ae-ticket-offer').all()){
    const name=await offer.getAttribute('data-offer');
    await offer.click();

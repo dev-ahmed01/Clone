@@ -7,22 +7,22 @@ html body dialog#aboutDetailsDialog .about-detail-hero{border:0;padding-bottom:8
 html body dialog#aboutDetailsDialog .about-detail-footer{padding-top:16px;gap:20px}
 html body dialog#aboutDetailsDialog .about-detail-footer a{background:none!important;border:0!important;border-radius:0;padding:0;color:var(--ae-red,#ED2024)!important;min-height:44px;justify-content:flex-start}
 html body .content-column #offers.ae-offers-ticket{--ticket-bg:rgba(255,255,255,.64);--ticket-line:#e9e0d9;position:relative;padding:0!important;border:1px solid var(--ticket-line);border-radius:18px;background:var(--ticket-bg);box-shadow:none;overflow:visible;display:block;min-width:0}
-#offers.ae-offers-ticket .ae-ticket-header{position:relative;isolation:isolate;overflow:hidden;padding:22px 24px;border-bottom:1px dashed #d6c8bd;border-radius:18px 18px 0 0}
+#offers.ae-offers-ticket .ae-ticket-header{position:relative;isolation:isolate;overflow:visible;padding:20px 24px;border-bottom:1px dashed #d6c8bd;border-radius:18px 18px 0 0}
 #offers.ae-offers-ticket .ae-ticket-heading{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;position:relative;z-index:1}
 #offers.ae-offers-ticket #offers-heading{margin:0!important}
 #offers.ae-offers-ticket .ae-ticket-saving{display:inline-block;padding:7px 12px;border:1px dashed rgba(237,32,36,.32);border-radius:8px;background:linear-gradient(90deg,#fff0ee,transparent);color:#b70f19;font:400 13px/1.45 var(--font-body)}
-#offers.ae-offers-ticket .ae-ticket-watermark{position:absolute;right:0;top:-17px;width:90px;height:90px;color:var(--ae-red,#ED2024);opacity:.08;transform:rotate(-12deg);z-index:0;pointer-events:none}
+#offers.ae-offers-ticket .ae-ticket-watermark{position:absolute;right:0;top:0;width:76px;height:76px;color:var(--ae-red,#ED2024);opacity:.08;transform:none;z-index:0;pointer-events:none}
 #offers.ae-offers-ticket .ae-ticket-list{list-style:none;margin:0;padding:0;display:block}
 #offers.ae-offers-ticket .ae-ticket-row{margin:0;padding:0;border-bottom:1px solid var(--ticket-line)}
 #offers.ae-offers-ticket .ae-ticket-row[hidden]{display:none!important}
-#offers.ae-offers-ticket .ae-ticket-offer{display:flex;width:100%;align-items:center;gap:14px;text-align:left;border:0;background:transparent;padding:16px 24px;min-height:72px;color:var(--ae-ink,#101D33);cursor:pointer;transition:background .2s ease}
+#offers.ae-offers-ticket .ae-ticket-offer{display:flex;width:100%;align-items:center;gap:14px;text-align:left;border:0;background:transparent;padding:16px 24px;min-height:64px;color:var(--ae-ink,#101D33);cursor:pointer;transition:background .2s ease}
 #offers.ae-offers-ticket .ae-ticket-offer:hover{background:rgba(237,32,36,.04)}
 #offers.ae-offers-ticket .ae-ticket-icon{display:grid;place-items:center;flex:0 0 32px;color:var(--ae-red,#ED2024)}
 #offers.ae-offers-ticket .ae-ticket-icon svg{width:25px;height:25px;stroke:currentColor;fill:#fff0ee;stroke-width:1.7}
-#offers.ae-offers-ticket .ae-ticket-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
-#offers.ae-offers-ticket .ae-ticket-title{font:600 var(--ae-card-heading,21px)/1.25 var(--font-title);letter-spacing:-.025em}
-#offers.ae-offers-ticket .ae-ticket-description{font:400 var(--ae-body-size,14px)/1.5 var(--font-body);color:var(--ae-muted,#526079)}
-#offers.ae-offers-ticket .ae-ticket-description strong{color:var(--ae-ink,#101D33);font-weight:700}
+#offers.ae-offers-ticket .ae-ticket-copy{display:block;flex:1;min-width:0;font:400 var(--ae-subheading,16px)/1.55 var(--font-body);color:var(--ae-ink,#101D33);overflow-wrap:break-word}
+
+
+#offers.ae-offers-ticket .ae-ticket-copy strong{color:var(--ae-ink,#101D33);font-weight:700}
 #offers.ae-offers-ticket .ae-ticket-arrow{flex:0 0 20px;width:20px;height:20px;color:var(--ae-red,#ED2024);transition:transform .2s}
 #offers.ae-offers-ticket .ae-ticket-offer:hover .ae-ticket-arrow{transform:translateX(3px)}
 #offers.ae-offers-ticket .ae-ticket-footer{padding:4px 24px}
@@ -32,5 +32,17 @@ html body .content-column #offers.ae-offers-ticket{--ticket-bg:rgba(255,255,255,
 #offers.ae-offers-ticket .offers-terms-note{margin:0;padding:0 24px 14px;color:var(--ae-muted,#526079);font:400 11px/1.5 var(--font-body)}
 #offers.ae-offers-ticket button:focus-visible{outline:2px solid var(--ae-red,#ED2024);outline-offset:-3px}
 #offers.ae-offers-ticket::before,#offers.ae-offers-ticket::after{content:none!important}
-@media(max-width:550px){#offers.ae-offers-ticket .ae-ticket-header{padding:18px 16px}#offers.ae-offers-ticket .ae-ticket-offer{padding:14px 16px;gap:10px}#offers.ae-offers-ticket .ae-ticket-icon{flex-basis:24px}#offers.ae-offers-ticket .ae-ticket-title{font-size:18px}#offers.ae-offers-ticket .ae-ticket-footer{padding-inline:16px}#offers.ae-offers-ticket .offers-terms-note{padding-inline:16px}}
+@media(max-width:550px){#offers.ae-offers-ticket .ae-ticket-header{padding:18px 16px}#offers.ae-offers-ticket .ae-ticket-offer{padding:14px 16px;gap:10px}#offers.ae-offers-ticket .ae-ticket-icon{flex-basis:24px}#offers.ae-offers-ticket .ae-ticket-footer{padding-inline:16px}#offers.ae-offers-ticket .offers-terms-note{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){#offers.ae-offers-ticket *{transition:none!important}}
+
+/* Ticket perforation at the header seam, with the reference's inset side notches. */
+#offers.ae-offers-ticket .ae-ticket-header::before,#offers.ae-offers-ticket .ae-ticket-header::after{
+ content:"";position:absolute;bottom:-8px;width:15px;height:15px;background:var(--cream,#faf7f2);
+ transform:rotate(45deg);z-index:3;pointer-events:none;
+}
+#offers.ae-offers-ticket .ae-ticket-header::before{left:-9px;border-top:1px solid var(--ticket-line);border-right:1px solid var(--ticket-line)}
+#offers.ae-offers-ticket .ae-ticket-header::after{right:-9px;border-bottom:1px solid var(--ticket-line);border-left:1px solid var(--ticket-line)}
+#offers.ae-offers-ticket .ae-ticket-saving{border-right-color:transparent;background:linear-gradient(90deg,#fff0ee 0%,transparent 100%)}
+#offers.ae-offers-ticket .ae-ticket-icon svg{stroke:var(--ae-ink,#101D33);fill:#ffe4e3}
+#offers.ae-offers-ticket .ae-ticket-arrow{color:var(--ae-ink,#101D33)}
+@media(max-width:550px){#offers.ae-offers-ticket .ae-ticket-copy{font-size:14px;line-height:1.6}}
