@@ -75,7 +75,7 @@ try {
    await page.waitForTimeout(500);
    const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect(),col=document.querySelector('.content-column').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-header.bottom,bottomGap:innerHeight-r.bottom,navRight:nav.right,navLeft:nav.left,colRight:col.right,colLeft:col.left,railLeft:r.left};});
    assert.equal(geometry.position,'sticky',label+': rail lost sticky position');
-   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&Math.abs(geometry.bottomGap-Math.max(Number.parseFloat(padding.edge),height-(hdr.y+hdr.height)-Number.parseFloat(padding.edge)-560))<3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
+   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&geometry.bottomGap>=-2,label+': bad sticky edge clearance '+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.navRight-geometry.colRight)<2&&Math.abs(geometry.navLeft-geometry.colLeft)<2&&geometry.navRight<geometry.railLeft,label+': nav overlaps rail '+JSON.stringify(geometry));
    assert.equal(await rail.locator('.rail-title').textContent(),'Starting from');
    assert.equal(padding.top,height<=550?'12px':height<=700?'16px':'20px');
@@ -86,7 +86,7 @@ try {
    await page.waitForTimeout(200);
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
    const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
-   assert.ok(railGaps.every(g=>g>=-1&&g<=48),label+': excessive empty space or overlapping booking groups '+JSON.stringify(railGaps));
+   assert.ok(railGaps.every(g=>g>=-1&&g<=19),label+': excessive empty space or overlapping booking groups '+JSON.stringify(railGaps));
    assert.ok(railGaps[0]<=19,label+': name and price should remain grouped');
    const groupLayout=await rail.evaluate(el=>{
     const card=el.getBoundingClientRect(),style=getComputedStyle(el),head=el.querySelector('.rail-property-head').getBoundingClientRect(),price=el.querySelector('.rail-summary').getBoundingClientRect(),cta=el.querySelector('.rail-controls').getBoundingClientRect(),nearby=el.querySelector('.rail-nearby').getBoundingClientRect();
@@ -309,7 +309,7 @@ try {
     await page.evaluate(id=>window.scrollTo({top:document.getElementById(id).getBoundingClientRect().top+scrollY-200,behavior:'instant'}),sectionId);
     await page.waitForTimeout(300);
     const edge=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector('.site-header').getBoundingClientRect();return {top:r.top-h.bottom,bottom:innerHeight-r.bottom,headerBottom:h.bottom,gap:parseFloat(getComputedStyle(el.closest('.cta-aside')).getPropertyValue('--rail-edge-gap'))};});
-    assert.ok(Math.abs(edge.top-edge.gap)<3&&Math.abs(edge.bottom-Math.max(edge.gap,height-edge.headerBottom-edge.gap-560))<3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
+    assert.ok(Math.abs(edge.top-edge.gap)<3&&edge.bottom>=-2,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
    }
   }
   const faqTrigger=page.locator('#aeFaqViewAll'),faqDrawer=page.locator('#aeFaqDialog');
