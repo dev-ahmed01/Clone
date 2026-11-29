@@ -115,6 +115,28 @@ try {
    assert.ok(await trigger.evaluate(el=>el===document.activeElement));
   }
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  const location=page.locator('#location'),landmarks=page.locator('#aeLandmarksDialog');
+  assert.equal(await location.locator('#aeLocationTitle,.ae-location-map-foot').count(),0);
+  assert.equal(await location.locator('.ae-location-map-head h3').textContent(),'iQ Kingston');
+  assert.deepEqual(await location.locator('.ae-location-landmark-text strong').allTextContents(),['Kingston University','Kingston College','Kingston Railway Station']);
+  assert.ok((await location.locator('.ae-location-frame').boundingBox()).height>=319);
+  const landmarkTrigger=location.locator('#aeLocationViewAll');
+  await landmarkTrigger.click();
+  await landmarks.waitFor({state:'visible'});
+  assert.equal(await landmarks.locator('.ae-landmarks-map-head strong').textContent(),'iQ Kingston');
+  assert.equal(await landmarks.locator('.ae-landmarks-map-foot').count(),0);
+  assert.equal(await landmarks.locator('.ae-landmark-category h3').first().textContent(),'Universities & colleges');
+  assert.equal(await landmarks.locator('.ae-landmark-category h3').nth(1).textContent(),'Stations & transport');
+  assert.equal(await landmarks.locator('[data-point]').count(),13);
+  assert.equal(await landmarks.locator('[data-point="2-0"]').count(),0);
+  assert.deepEqual(await landmarks.locator('.ae-landmark-number').allTextContents(),Array.from({length:13},(_,i)=>String(i+1)));
+  assert.ok((await landmarks.locator('.ae-landmarks-map-stage').boundingBox()).height>100);
+  await landmarks.locator('[data-point="1-0"]').click();
+  assert.equal(await landmarks.locator('[data-point="1-0"]').getAttribute('aria-pressed'),'true');
+  await page.screenshot({path:new URL('client-location-dialog-'+label+'.png',output).pathname});
+  await page.keyboard.press('Escape');await landmarks.waitFor({state:'hidden'});
+  assert.ok(await landmarkTrigger.evaluate(el=>el===document.activeElement));
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const offers=page.locator('#offers.ae-offers-ticket'),more=offers.locator('#aeOffersMore');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
   assert.equal(await offers.locator('.ae-ticket-saving').count(),0);
