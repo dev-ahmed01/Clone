@@ -72,6 +72,8 @@ try {
    await page.evaluate(()=>window.scrollBy({top:400,behavior:'instant'}));
    await page.waitForTimeout(200);
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
+   const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
+   assert.ok(railGaps.every(g=>g<=24&&g>=0),label+': excessive empty spacing '+JSON.stringify(railGaps));
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
    assert.equal(scrollable.overflow,'visible');
    assert.ok(scrollable.scroll<=scrollable.client+2,label+': rail clips content');
@@ -130,6 +132,11 @@ try {
   const landmarkTrigger=location.locator('#aeLocationViewAll');
   await landmarkTrigger.click();
   await landmarks.waitFor({state:'visible'});
+  await landmarks.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(a=>a.finished))});
+  const landmarkGeometry=await landmarks.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,height:r.height,w:innerWidth,h:innerHeight}});
+  assert.ok(Math.abs(landmarkGeometry.right-landmarkGeometry.w)<2&&Math.abs(landmarkGeometry.top)<2&&Math.abs(landmarkGeometry.height-landmarkGeometry.h)<2,label+': landmark drawer geometry '+JSON.stringify(landmarkGeometry));
+  if(width>760)assert.ok(landmarkGeometry.left>0,label+': landmark drawer should be right aligned');
+
   assert.equal(await landmarks.locator('.ae-landmarks-map-head strong').textContent(),'iQ Kingston');
   assert.equal(await landmarks.locator('.ae-landmarks-map-foot').count(),0);
   assert.equal(await landmarks.locator('.ae-landmark-category h3').first().textContent(),'Universities & colleges');
@@ -229,6 +236,10 @@ try {
   assert.equal(await roomSection.locator('.room-card:visible').count(),initialCount);
   const card=cards.first();
   assert.equal(await card.locator('.room-description').count(),1);
+  const compact=await card.evaluate(el=>({width:el.clientWidth,height:el.clientHeight,titleMargin:parseFloat(getComputedStyle(el.querySelector('.room-title-line')).marginBottom)}));
+  assert.equal(compact.titleMargin,0,label+': legacy room title gap');
+  if(compact.width>=760)assert.ok(compact.height<=260,label+': room card too tall '+JSON.stringify(compact));
+
   assert.equal(await card.locator('.room-facts svg path[d="m5 12 4 4L19 6"]').count(),3);
   assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect();return el.scrollWidth<=el.clientWidth+2 && r.right<=innerWidth+1;}),label+': room card overflow');
   assert.ok(await card.locator('.room-media').evaluate(el=>el.getBoundingClientRect().height>80),label+': room image collapsed');
@@ -243,9 +254,11 @@ try {
    const section=page.locator('#'+sectionId);
    assert.equal(await section.locator('.rule-card-trigger,.rule-icon,.rule-toggle').count(),0);
    const openers=section.locator('[data-policy-open]');
-   assert.equal(await openers.count(),4);
-   for(const [index,opener] of [openers.first(),openers.last()].entries()){
-    const heading=await opener.locator('xpath=..').locator('h3').textContent();
+   const isRules=sectionId==='rules';
+   assert.equal(await openers.count(),1);
+   assert.equal(await section.locator('.policy-item').count(),2);assert.equal(await section.locator('.policy-view-all svg').count(),1);
+   for(const [index,opener] of [openers.first()].entries()){
+    const heading=isRules?'House rules & cancellation':'Payments & fees';
     await opener.click();
     const drawer=page.locator('#policyDetailsDialog');
     await drawer.waitFor({state:'visible'});
@@ -253,10 +266,11 @@ try {
     await drawer.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));});
     assert.equal(await drawer.locator('h2').textContent(),heading);
     assert.ok(await drawer.locator('li').count()>0);
+    assert.equal(await drawer.locator('.policy-drawer-topic').count(),4);
     const policyGeometry=await drawer.evaluate(el=>{const r=el.getBoundingClientRect();return {right:r.right,height:r.height,viewportWidth:innerWidth,viewportHeight:innerHeight,overflow:getComputedStyle(document.documentElement).overflowY,transform:getComputedStyle(el).transform}});
     assert.ok(Math.abs(policyGeometry.right-policyGeometry.viewportWidth)<2&&Math.abs(policyGeometry.height-policyGeometry.viewportHeight)<2&&policyGeometry.overflow==='hidden',label+': policy drawer geometry/scroll lock '+JSON.stringify(policyGeometry));
     if(width>550)assert.ok((await drawer.boundingBox()).x>0);
-    if(index===0)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
+    if(isRules)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
     await drawer.waitFor({state:'hidden'});
     assert.ok(await opener.evaluate(el=>el===document.activeElement));
    }
@@ -267,6 +281,19 @@ try {
     assert.ok(Math.abs(edge.top-edge.gap)<3&&Math.abs(edge.bottom-edge.gap)<3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
    }
   }
+  const faqTrigger=page.locator('#aeFaqViewAll'),faqDrawer=page.locator('#aeFaqDialog');
+  await faqTrigger.click();
+  await faqDrawer.waitFor({state:'visible'});
+  await faqDrawer.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(a=>a.finished));});
+  const faqGeometry=await faqDrawer.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,height:r.height,w:innerWidth,h:innerHeight}});
+  assert.ok(Math.abs(faqGeometry.right-faqGeometry.w)<2&&Math.abs(faqGeometry.top)<2&&Math.abs(faqGeometry.height-faqGeometry.h)<2,label+': FAQ drawer geometry '+JSON.stringify(faqGeometry));
+  if(width>550)assert.ok(faqGeometry.left>0);
+  const faqQuestion=faqDrawer.locator('details summary').first();
+  await faqQuestion.click();
+  assert.ok(await faqQuestion.evaluate(el=>el.parentElement.open));
+  await page.keyboard.press('Escape');
+  await faqDrawer.waitFor({state:'hidden'});
+  assert.ok(await faqTrigger.evaluate(el=>el===document.activeElement));
   assert.deepEqual(errors,[],label+': page error');
   await page.screenshot({path:new URL('listing-page-2-'+label+'.png',output).pathname,fullPage:true});
   for(const old of ['/listing.html','/listing-page-3.html']){

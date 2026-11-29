@@ -54,3 +54,16 @@ html body .content-column #rooms.rooms-redesign .room-details-trigger{color:var(
  html body .content-column #rooms.rooms-redesign .rooms-heading p{margin-top:18px!important}
 }
 @media(prefers-reduced-motion:reduce){#rooms .room-card,#rooms .room-filter button,#rooms .room-enquire{transition:none!important}}
+
+/* Compact Workspace-style geometry: remove legacy title margin and row minimums. */
+html body .content-column #rooms.rooms-redesign .room-card{min-height:0!important}
+html body .content-column #rooms.rooms-redesign .room-primary{min-height:0!important;padding:16px!important;gap:clamp(14px,2vw,28px)!important;grid-template-columns:minmax(0,25%) minmax(0,1fr)!important}
+html body .content-column #rooms.rooms-redesign .room-primary .room-details{gap:8px!important;padding:2px 3px 2px 0!important}
+html body .content-column #rooms.rooms-redesign .room-title-line{margin:0!important;min-height:0!important}
+html body .content-column #rooms.rooms-redesign .room-primary .room-facts{margin:2px 0 0!important;gap:5px 14px!important}
+html body .content-column #rooms.rooms-redesign .room-primary .room-tenancy-row{padding-top:9px!important;gap:8px!important}
+html body .content-column #rooms.rooms-redesign .room-term-fact,html body .content-column #rooms.rooms-redesign .room-term-price{gap:3px!important}
+html body .content-column #rooms.rooms-redesign .room-bottom-booking .room-enquire{min-height:43px!important}
+html body .content-column #rooms.rooms-redesign .room-primary-actions button{min-height:43px!important}
+@container(max-width:660px){html body .content-column #rooms.rooms-redesign .room-primary{padding:12px!important;gap:12px!important;grid-template-columns:minmax(0,28%) minmax(0,1fr)!important}}
+@container(max-width:480px){html body .content-column #rooms.rooms-redesign .room-primary{grid-template-columns:minmax(0,1fr)!important}html body .content-column #rooms.rooms-redesign .room-primary .room-details{padding:0 3px 3px!important}}

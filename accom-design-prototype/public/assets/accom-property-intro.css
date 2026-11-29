@@ -118,3 +118,21 @@ html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail] .section-nav-tr
  html body .mobile-cta{display:flex!important;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;padding:8px 20px;justify-content:space-between;align-items:center}
  html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail]{width:var(--ae-nav-width)!important}
 }
+
+/* Use the available rail height for the existing content, not empty gaps. */
+@media(min-width:901px){
+ html body .site-container .cta-aside .booking-card.booking-card--compact{justify-content:flex-start!important;gap:clamp(10px,2vh,20px)!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{display:flex!important;flex-direction:column;flex:1 0 auto;min-height:0;justify-content:flex-start!important;margin:0!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby-list{display:grid!important;grid-template-rows:repeat(3,minmax(min-content,1fr));flex:1 0 auto;gap:0!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{align-content:center}
+}
+@media(min-width:901px) and (min-height:701px){
+ html body .site-container .cta-aside .booking-card--compact .rail-property-head{padding-bottom:18px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-summary{padding-block:5px!important}
+ html body .site-container .cta-aside .booking-card.booking-card--compact .price-line #railPrice{font-size:32px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls>button{min-height:48px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:14px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{min-height:42px!important}
+}
+@media(min-width:901px) and (max-height:700px){html body .site-container .cta-aside .booking-card.booking-card--compact{gap:10px!important}}
+@media(min-width:901px) and (max-height:550px){html body .site-container .cta-aside .booking-card.booking-card--compact{gap:7px!important}}
