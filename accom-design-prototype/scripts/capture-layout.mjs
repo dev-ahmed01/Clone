@@ -44,6 +44,23 @@ try {
   assert.ok(hdr.y>=8&&sub.y>=hdr.y+hdr.height,label+': overlapping sticky navigation');
   await page.screenshot({path:new URL('client-sticky-nav-'+label+'.png',output).pathname});
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  const rail=page.locator('.cta-aside .booking-card');
+  if(await rail.isVisible()){
+   const galleryRect=await page.locator('#weGal').boundingBox(),railRect=await rail.boundingBox();
+   assert.ok(railRect.y>=galleryRect.y+galleryRect.height+31,label+': rail touches gallery');
+   const padding=await rail.evaluate(el=>{const s=getComputedStyle(el),aside=getComputedStyle(el.closest('.cta-aside'));return {top:s.paddingTop,bottom:s.paddingBottom,outerTop:aside.paddingTop,outerBottom:aside.paddingBottom,edge:aside.getPropertyValue('--rail-edge-gap').trim()};});
+   assert.equal(padding.top,padding.bottom,label+': unequal card padding');
+   assert.equal(padding.outerTop,padding.outerBottom,label+': unequal rail padding');
+   assert.equal(padding.edge,'24px');
+   await page.evaluate(()=>window.scrollTo({top:document.querySelector('#offers').getBoundingClientRect().top+scrollY+250,behavior:'instant'}));
+   await page.waitForFunction(()=>document.querySelector('#scrollNav').classList.contains('shown'));
+   await page.waitForTimeout(500);
+   const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-nav.bottom,bottomGap:innerHeight-r.bottom};});
+   if(geometry.position==='sticky'){assert.ok(Math.abs(geometry.topGap-24)<3&&Math.abs(geometry.bottomGap-24)<3,label+': unequal sticky edge clearance '+JSON.stringify(geometry));}
+   await page.screenshot({path:new URL('client-rail-spacing-'+label+'.png',output).pathname});
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  }
   const intro=page.locator('#overview.ae-unified-intro');
   assert.equal(await page.locator('.gallery-ribbon-tab').count(),0);
   assert.equal(await intro.locator('h1').textContent(),'iQ Kingston');
