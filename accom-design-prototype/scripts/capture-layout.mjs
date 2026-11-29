@@ -72,6 +72,8 @@ try {
    await page.evaluate(()=>window.scrollBy({top:400,behavior:'instant'}));
    await page.waitForTimeout(200);
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
+   const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
+   assert.ok(railGaps.every(g=>g<=24&&g>=0),label+': excessive empty spacing '+JSON.stringify(railGaps));
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
    assert.equal(scrollable.overflow,'visible');
    assert.ok(scrollable.scroll<=scrollable.client+2,label+': rail clips content');
@@ -130,6 +132,11 @@ try {
   const landmarkTrigger=location.locator('#aeLocationViewAll');
   await landmarkTrigger.click();
   await landmarks.waitFor({state:'visible'});
+  await landmarks.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(a=>a.finished))});
+  const landmarkGeometry=await landmarks.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,height:r.height,w:innerWidth,h:innerHeight}});
+  assert.ok(Math.abs(landmarkGeometry.right-landmarkGeometry.w)<2&&Math.abs(landmarkGeometry.top)<2&&Math.abs(landmarkGeometry.height-landmarkGeometry.h)<2,label+': landmark drawer geometry '+JSON.stringify(landmarkGeometry));
+  if(width>760)assert.ok(landmarkGeometry.left>0,label+': landmark drawer should be right aligned');
+
   assert.equal(await landmarks.locator('.ae-landmarks-map-head strong').textContent(),'iQ Kingston');
   assert.equal(await landmarks.locator('.ae-landmarks-map-foot').count(),0);
   assert.equal(await landmarks.locator('.ae-landmark-category h3').first().textContent(),'Universities & colleges');
@@ -229,6 +236,10 @@ try {
   assert.equal(await roomSection.locator('.room-card:visible').count(),initialCount);
   const card=cards.first();
   assert.equal(await card.locator('.room-description').count(),1);
+  const compact=await card.evaluate(el=>({width:el.clientWidth,height:el.clientHeight,titleMargin:parseFloat(getComputedStyle(el.querySelector('.room-title-line')).marginBottom)}));
+  assert.equal(compact.titleMargin,0,label+': legacy room title gap');
+  if(compact.width>=760)assert.ok(compact.height<=260,label+': room card too tall '+JSON.stringify(compact));
+
   assert.equal(await card.locator('.room-facts svg path[d="m5 12 4 4L19 6"]').count(),3);
   assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect();return el.scrollWidth<=el.clientWidth+2 && r.right<=innerWidth+1;}),label+': room card overflow');
   assert.ok(await card.locator('.room-media').evaluate(el=>el.getBoundingClientRect().height>80),label+': room image collapsed');
