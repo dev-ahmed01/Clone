@@ -1,0 +1,17 @@
+/* Clean location layout: let the map use the space freed by its footer. */
+html body .content-column #location .ae-location-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:stretch}
+html body .content-column #location .ae-location-map-card{padding:14px;gap:12px}
+html body .content-column #location .ae-location-map-head{padding:2px 4px}
+html body .content-column #location .ae-location-frame{min-height:360px;flex:1}
+html body .content-column #location .ae-location-frame iframe{min-height:0;height:100%;width:100%}
+html body .content-column #location .ae-location-landmark-list{flex:0 1 auto}
+html body .content-column #location .ae-location-view-all{margin-top:auto}
+#location .ae-location-landmark:last-child{border-bottom:0!important}
+html body dialog#aeLandmarksDialog{height:92vh!important;height:92dvh!important;max-height:92dvh!important}
+#aeLandmarksDialog .ae-landmarks-head{padding:10px max(24px,calc((100vw - 1280px)/2));justify-content:flex-end}
+#aeLandmarksDialog #aeLandmarksTitle{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#aeLandmarksDialog .ae-landmarks-body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding-top:12px;padding-bottom:16px}
+#aeLandmarksDialog .ae-landmarks-map-card{padding:12px;gap:10px}
+#aeLandmarksDialog .ae-landmarks-map-stage{flex:1;min-height:0}
+@container(max-width:690px){html body .content-column #location .ae-location-grid{grid-template-columns:1fr}html body .content-column #location .ae-location-frame{min-height:320px}html body .content-column #location .ae-location-view-all{margin-top:12px}}
+@media(max-width:760px){#aeLandmarksDialog .ae-landmarks-head{padding:8px 16px}#aeLandmarksDialog .ae-landmarks-body{grid-template-columns:1fr;grid-template-rows:minmax(145px,50%) minmax(0,1fr);gap:10px;padding:10px 14px 14px}#aeLandmarksDialog .ae-landmarks-map-card{padding:9px;gap:7px}}
