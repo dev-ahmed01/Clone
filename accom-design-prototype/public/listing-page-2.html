@@ -3239,7 +3239,7 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 </style>
 <link rel="stylesheet" href="responsive.css?v=1">
 <link rel="stylesheet" href="assets/accom-glass-navigation.css?v=20261129-nav">
-<link rel="stylesheet" href="assets/accom-property-intro.css?v=20261129-sticky-rail">
+<link rel="stylesheet" href="assets/accom-property-intro.css?v=20261129-split-nav">
 <link rel="stylesheet" href="assets/accom-reading-offers.css?v=20261129-icons">
 <link rel="stylesheet" href="assets/accom-amenities-categories.css?v=20261129">
 <link rel="stylesheet" href="assets/accom-location-clean.css?v=20261129">
@@ -3282,18 +3282,12 @@ html body .site-container .content-column > #similar-properties.section{margin-b
   <a href="#offers">Offers</a>
   <a href="#amenities">Amenities</a>
   <a href="#location">Location</a>
-  <a href="#ambassadors">Ambassadors</a>
   <a href="#rooms">Room Types</a>
   <a href="#rules">House Rules</a>
   <a href="#payments">Payment &amp; Fees</a>
 
   <a href="#faqs">FAQs</a>
   <a href="#reviews">Reviews</a>
-  <a href="#similar-properties">Similar properties</a>
- </div>
- <div class="section-nav-actions">
-  <button aria-pressed="false" class="tiny-nav-action save-toggle" title="Save property" type="button"><svg><use href="#heart"></use></svg><span>Save</span></button>
-  <button class="tiny-nav-action" data-compare-open="" title="Compare rooms" type="button"><svg><use href="#compare"></use></svg><span>Compare</span><b class="compare-count" hidden="">0</b></button>
  </div>
 </nav>
 
@@ -3424,14 +3418,14 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 <section class="section ae-ambassador-section" id="ambassadors" aria-labelledby="ambassadorsHeading">
   <div class="ae-ambassador-compact">
     <header class="ae-ambassador-intro">
-      <h2 id="ambassadorsHeading">Book here and meet our ambassadors.</h2>
-      <p>Book with us and connect with student ambassadors who can help you settle in and make friends from day one.</p>
+      <h2 id="ambassadorsHeading">Book here and meet us there!</h2>
+      <p>More than just a room! Meet our accommodation and university ambassadors, settle into life abroad and make friends from day one.</p>
     </header>
     <div class="ae-ambassador-types">
       <div class="ae-ambassador-type"><h3>Accommodation<br/> Ambassadors</h3><div class="ae-ambassador-portraits" aria-hidden="true"><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy2-rjxn6t0vmznhq17p9irg4l2adyuhjpib03ksl4opac.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/image-rjxmn1h1xelfl7x9oh6v72mcpa9mou1hy9q8anzq4k.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy1-rjxn6s31g5m7ef92f0ctk3atskz4c0eknyxb3uq3gk.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/></div></div>
       <div class="ae-ambassador-type"><h3>University<br/> Ambassadors</h3><div class="ae-ambassador-portraits" aria-hidden="true"><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy2-rjxn6t0vmznhq17p9irg4l2adyuhjpib03ksl4opac.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/image-rjxmn1h1xelfl7x9oh6v72mcpa9mou1hy9q8anzq4k.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy1-rjxn6s31g5m7ef92f0ctk3atskz4c0eknyxb3uq3gk.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/></div></div>
     </div>
-    <p class="ae-ambassador-eligibility">Book iQ Kingston with us and <strong>become eligible to apply as an ambassador.</strong><span class="ae-ambassador-note">Introductions subject to availability.</span></p>
+    <p class="ae-ambassador-eligibility">After booking iQ Kingston with us, <strong>you will become eligible to apply as an Ambassador!</strong></p>
   </div>
 </section>
 <section class="section section-rooms rooms-redesign" id="rooms" aria-labelledby="roomsTitle">
@@ -3736,7 +3730,7 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 </div>
 <aside aria-label="Starting room price and enquiry" class="cta-aside">
   <div class="cta-sticky">
-    <div class="booking-card booking-card--compact" tabindex="0" role="region" aria-label="Property pricing and nearby landmarks">
+    <div class="booking-card booking-card--compact" role="region" aria-label="Property pricing and nearby landmarks">
       <div class="rail-property-head">
         <strong class="rail-property-name">iQ Kingston</strong>
         
@@ -4329,10 +4323,7 @@ if(orderedOverview){
  const update=()=>{frame=0;
   const gap=parseFloat(getComputedStyle(rail).getPropertyValue('--rail-edge-gap'))||16;
   const headerBottom=header.getBoundingClientRect().bottom;
-  const navStyle=nav&&getComputedStyle(nav);
-  const navVisible=nav&&nav.classList.contains('shown')&&navStyle.display!=='none'&&navStyle.visibility!=='hidden';
-  const navBottom=navVisible?nav.getBoundingClientRect().bottom:0;
-  const top=Math.max(0,headerBottom,navBottom)+gap;
+  const top=Math.max(0,headerBottom)+gap;
   rail.style.setProperty('--ae-rail-top',top+'px');
   const available=Math.max(0,window.innerHeight-top-gap);
   rail.style.setProperty('--ae-rail-available',available+'px');
@@ -4389,7 +4380,12 @@ if(orderedOverview){
  let frame=0,active=null,shown=null,markers=[],introY=0,clearance=170,dirty=true;
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  function measure(){const y=window.scrollY, gap=innerWidth<=800?8:12, bottom=Math.max(0,header.getBoundingClientRect().bottom),top=bottom+gap;
- root.style.setProperty('--ae-nav-actual-top',top+'px');clearance=top+(nav.offsetHeight||58)+20;root.style.setProperty('--ae-nav-actual-clearance',clearance+'px');
+ root.style.setProperty('--ae-nav-actual-top',top+'px');
+ const column=document.querySelector('.content-column'),rail=document.querySelector('.cta-aside');
+ const split=!!(column&&rail&&rail.getBoundingClientRect().width>0&&getComputedStyle(rail).display!=='none');
+ nav.toggleAttribute('data-split-rail',split);
+ if(split){const r=column.getBoundingClientRect();nav.style.setProperty('--ae-nav-left',r.left+'px');nav.style.setProperty('--ae-nav-width',r.width+'px');}
+ clearance=top+(nav.offsetHeight||58)+20;root.style.setProperty('--ae-nav-actual-clearance',clearance+'px');
  introY=intro?intro.getBoundingClientRect().top+y:items[0].el.getBoundingClientRect().top+y;
  markers=items.map(item=>({...item,y:item.el.getBoundingClientRect().top+y})).sort((a,b)=>a.y-b.y);dirty=false;}
  function tick(){frame=0;if(dirty)measure();const y=window.scrollY,visible=y+clearance>=introY;

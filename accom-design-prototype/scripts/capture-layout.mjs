@@ -40,6 +40,12 @@ try {
   await page.evaluate(()=>window.scrollTo({top:900,behavior:'instant'}));
   const sectionNav=page.locator('#scrollNav');
   await sectionNav.waitFor({state:'visible'});
+  assert.deepEqual(await sectionNav.locator('a').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['#overview','#offers','#amenities','#location','#rooms','#rules','#payments','#faqs','#reviews']);
+  assert.equal(await sectionNav.locator('.section-nav-actions').count(),0);
+  assert.equal(await page.locator('#ambassadorsHeading').textContent(),'Book here and meet us there!');
+  assert.equal(await page.locator('.ae-ambassador-eligibility').textContent(),'After booking iQ Kingston with us, you will become eligible to apply as an Ambassador!');
+  assert.equal(await page.locator('.ae-ambassador-note').count(),0);
+
   const [hdr,sub]=await Promise.all([header.boundingBox(),sectionNav.boundingBox()]);
   assert.ok(hdr.y>=8&&sub.y>=hdr.y+hdr.height,label+': overlapping sticky navigation');
   await page.screenshot({path:new URL('client-sticky-nav-'+label+'.png',output).pathname});
@@ -52,22 +58,23 @@ try {
    const padding=await rail.evaluate(el=>{const s=getComputedStyle(el),aside=getComputedStyle(el.closest('.cta-aside'));return {top:s.paddingTop,bottom:s.paddingBottom,outerTop:aside.paddingTop,outerBottom:aside.paddingBottom,edge:aside.getPropertyValue('--rail-edge-gap').trim()};});
    assert.equal(padding.top,padding.bottom,label+': unequal card padding');
    assert.equal(padding.outerTop,padding.outerBottom,label+': unequal rail padding');
-   assert.equal(padding.edge,'24px');
+   assert.equal(padding.edge,height<=550?'16px':'24px');
    await page.evaluate(()=>window.scrollTo({top:document.querySelector('#offers').getBoundingClientRect().top+scrollY+250,behavior:'instant'}));
    await page.waitForFunction(()=>document.querySelector('#scrollNav').classList.contains('shown'));
    await page.waitForTimeout(500);
-   const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-nav.bottom,bottomGap:innerHeight-r.bottom};});
+   const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect(),col=document.querySelector('.content-column').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-header.bottom,bottomGap:innerHeight-r.bottom,navRight:nav.right,navLeft:nav.left,colRight:col.right,colLeft:col.left,railLeft:r.left};});
    assert.equal(geometry.position,'sticky',label+': rail lost sticky position');
-   assert.ok(Math.abs(geometry.topGap-24)<3&&geometry.bottomGap>=21,label+': bad sticky edge clearance '+JSON.stringify(geometry));
+   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&geometry.bottomGap>=Number.parseFloat(padding.edge)-3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
+   assert.ok(Math.abs(geometry.navRight-geometry.colRight)<2&&Math.abs(geometry.navLeft-geometry.colLeft)<2&&geometry.navRight<geometry.railLeft,label+': nav overlaps rail '+JSON.stringify(geometry));
    assert.equal(await rail.locator('.rail-title').textContent(),'Starting from');
-   assert.equal(padding.top,'20px');assert.equal(padding.bottom,'20px');
+   assert.equal(padding.top,height<=550?'12px':height<=700?'16px':'20px');
    const oldY=(await rail.boundingBox()).y;
    await page.evaluate(()=>window.scrollBy({top:400,behavior:'instant'}));
    await page.waitForTimeout(200);
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
-   assert.equal(scrollable.overflow,'auto');
-   if(scrollable.scroll>scrollable.client+2){await rail.evaluate(el=>el.scrollTop=el.scrollHeight);assert.ok(await rail.evaluate(el=>el.scrollTop>0));await rail.evaluate(el=>el.scrollTop=0);}
+   assert.equal(scrollable.overflow,'visible');
+   assert.ok(scrollable.scroll<=scrollable.client+2,label+': rail clips content');
 
    await page.screenshot({path:new URL('client-rail-spacing-'+label+'.png',output).pathname});
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
