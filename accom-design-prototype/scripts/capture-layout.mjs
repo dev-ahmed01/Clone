@@ -238,6 +238,34 @@ try {
   await page.locator('#roomDetailsDialog').waitFor({state:'hidden'});
   await roomSection.scrollIntoViewIfNeeded();
   await page.screenshot({path:new URL('client-room-cards-'+label+'.png',output).pathname});
+  assert.equal(await roomSection.locator('[data-compare]').count(),0);
+  for(const sectionId of ['rules','payments']){
+   const section=page.locator('#'+sectionId);
+   assert.equal(await section.locator('.rule-card-trigger,.rule-icon,.rule-toggle').count(),0);
+   const openers=section.locator('[data-policy-open]');
+   assert.equal(await openers.count(),4);
+   for(const [index,opener] of [openers.first(),openers.last()].entries()){
+    const heading=await opener.locator('xpath=..').locator('h3').textContent();
+    await opener.click();
+    const drawer=page.locator('#policyDetailsDialog');
+    await drawer.waitFor({state:'visible'});
+    await page.waitForFunction(()=>document.querySelector('#policyDetailsDialog').classList.contains('is-visible'));
+    await page.waitForTimeout(400);
+    assert.equal(await drawer.locator('h2').textContent(),heading);
+    assert.ok(await drawer.locator('li').count()>0);
+    assert.ok(await drawer.evaluate(el=>{const r=el.getBoundingClientRect();return Math.abs(r.right-innerWidth)<2&&Math.abs(r.height-innerHeight)<2&&getComputedStyle(document.documentElement).overflowY==='hidden'}),label+': policy drawer geometry/scroll lock');
+    if(width>550)assert.ok((await drawer.boundingBox()).x>0);
+    if(index===0)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
+    await drawer.waitFor({state:'hidden'});
+    assert.ok(await opener.evaluate(el=>el===document.activeElement));
+   }
+   if(await rail.isVisible()){
+    await page.evaluate(id=>window.scrollTo({top:document.getElementById(id).getBoundingClientRect().top+scrollY-200,behavior:'instant'}),sectionId);
+    await page.waitForTimeout(300);
+    const edge=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector('.site-header').getBoundingClientRect();return {top:r.top-h.bottom,bottom:innerHeight-r.bottom,gap:parseFloat(getComputedStyle(el.closest('.cta-aside')).getPropertyValue('--rail-edge-gap'))};});
+    assert.ok(Math.abs(edge.top-edge.gap)<3&&Math.abs(edge.bottom-edge.gap)<3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
+   }
+  }
   assert.deepEqual(errors,[],label+': page error');
   await page.screenshot({path:new URL('listing-page-2-'+label+'.png',output).pathname,fullPage:true});
   for(const old of ['/listing.html','/listing-page-3.html']){
