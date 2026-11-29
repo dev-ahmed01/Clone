@@ -254,9 +254,11 @@ try {
    const section=page.locator('#'+sectionId);
    assert.equal(await section.locator('.rule-card-trigger,.rule-icon,.rule-toggle').count(),0);
    const openers=section.locator('[data-policy-open]');
-   assert.equal(await openers.count(),4);
-   for(const [index,opener] of [openers.first(),openers.last()].entries()){
-    const heading=await opener.locator('xpath=..').locator('h3').textContent();
+   const isRules=sectionId==='rules';
+   assert.equal(await openers.count(),isRules?1:4);
+   if(isRules){assert.equal(await section.locator('.policy-item').count(),2);assert.equal(await section.locator('.policy-view-all svg').count(),1);}
+   for(const [index,opener] of (isRules?[openers.first()]:[openers.first(),openers.last()]).entries()){
+    const heading=isRules?'House rules & cancellation':await opener.locator('xpath=..').locator('h3').textContent();
     await opener.click();
     const drawer=page.locator('#policyDetailsDialog');
     await drawer.waitFor({state:'visible'});
@@ -264,6 +266,7 @@ try {
     await drawer.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));});
     assert.equal(await drawer.locator('h2').textContent(),heading);
     assert.ok(await drawer.locator('li').count()>0);
+    if(isRules)assert.equal(await drawer.locator('.policy-drawer-topic').count(),4);
     const policyGeometry=await drawer.evaluate(el=>{const r=el.getBoundingClientRect();return {right:r.right,height:r.height,viewportWidth:innerWidth,viewportHeight:innerHeight,overflow:getComputedStyle(document.documentElement).overflowY,transform:getComputedStyle(el).transform}});
     assert.ok(Math.abs(policyGeometry.right-policyGeometry.viewportWidth)<2&&Math.abs(policyGeometry.height-policyGeometry.viewportHeight)<2&&policyGeometry.overflow==='hidden',label+': policy drawer geometry/scroll lock '+JSON.stringify(policyGeometry));
     if(width>550)assert.ok((await drawer.boundingBox()).x>0);
