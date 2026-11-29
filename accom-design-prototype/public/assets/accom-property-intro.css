@@ -169,48 +169,91 @@ html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail] .section-nav-tr
 
 
 
-/* Fill the measured rail with three useful groups rather than empty bands.
-   Intrinsic sizing on short screens; grow the buttons and landmark rows on tall screens. */
+/* Booking rail: size content, not empty space. Keep the price, actions and
+   landmarks as three visually coherent groups; preserve native page scrolling. */
 @media(min-width:901px){
  html body .site-container .cta-aside .booking-card.booking-card--compact{
   display:grid!important;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:auto auto minmax(min-content,.85fr) minmax(min-content,1.15fr);
-  height:max(0px,var(--ae-rail-available,calc(100dvh - var(--ae-rail-top,108px) - var(--rail-edge-gap))))!important;
-  min-height:min-content!important;max-height:none!important;
-  align-content:stretch!important;justify-items:stretch!important;gap:12px!important;
+  grid-template-rows:auto auto auto minmax(min-content,1fr);
+  height:auto!important;
+  min-height:min(480px,max(0px,var(--ae-rail-available,calc(100dvh - var(--ae-rail-top,108px) - var(--rail-edge-gap)))))!important;
+  max-height:none!important;
+  align-content:start!important;justify-content:normal!important;align-items:start!important;
+  gap:12px!important;padding:20px!important;overflow:visible!important;
  }
- html body .site-container .cta-aside .booking-card.booking-card--compact > *{width:100%!important;max-width:none!important;box-sizing:border-box}
- html body .site-container .cta-aside .booking-card--compact .rail-property-head{border-bottom:0!important;padding-bottom:0!important}
- html body .site-container .cta-aside .booking-card--compact .rail-summary{display:flex!important;flex-direction:column;gap:4px;padding:0!important;margin:0!important}
- html body .site-container .cta-aside .booking-card--compact .rail-summary .rail-title{margin:0!important}
- html body .site-container .cta-aside .booking-card--compact .rail-summary .price-line{margin:0!important}
- html body .site-container .cta-aside .booking-card--compact .rail-controls{display:grid!important;grid-template-rows:repeat(2,minmax(min-content,1fr));align-self:stretch!important;gap:10px!important;min-height:0}
- html body .site-container .cta-aside .booking-card--compact .rail-controls > button,html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{height:100%!important;max-height:none!important;width:100%!important;align-self:stretch!important;margin:0!important}
- html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{display:grid!important;grid-template-rows:auto minmax(min-content,1fr);align-self:stretch!important;height:auto!important;min-height:0!important;margin:0!important;gap:6px}
- html body .site-container .cta-aside .booking-card--compact .rail-nearby-list{display:grid!important;grid-template-rows:repeat(3,minmax(min-content,1fr));gap:0!important;align-content:stretch}
- html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{border:0!important;box-shadow:none!important;align-items:center;align-content:center}
+ html body .site-container .cta-aside .booking-card.booking-card--compact > *{
+  width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-property-head{
+  border-bottom:0!important;padding:0!important;margin:0!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-property-name{
+  font-size:clamp(24px,2.15vw,30px)!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-save-toggle{
+  flex:0 0 36px;width:36px;height:36px;min-height:36px;aspect-ratio:1;border-radius:50%!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-summary{
+  display:flex!important;flex-direction:column;gap:4px;padding:0!important;margin:0!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-summary .rail-title{
+  font:600 16px/1.3 var(--font-title)!important;margin:0!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-summary .price-line{
+  margin:0!important
+ }
+ html body .site-container .cta-aside .booking-card.booking-card--compact .price-line #railPrice{
+  font-size:30px!important;line-height:1.1!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-controls{
+  display:grid!important;grid-template-rows:auto auto;gap:8px!important;
+  height:auto!important;min-height:0!important;align-self:start!important;margin:0!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > button,
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  width:100%!important;padding:10px 12px!important;margin:0!important;align-self:start!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{
+  display:grid!important;grid-template-rows:auto minmax(min-content,1fr);
+  align-self:stretch!important;height:auto!important;min-height:0!important;
+  padding:12px!important;margin:0!important;gap:6px
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-nearby-header{
+  margin:0!important;gap:4px 6px;align-items:baseline;flex-wrap:wrap
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-nearby-header strong{
+  font-size:18px!important
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby-list{
+  display:grid!important;grid-template-rows:repeat(3,minmax(34px,1fr));
+  gap:0!important;align-content:stretch
+ }
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{
+  min-height:34px!important;padding:5px 0!important;border:0!important;box-shadow:none!important;
+  align-items:center;align-content:center;grid-template-columns:18px minmax(0,1fr) auto!important;gap:7px!important
+ }
  html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row::before,
  html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row::after{content:none!important}
- html body .site-container .cta-aside .booking-card--compact .rail-save-toggle{aspect-ratio:1;border-radius:50%!important}
-}
-@media(min-width:901px) and (min-height:701px){
- html body .site-container .cta-aside .booking-card.booking-card--compact{gap:16px!important}
- html body .site-container .cta-aside .booking-card--compact .rail-property-name{font-size:clamp(25px,2.3vw,36px)!important}
- html body .site-container .cta-aside .booking-card.booking-card--compact .price-line #railPrice{font-size:clamp(30px,4.4vh,40px)!important}
- html body .site-container .cta-aside .booking-card--compact .rail-summary{gap:7px}
- html body .site-container .cta-aside .booking-card--compact .rail-controls > button,html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{min-height:48px!important}
- html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:14px!important}
- html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{min-height:40px!important}
 }
 @media(min-width:901px) and (max-height:700px){
- html body .site-container .cta-aside .booking-card.booking-card--compact{gap:9px!important}
- html body .site-container .cta-aside .booking-card--compact .rail-controls{gap:7px!important}
+ html body .site-container .cta-aside .booking-card.booking-card--compact{gap:10px!important;padding:16px!important;min-height:min(440px,max(0px,var(--ae-rail-available,440px)))!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > button,
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{height:42px!important;min-height:42px!important;max-height:42px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:10px!important}
 }
 @media(min-width:901px) and (max-height:550px){
- html body .site-container .cta-aside .booking-card.booking-card--compact{gap:6px!important}
+ html body .site-container .cta-aside .booking-card.booking-card--compact{gap:7px!important;padding:12px!important;min-height:0!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-property-name{font-size:22px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-summary .rail-title{font-size:14px!important}
+ html body .site-container .cta-aside .booking-card.booking-card--compact .price-line #railPrice{font-size:24px!important}
  html body .site-container .cta-aside .booking-card--compact .rail-controls{gap:5px!important}
- html body .site-container .cta-aside .booking-card--compact .rail-summary{gap:2px}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > button,
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{height:34px!important;min-height:34px!important;max-height:34px!important;padding:5px 8px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:7px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby-list{grid-template-rows:repeat(3,minmax(24px,1fr))}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{min-height:24px!important;padding:3px 0!important}
 }
-@media(min-width:1200px) and (max-height:400px){
- html body .site-container .cta-aside .booking-card.booking-card--compact{height:auto!important;grid-template-rows:auto auto auto auto}
+@media(min-width:901px) and (max-height:460px){
+ html body .site-container .cta-aside .cta-sticky{position:static!important}
 }
