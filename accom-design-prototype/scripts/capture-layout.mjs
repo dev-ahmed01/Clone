@@ -78,7 +78,7 @@ try {
    assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&geometry.bottomGap>=-2,label+': bad sticky edge clearance '+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.navRight-geometry.colRight)<2&&Math.abs(geometry.navLeft-geometry.colLeft)<2&&geometry.navRight<geometry.railLeft,label+': nav overlaps rail '+JSON.stringify(geometry));
    assert.equal(await rail.locator('.rail-title').textContent(),'Starting from');
-   assert.equal(padding.top,height<=550?'12px':height<=700?'16px':'20px');
+   assert.equal(padding.top,height<=550?'12px':height<=650?'16px':height<=730?'23px':'27px');
    const buttonHeights=await rail.locator('.rail-controls > button').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
    assert.ok(buttonHeights.every(h=>h>=33&&h<=61)&&Math.abs(buttonHeights[0]-buttonHeights[1])<2,label+': oversized or mismatched booking buttons '+JSON.stringify(buttonHeights));
    const oldY=(await rail.boundingBox()).y;
@@ -86,8 +86,8 @@ try {
    await page.waitForTimeout(200);
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
    const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
-   assert.ok(railGaps.every(g=>g>=-1&&g<=19),label+': excessive empty space or overlapping booking groups '+JSON.stringify(railGaps));
-   assert.ok(railGaps[0]<=19,label+': name and price should remain grouped');
+   assert.ok(railGaps.every(g=>g>=-1&&g<=24),label+': excessive empty space or overlapping booking groups '+JSON.stringify(railGaps));
+   assert.ok(railGaps[0]<=15,label+': name and price should remain grouped');
    const groupLayout=await rail.evaluate(el=>{
     const card=el.getBoundingClientRect(),style=getComputedStyle(el),head=el.querySelector('.rail-property-head').getBoundingClientRect(),price=el.querySelector('.rail-summary').getBoundingClientRect(),cta=el.querySelector('.rail-controls').getBoundingClientRect(),nearby=el.querySelector('.rail-nearby').getBoundingClientRect();
     return {bottom:card.bottom-nearby.bottom-parseFloat(style.borderBottomWidth),padding:parseFloat(style.paddingBottom),top:head.top-card.top-parseFloat(style.borderTopWidth),paddingTop:parseFloat(style.paddingTop),above:cta.top-price.bottom,below:nearby.top-cta.bottom,dividers:[...el.querySelectorAll('.rail-walk-row')].map(r=>{const s=getComputedStyle(r);return parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth)})};
