@@ -44,8 +44,8 @@ html body dialog#aboutDetailsDialog .about-detail-hero>p:last-child{font:400 var
 @media(prefers-reduced-motion:reduce){html body dialog#aboutDetailsDialog{transition:none!important;transform:none!important}}
 
 /* One responsive pricing-rail layout. Keep the card sticky at every desktop
-   viewport height. Natural content spacing is constant; only the maximum
-   available height changes, with overflow scroll as an accessibility fallback. */
+   viewport height. Fill the measured available viewport with equal outer edge clearances.
+   Keep natural minimum content height and never introduce nested scrolling. */
 @media(min-width:901px){
  html body .site-container .layout > .cta-aside{
   --rail-edge-gap:24px;--rail-card-padding:20px;
@@ -57,8 +57,8 @@ html body dialog#aboutDetailsDialog .about-detail-hero>p:last-child{font:400 var
  }
  html body .site-container .cta-aside .booking-card.booking-card--compact{
   box-sizing:border-box;display:flex!important;flex-direction:column;
-  justify-content:flex-start!important;gap:14px!important;
-  height:auto!important;min-height:0!important;
+  justify-content:space-between!important;gap:14px!important;
+  height:auto!important;min-height:max(0px,var(--ae-rail-available,calc(100dvh - var(--ae-rail-top,108px) - var(--rail-edge-gap))))!important;
   max-height:none!important;
   padding:var(--rail-card-padding)!important;overflow:visible!important;
   scrollbar-width:none;
