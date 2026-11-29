@@ -250,10 +250,11 @@ try {
     const drawer=page.locator('#policyDetailsDialog');
     await drawer.waitFor({state:'visible'});
     await page.waitForFunction(()=>document.querySelector('#policyDetailsDialog').classList.contains('is-visible'));
-    await page.waitForTimeout(400);
+    await drawer.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));});
     assert.equal(await drawer.locator('h2').textContent(),heading);
     assert.ok(await drawer.locator('li').count()>0);
-    assert.ok(await drawer.evaluate(el=>{const r=el.getBoundingClientRect();return Math.abs(r.right-innerWidth)<2&&Math.abs(r.height-innerHeight)<2&&getComputedStyle(document.documentElement).overflowY==='hidden'}),label+': policy drawer geometry/scroll lock');
+    const policyGeometry=await drawer.evaluate(el=>{const r=el.getBoundingClientRect();return {right:r.right,height:r.height,viewportWidth:innerWidth,viewportHeight:innerHeight,overflow:getComputedStyle(document.documentElement).overflowY,transform:getComputedStyle(el).transform}});
+    assert.ok(Math.abs(policyGeometry.right-policyGeometry.viewportWidth)<2&&Math.abs(policyGeometry.height-policyGeometry.viewportHeight)<2&&policyGeometry.overflow==='hidden',label+': policy drawer geometry/scroll lock '+JSON.stringify(policyGeometry));
     if(width>550)assert.ok((await drawer.boundingBox()).x>0);
     if(index===0)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
     await drawer.waitFor({state:'hidden'});
