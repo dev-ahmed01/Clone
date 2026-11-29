@@ -255,10 +255,10 @@ try {
    assert.equal(await section.locator('.rule-card-trigger,.rule-icon,.rule-toggle').count(),0);
    const openers=section.locator('[data-policy-open]');
    const isRules=sectionId==='rules';
-   assert.equal(await openers.count(),isRules?1:4);
-   if(isRules){assert.equal(await section.locator('.policy-item').count(),2);assert.equal(await section.locator('.policy-view-all svg').count(),1);}
-   for(const [index,opener] of (isRules?[openers.first()]:[openers.first(),openers.last()]).entries()){
-    const heading=isRules?'House rules & cancellation':await opener.locator('xpath=..').locator('h3').textContent();
+   assert.equal(await openers.count(),1);
+   assert.equal(await section.locator('.policy-item').count(),2);assert.equal(await section.locator('.policy-view-all svg').count(),1);
+   for(const [index,opener] of [openers.first()].entries()){
+    const heading=isRules?'House rules & cancellation':'Payments & fees';
     await opener.click();
     const drawer=page.locator('#policyDetailsDialog');
     await drawer.waitFor({state:'visible'});
@@ -266,11 +266,11 @@ try {
     await drawer.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));});
     assert.equal(await drawer.locator('h2').textContent(),heading);
     assert.ok(await drawer.locator('li').count()>0);
-    if(isRules)assert.equal(await drawer.locator('.policy-drawer-topic').count(),4);
+    assert.equal(await drawer.locator('.policy-drawer-topic').count(),4);
     const policyGeometry=await drawer.evaluate(el=>{const r=el.getBoundingClientRect();return {right:r.right,height:r.height,viewportWidth:innerWidth,viewportHeight:innerHeight,overflow:getComputedStyle(document.documentElement).overflowY,transform:getComputedStyle(el).transform}});
     assert.ok(Math.abs(policyGeometry.right-policyGeometry.viewportWidth)<2&&Math.abs(policyGeometry.height-policyGeometry.viewportHeight)<2&&policyGeometry.overflow==='hidden',label+': policy drawer geometry/scroll lock '+JSON.stringify(policyGeometry));
     if(width>550)assert.ok((await drawer.boundingBox()).x>0);
-    if(index===0)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
+    if(isRules)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
     await drawer.waitFor({state:'hidden'});
     assert.ok(await opener.evaluate(el=>el===document.activeElement));
    }
@@ -281,6 +281,19 @@ try {
     assert.ok(Math.abs(edge.top-edge.gap)<3&&Math.abs(edge.bottom-edge.gap)<3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
    }
   }
+  const faqTrigger=page.locator('#aeFaqViewAll'),faqDrawer=page.locator('#aeFaqDialog');
+  await faqTrigger.click();
+  await faqDrawer.waitFor({state:'visible'});
+  await faqDrawer.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(a=>a.finished));});
+  const faqGeometry=await faqDrawer.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,height:r.height,w:innerWidth,h:innerHeight}});
+  assert.ok(Math.abs(faqGeometry.right-faqGeometry.w)<2&&Math.abs(faqGeometry.top)<2&&Math.abs(faqGeometry.height-faqGeometry.h)<2,label+': FAQ drawer geometry '+JSON.stringify(faqGeometry));
+  if(width>550)assert.ok(faqGeometry.left>0);
+  const faqQuestion=faqDrawer.locator('details summary').first();
+  await faqQuestion.click();
+  assert.ok(await faqQuestion.evaluate(el=>el.parentElement.open));
+  await page.keyboard.press('Escape');
+  await faqDrawer.waitFor({state:'hidden'});
+  assert.ok(await faqTrigger.evaluate(el=>el===document.activeElement));
   assert.deepEqual(errors,[],label+': page error');
   await page.screenshot({path:new URL('listing-page-2-'+label+'.png',output).pathname,fullPage:true});
   for(const old of ['/listing.html','/listing-page-3.html']){
