@@ -87,6 +87,11 @@ try {
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const offers=page.locator('#offers.ae-offers-ticket'),more=offers.locator('#aeOffersMore');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
+  assert.equal(await offers.locator('.ae-ticket-saving').count(),0);
+  const ticketSpacing=await offers.locator('.ae-ticket-offer').first().evaluate(el=>{const s=getComputedStyle(el);return {top:parseFloat(s.paddingTop),bottom:parseFloat(s.paddingBottom),minHeight:parseFloat(s.minHeight),height:el.getBoundingClientRect().height};});
+  assert.equal(ticketSpacing.top,9);assert.equal(ticketSpacing.bottom,9);assert.equal(ticketSpacing.minHeight,44);
+  if(width>=1440)assert.ok(ticketSpacing.height<=54,label+': offer row too tall');
+
   await more.click();assert.equal(await more.getAttribute('aria-expanded'),'true');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),4);
   assert.equal(await offers.locator('.ae-ticket-title,.ae-ticket-description').count(),0);
