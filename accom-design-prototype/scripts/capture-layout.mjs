@@ -87,8 +87,17 @@ try {
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const offers=page.locator('#offers.ae-offers-ticket'),more=offers.locator('#aeOffersMore');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),3);
+  assert.equal(await offers.locator('.ae-ticket-saving').count(),0);
+  const ticketSpacing=await offers.locator('.ae-ticket-offer').first().evaluate(el=>{const s=getComputedStyle(el);return {top:parseFloat(s.paddingTop),bottom:parseFloat(s.paddingBottom),minHeight:parseFloat(s.minHeight),height:el.getBoundingClientRect().height};});
+  assert.equal(ticketSpacing.top,9);assert.equal(ticketSpacing.bottom,9);assert.equal(ticketSpacing.minHeight,44);
+  if(width>=1440)assert.ok(ticketSpacing.height<=54,label+': offer row too tall');
+
   await more.click();assert.equal(await more.getAttribute('aria-expanded'),'true');
   assert.equal(await offers.locator('.ae-ticket-row:visible').count(),4);
+  assert.equal(await offers.locator('.ae-ticket-title,.ae-ticket-description').count(),0);
+  assert.deepEqual(await offers.locator('.ae-ticket-copy').allTextContents(),["Book any room and Accomm by Emlen will give assured Cashback of upto £100*","Book any room and Property will give assured Cashback of upto £0*","Increase benefit with friends & get additional Group Discount of £50*","AE students get internship opportunities to earn upto £500/month*"]);
+  assert.equal(await offers.locator('.ae-ticket-copy strong').count(),4);
+
   for(const offer of await offers.locator('.ae-ticket-offer').all()){
    const name=await offer.getAttribute('data-offer');
    await offer.click();
