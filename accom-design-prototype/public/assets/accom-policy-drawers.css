@@ -1,0 +1,64 @@
+/* Shared House Rules and Payment & Fees policy reading component. */
+html body .content-column :is(#rules,#payments) .rules-surface{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ padding:0!important;box-shadow:none!important;overflow:visible!important;
+}
+html body .content-column :is(#rules,#payments) .rules-surface h2{margin:0 0 26px!important}
+html body .content-column :is(#rules,#payments) .policy-list{
+ background:#fff;border:1px solid #e9e7e5;border-radius:24px;
+ box-shadow:0 10px 28px rgba(22,22,22,.065),0 2px 6px rgba(22,22,22,.025);
+ padding:0 22px;overflow:hidden;
+}
+html body .content-column :is(#rules,#payments) .policy-item{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;
+ padding:20px 0;border-bottom:1px solid #e9e7e5;
+}
+html body .content-column :is(#rules,#payments) .policy-item:last-child{border-bottom:0}
+html body .content-column :is(#rules,#payments) .policy-item h3{
+ margin:0 0 6px!important;font:600 21px/1.25 var(--font-title)!important;
+ letter-spacing:-.025em;color:var(--ae-ink);
+}
+html body .content-column :is(#rules,#payments) .policy-item p{
+ margin:0!important;font:400 14px/1.6 var(--font-body)!important;color:var(--ae-muted);
+}
+html body .content-column :is(#rules,#payments) .policy-more{
+ border:0;background:transparent;color:var(--ae-red);padding:8px 0 8px 8px;min-height:44px;
+ white-space:nowrap;font:600 13px/1.3 var(--font-body);cursor:pointer;text-align:right;
+}
+html body .content-column :is(#rules,#payments) .policy-more:hover{text-decoration:underline;text-underline-offset:4px}
+html body dialog#policyDetailsDialog{
+ position:fixed!important;inset:0 0 0 auto!important;margin:0 0 0 auto!important;
+ width:min(760px,90vw)!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+ padding:0!important;border:0!important;border-radius:24px 0 0 24px!important;
+ background:#fff!important;color:var(--ae-ink);overflow:hidden!important;
+ transform:translateX(105%);transition:transform .36s cubic-bezier(.2,.8,.2,1);
+ box-shadow:-24px 0 72px #101d332b;
+}
+html body dialog#policyDetailsDialog.is-visible{transform:translateX(0)}
+html body dialog#policyDetailsDialog::backdrop{background:#101d3366;backdrop-filter:blur(4px)}
+html.policy-details-open,html.policy-details-open body{overflow:hidden!important}
+#policyDetailsDialog .policy-dialog-shell{height:100%;display:flex;flex-direction:column}
+#policyDetailsDialog .policy-dialog-head{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;
+ border-bottom:1px solid #e9e7e5;flex:none;
+}
+#policyDetailsDialog .policy-dialog-head h2{margin:0!important;font:600 24px/1.25 var(--font-title)!important;letter-spacing:-.025em}
+#policyDetailsDialog .policy-dialog-close{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--ae-ink);cursor:pointer}
+#policyDetailsDialog .policy-dialog-close:hover{background:#f5f3ef}
+#policyDetailsDialog .policy-dialog-close svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+#policyDetailsDialog .policy-dialog-body{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:28px}
+#policyDetailsDialog .policy-dialog-body ul{margin:0;padding-inline-start:20px;list-style:disc}
+#policyDetailsDialog .policy-dialog-body li{margin:0 0 12px;font:400 14px/1.7 var(--font-body);color:var(--ae-ink)}
+#policyDetailsDialog .policy-dialog-body li::marker{color:var(--ae-muted)}
+#policyDetailsDialog .policy-dialog-footer{flex:none;display:flex;justify-content:flex-end;padding:18px 28px max(18px,env(safe-area-inset-bottom));border-top:1px solid #e9e7e5}
+#policyDetailsDialog .policy-dialog-done{border:0;border-radius:14px;background:var(--ae-red);color:#fff;min-height:48px;min-width:150px;padding:0 24px;font:600 13px/1.3 var(--font-body);cursor:pointer}
+#policyDetailsDialog .policy-dialog-done:hover{background:var(--ae-deep)}
+@media(max-width:550px){
+ html body .content-column :is(#rules,#payments) .policy-list{padding:0 16px;border-radius:18px}
+ html body .content-column :is(#rules,#payments) .policy-item{grid-template-columns:minmax(0,1fr);gap:3px;padding:16px 0}
+ html body .content-column :is(#rules,#payments) .policy-item h3{font-size:19px!important}
+ html body .content-column :is(#rules,#payments) .policy-more{justify-self:start;padding:0;min-height:38px}
+ html body dialog#policyDetailsDialog{width:100vw!important;border-radius:0!important}
+ #policyDetailsDialog .policy-dialog-head,#policyDetailsDialog .policy-dialog-body,#policyDetailsDialog .policy-dialog-footer{padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){html body dialog#policyDetailsDialog{transition:none!important;transform:none!important}}
