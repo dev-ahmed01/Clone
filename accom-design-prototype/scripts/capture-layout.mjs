@@ -7,7 +7,7 @@ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-
 const base='http://127.0.0.1:4173';
 const results=[];
 try {
- for(const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['mobile',390,844],['small-mobile',360,800]]){
+ for(const [label,width,height] of [['wide',1920,1080],['desktop-large',1536,864],['desktop',1440,900],['laptop',1280,800],['tablet-wide',1024,768],['tablet',768,1024],['mobile-large',430,932],['mobile',390,844],['small-mobile',360,800]]){
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const response=await page.goto(base+'/listing-page-2.html',{waitUntil:'domcontentloaded'});
@@ -17,6 +17,45 @@ try {
   await page.evaluate(()=>document.fonts.ready);
   const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
   assert.ok(dimensions.scroll<=dimensions.viewport+2,label+': horizontal overflow');
+  const gallery=page.locator('#weGalGrid .we-tile');
+  await page.locator('#gDock button').first().waitFor({state:'visible'});
+  assert.equal(await gallery.count(),5);
+  const images=await gallery.locator('img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src')));
+  assert.ok(images.every(Boolean),label+': missing preview image');
+  const lightbox=page.locator('#lightbox');
+  const catCounts={'All Photos':7,'En suites':2,'Studios':2,'Shared spaces':2,'Exterior':1};
+  for(const [cat,count] of Object.entries(catCounts)){
+   const trigger=page.locator('#gDock button[data-cat="'+cat+'"]');
+   await trigger.click();
+   await lightbox.waitFor({state:'visible'});
+   assert.equal(await page.locator('#lbDock button[data-cat="'+cat+'"]').getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('#lbThumbs button').count(),count);
+   assert.equal(await page.locator('#lbCount').textContent(),'01 / '+String(count).padStart(2,'0'));
+   await page.locator('#lbNext').click();
+   assert.equal(await page.locator('#lbCount').textContent(),(count===1?'01':'02')+' / '+String(count).padStart(2,'0'));
+   await page.keyboard.press('ArrowLeft');
+   assert.equal(await page.locator('#lbCount').textContent(),'01 / '+String(count).padStart(2,'0'));
+   await page.keyboard.press('Escape');
+   await lightbox.waitFor({state:'hidden'});
+   assert.ok(await trigger.evaluate(el=>el===document.activeElement),label+': focus not restored');
+   await trigger.click();
+   await lightbox.waitFor({state:'visible'});
+   assert.equal(await page.locator('#lbDock button[data-cat="'+cat+'"]').getAttribute('aria-pressed'),'true');
+   await page.locator('#lbClose').click();
+   await lightbox.waitFor({state:'hidden'});
+  }
+  await gallery.nth(2).click();
+  await lightbox.waitFor({state:'visible'});
+  assert.equal(await page.locator('#lbCount').textContent(),'03 / 07');
+  await page.locator('#lbDock button[data-cat="Studios"]').click();
+  assert.equal(await page.locator('#lbCount').textContent(),'01 / 02');
+  await page.locator('#lbThumbs button').nth(1).click();
+  assert.equal(await page.locator('#lbCount').textContent(),'02 / 02');
+  await page.screenshot({path:new URL('client-gallery-lightbox-'+label+'.png',output).pathname});
+  await page.keyboard.press('Escape');
+  await lightbox.waitFor({state:'hidden'});
+  assert.deepEqual(await gallery.locator('img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src'))),images);
+  await page.screenshot({path:new URL('client-gallery-grid-'+label+'.png',output).pathname});
   assert.deepEqual(errors,[],label+': page error');
   await page.screenshot({path:new URL('listing-page-2-'+label+'.png',output).pathname,fullPage:true});
   for(const old of ['/listing.html','/listing-page-3.html']){

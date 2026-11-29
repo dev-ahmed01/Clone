@@ -323,3 +323,43 @@
   animation:none!important;transform:none!important;opacity:1!important;clip-path:none!important
  }
 }
+
+/* Workspace gallery parity: isolate the original WE material from Accom's
+   later sticky-navigation glass overrides. Keep the rating ribbon untouched. */
+html body :is(#gDock,#lbDock).we-dock{
+ background:linear-gradient(125deg,rgba(255,255,255,.30),rgba(255,255,255,.08) 55%,rgba(255,255,255,.22))!important;
+ border:1px solid rgba(255,255,255,.55)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+ backdrop-filter:blur(20px) saturate(180%)!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.65)!important;
+}
+html body :is(#gDock,#lbDock).we-dock::before{background:rgba(22,18,16,.30)!important}
+html body :is(#gDock,#lbDock) .we-dock__thumb{
+ background:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important;
+}
+html body :is(#gDock,#lbDock) button{
+ font:600 13.5px/1 'Poppins',Arial,sans-serif;
+ color:rgba(255,255,255,.94)!important;text-shadow:0 1px 8px rgba(0,0,0,.25);
+}
+html body :is(#gDock,#lbDock) button:hover{color:#fff!important}
+html body :is(#gDock,#lbDock) button.is-on{color:#161616!important;text-shadow:none}
+#weGal .we-gal__shell{
+ padding:12px;border-radius:30px;
+ background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(255,255,255,.66));
+ border:1px solid rgba(255,255,255,.95);
+ box-shadow:0 22px 54px rgba(56,37,28,.08),inset 0 1px #fff;
+}
+#weGal .we-tile{border-radius:20px}
+@media(min-width:1101px){#gDock{max-width:calc(45.94% - 28px)}}
+@media(max-width:760px){
+ #weGal .we-gal__shell{padding:8px;border-radius:24px}
+ #weGal .we-tile{border-radius:16px}
+ #gDock{left:16px;top:16px;max-width:calc(100% - 32px)}
+ html body :is(#gDock,#lbDock) button{font-size:12.5px;padding:10px 13px;min-height:44px}
+}
+@supports not (backdrop-filter:blur(1px)){
+ html body :is(#gDock,#lbDock).we-dock{background:rgba(22,18,16,.65)!important}
+}
+@media(prefers-contrast:more){
+ html body :is(#gDock,#lbDock).we-dock{background:rgba(22,18,16,.8)!important}
+}
