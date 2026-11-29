@@ -77,8 +77,15 @@ try {
    await page.waitForTimeout(200);
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
    const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
-   assert.ok(railGaps.every(g=>g<=24&&g>=0),label+': excessive empty spacing '+JSON.stringify(railGaps));
-   assert.ok(railGaps[0]<=19&&railGaps[1]<=19,label+': top booking card spacing '+JSON.stringify(railGaps));
+   assert.ok(railGaps.every(g=>g>=-1),label+': overlapping booking groups '+JSON.stringify(railGaps));
+   assert.ok(railGaps[0]<=19,label+': name and price should remain grouped');
+   const groupLayout=await rail.evaluate(el=>{
+    const card=el.getBoundingClientRect(),style=getComputedStyle(el),head=el.querySelector('.rail-property-head').getBoundingClientRect(),price=el.querySelector('.rail-summary').getBoundingClientRect(),cta=el.querySelector('.rail-controls').getBoundingClientRect(),nearby=el.querySelector('.rail-nearby').getBoundingClientRect();
+    return {bottom:card.bottom-nearby.bottom-parseFloat(style.borderBottomWidth),padding:parseFloat(style.paddingBottom),top:head.top-card.top-parseFloat(style.borderTopWidth),paddingTop:parseFloat(style.paddingTop),above:cta.top-price.bottom,below:nearby.top-cta.bottom,dividers:[...el.querySelectorAll('.rail-walk-row')].map(r=>{const s=getComputedStyle(r);return parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth)})};
+   });
+   assert.ok(Math.abs(groupLayout.bottom-groupLayout.padding)<3&&Math.abs(groupLayout.top-groupLayout.paddingTop)<3,label+': booking groups not anchored '+JSON.stringify(groupLayout));
+   assert.ok(Math.abs(groupLayout.above-groupLayout.below)<3,label+': CTAs not centered between price and nearby panel '+JSON.stringify(groupLayout));
+   assert.ok(groupLayout.dividers.every(x=>x===0),label+': landmark divider remains');
    assert.ok(await railSave.evaluate(el=>{const b=el.getBoundingClientRect(),h=el.closest('.rail-property-head').getBoundingClientRect();return Math.abs((b.y+b.height/2)-(h.y+(h.height-parseFloat(getComputedStyle(el.closest('.rail-property-head')).paddingBottom))/2))<3}),label+': save not vertically aligned');
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
    assert.equal(scrollable.overflow,'visible');
