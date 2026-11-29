@@ -56,6 +56,13 @@ try {
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const rail=page.locator('.cta-aside .booking-card');
+  if(width<1200){
+   const bar=page.locator('.mobile-cta');assert.ok(await bar.isVisible(),label+': missing mobile booking bar');
+   const b=await bar.boundingBox();assert.ok(Math.abs(b.y+b.height-height)<2&&b.x>=0&&b.x+b.width<=width+1,label+': mobile booking bar not pinned');
+   assert.ok(await bar.locator('button').evaluate(el=>el.getBoundingClientRect().height>=44),label+': mobile tap target too small');
+   await bar.locator('button').click();await page.locator('#enquiryDialog').waitFor({state:'visible'});await page.keyboard.press('Escape');await page.locator('#enquiryDialog').waitFor({state:'hidden'});
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  }
   if(await rail.isVisible()){
    const galleryRect=await page.locator('#weGal').boundingBox(),railRect=await rail.boundingBox();
    assert.ok(railRect.y>=galleryRect.y+galleryRect.height+31,label+': rail touches gallery');
@@ -68,10 +75,12 @@ try {
    await page.waitForTimeout(500);
    const geometry=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),nav=document.querySelector('#scrollNav').getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect(),col=document.querySelector('.content-column').getBoundingClientRect(),sticky=el.parentElement;return {position:getComputedStyle(sticky).position,topGap:r.top-header.bottom,bottomGap:innerHeight-r.bottom,navRight:nav.right,navLeft:nav.left,colRight:col.right,colLeft:col.left,railLeft:r.left};});
    assert.equal(geometry.position,'sticky',label+': rail lost sticky position');
-   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&Math.abs(geometry.bottomGap-Number.parseFloat(padding.edge))<3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
+   assert.ok(Math.abs(geometry.topGap-Number.parseFloat(padding.edge))<3&&Math.abs(geometry.bottomGap-Math.max(Number.parseFloat(padding.edge),height-(hdr.y+hdr.height)-Number.parseFloat(padding.edge)-640))<3,label+': bad sticky edge clearance '+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.navRight-geometry.colRight)<2&&Math.abs(geometry.navLeft-geometry.colLeft)<2&&geometry.navRight<geometry.railLeft,label+': nav overlaps rail '+JSON.stringify(geometry));
    assert.equal(await rail.locator('.rail-title').textContent(),'Starting from');
    assert.equal(padding.top,height<=550?'12px':height<=700?'16px':'20px');
+   const buttonHeights=await rail.locator('.rail-controls > button').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
+   assert.ok(buttonHeights.every(h=>h>=33&&h<=61)&&Math.abs(buttonHeights[0]-buttonHeights[1])<2,label+': oversized or mismatched booking buttons '+JSON.stringify(buttonHeights));
    const oldY=(await rail.boundingBox()).y;
    await page.evaluate(()=>window.scrollBy({top:400,behavior:'instant'}));
    await page.waitForTimeout(200);
@@ -298,8 +307,8 @@ try {
    if(await rail.isVisible()){
     await page.evaluate(id=>window.scrollTo({top:document.getElementById(id).getBoundingClientRect().top+scrollY-200,behavior:'instant'}),sectionId);
     await page.waitForTimeout(300);
-    const edge=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector('.site-header').getBoundingClientRect();return {top:r.top-h.bottom,bottom:innerHeight-r.bottom,gap:parseFloat(getComputedStyle(el.closest('.cta-aside')).getPropertyValue('--rail-edge-gap'))};});
-    assert.ok(Math.abs(edge.top-edge.gap)<3&&Math.abs(edge.bottom-edge.gap)<3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
+    const edge=await rail.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.querySelector('.site-header').getBoundingClientRect();return {top:r.top-h.bottom,bottom:innerHeight-r.bottom,headerBottom:h.bottom,gap:parseFloat(getComputedStyle(el.closest('.cta-aside')).getPropertyValue('--rail-edge-gap'))};});
+    assert.ok(Math.abs(edge.top-edge.gap)<3&&Math.abs(edge.bottom-Math.max(edge.gap,height-edge.headerBottom-edge.gap-640))<3,label+': sticky rail lost equal edges at '+sectionId+' '+JSON.stringify(edge));
    }
   }
   const faqTrigger=page.locator('#aeFaqViewAll'),faqDrawer=page.locator('#aeFaqDialog');
