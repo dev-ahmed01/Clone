@@ -168,22 +168,26 @@ html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail] .section-nav-tr
 @media(prefers-reduced-motion:reduce){.rail-save-toggle{transition:none!important}}
 
 
-/* Approved booking-card layout: compact identity and price at top,
-   vertically centered actions, one divider-free landmark panel at the bottom. */
+
+/* Fill the measured rail with three useful groups rather than empty bands.
+   Intrinsic sizing on short screens; grow the buttons and landmark rows on tall screens. */
 @media(min-width:901px){
  html body .site-container .cta-aside .booking-card.booking-card--compact{
-  display:grid!important;
-  grid-template-rows:auto auto minmax(min-content,1fr) auto;
+  display:grid!important;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto minmax(min-content,.85fr) minmax(min-content,1.15fr);
   height:max(0px,var(--ae-rail-available,calc(100dvh - var(--ae-rail-top,108px) - var(--rail-edge-gap))))!important;
   min-height:min-content!important;max-height:none!important;
-  align-content:stretch!important;gap:12px!important;
+  align-content:stretch!important;justify-items:stretch!important;gap:12px!important;
  }
+ html body .site-container .cta-aside .booking-card.booking-card--compact > *{width:100%!important;max-width:none!important;box-sizing:border-box}
  html body .site-container .cta-aside .booking-card--compact .rail-property-head{border-bottom:0!important;padding-bottom:0!important}
  html body .site-container .cta-aside .booking-card--compact .rail-summary{display:flex!important;flex-direction:column;gap:4px;padding:0!important;margin:0!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-summary .rail-title{margin:0!important}
  html body .site-container .cta-aside .booking-card--compact .rail-summary .price-line{margin:0!important}
- html body .site-container .cta-aside .booking-card--compact .rail-controls{align-self:center!important;gap:10px!important}
- html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{display:block!important;align-self:end!important;height:auto!important;min-height:0!important;margin:0!important}
- html body .site-container .cta-aside .booking-card--compact .rail-nearby-list{display:grid!important;grid-template-rows:repeat(3,auto);gap:0!important;align-content:start}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls{display:grid!important;grid-template-rows:repeat(2,minmax(min-content,1fr));align-self:stretch!important;gap:10px!important;min-height:0}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > button,html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{height:100%!important;max-height:none!important;width:100%!important;align-self:stretch!important;margin:0!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{display:grid!important;grid-template-rows:auto minmax(min-content,1fr);align-self:stretch!important;height:auto!important;min-height:0!important;margin:0!important;gap:6px}
+ html body .site-container .cta-aside .booking-card--compact .rail-nearby-list{display:grid!important;grid-template-rows:repeat(3,minmax(min-content,1fr));gap:0!important;align-content:stretch}
  html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{border:0!important;box-shadow:none!important;align-items:center;align-content:center}
  html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row::before,
  html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row::after{content:none!important}
@@ -191,6 +195,10 @@ html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail] .section-nav-tr
 }
 @media(min-width:901px) and (min-height:701px){
  html body .site-container .cta-aside .booking-card.booking-card--compact{gap:16px!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-property-name{font-size:clamp(25px,2.3vw,36px)!important}
+ html body .site-container .cta-aside .booking-card.booking-card--compact .price-line #railPrice{font-size:clamp(30px,4.4vh,40px)!important}
+ html body .site-container .cta-aside .booking-card--compact .rail-summary{gap:7px}
+ html body .site-container .cta-aside .booking-card--compact .rail-controls > button,html body .site-container .cta-aside .booking-card--compact .rail-controls > .primary-button + .outline-button{min-height:48px!important}
  html body .site-container .cta-aside .booking-card--compact .rail-nearby.rail-nearby--compact{padding:14px!important}
  html body .site-container .cta-aside .booking-card--compact .rail-nearby--compact .rail-walk-row{min-height:40px!important}
 }
@@ -204,5 +212,5 @@ html body > #scrollNav.section-nav.ae-nav-ready[data-split-rail] .section-nav-tr
  html body .site-container .cta-aside .booking-card--compact .rail-summary{gap:2px}
 }
 @media(min-width:1200px) and (max-height:400px){
- html body .site-container .cta-aside .booking-card.booking-card--compact{height:auto!important}
+ html body .site-container .cta-aside .booking-card.booking-card--compact{height:auto!important;grid-template-rows:auto auto auto auto}
 }

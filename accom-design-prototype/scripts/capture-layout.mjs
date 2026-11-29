@@ -77,7 +77,7 @@ try {
    await page.waitForTimeout(200);
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
    const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
-   assert.ok(railGaps.every(g=>g>=-1),label+': overlapping booking groups '+JSON.stringify(railGaps));
+   assert.ok(railGaps.every(g=>g>=-1&&g<=19),label+': excessive empty space or overlapping booking groups '+JSON.stringify(railGaps));
    assert.ok(railGaps[0]<=19,label+': name and price should remain grouped');
    const groupLayout=await rail.evaluate(el=>{
     const card=el.getBoundingClientRect(),style=getComputedStyle(el),head=el.querySelector('.rail-property-head').getBoundingClientRect(),price=el.querySelector('.rail-summary').getBoundingClientRect(),cta=el.querySelector('.rail-controls').getBoundingClientRect(),nearby=el.querySelector('.rail-nearby').getBoundingClientRect();
@@ -86,6 +86,13 @@ try {
    assert.ok(Math.abs(groupLayout.bottom-groupLayout.padding)<3&&Math.abs(groupLayout.top-groupLayout.paddingTop)<3,label+': booking groups not anchored '+JSON.stringify(groupLayout));
    assert.ok(Math.abs(groupLayout.above-groupLayout.below)<3,label+': CTAs not centered between price and nearby panel '+JSON.stringify(groupLayout));
    assert.ok(groupLayout.dividers.every(x=>x===0),label+': landmark divider remains');
+   const fill=await rail.evaluate(el=>{
+    const card=el.getBoundingClientRect(),cs=getComputedStyle(el),controls=el.querySelector('.rail-controls'),c=controls.getBoundingClientRect(),buttons=[...controls.querySelectorAll('button')].map(b=>b.getBoundingClientRect()),panel=el.querySelector('.rail-nearby'),p=panel.getBoundingClientRect(),ps=getComputedStyle(panel),rows=[...panel.querySelectorAll('.rail-walk-row')].map(r=>r.getBoundingClientRect());
+    return {contentWidth:el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ctaWidth:c.width,panelWidth:p.width,ctaTop:buttons[0].top-c.top,ctaBottom:c.bottom-buttons.at(-1).bottom,landmarkBottom:p.bottom-rows.at(-1).bottom-parseFloat(ps.borderBottomWidth),landmarkPadding:parseFloat(ps.paddingBottom),rowHeight:rows.map(r=>r.height),width:card.width};
+   });
+   assert.ok(Math.abs(fill.ctaWidth-fill.contentWidth)<3&&Math.abs(fill.panelWidth-fill.contentWidth)<3,label+': booking groups not full width '+JSON.stringify(fill));
+   assert.ok(Math.abs(fill.ctaTop)<3&&Math.abs(fill.ctaBottom)<3,label+': wasted CTA track space '+JSON.stringify(fill));
+   assert.ok(Math.abs(fill.landmarkBottom-fill.landmarkPadding)<3,label+': wasted landmark panel space '+JSON.stringify(fill));
    assert.ok(await railSave.evaluate(el=>{const b=el.getBoundingClientRect(),h=el.closest('.rail-property-head').getBoundingClientRect();return Math.abs((b.y+b.height/2)-(h.y+(h.height-parseFloat(getComputedStyle(el.closest('.rail-property-head')).paddingBottom))/2))<3}),label+': save not vertically aligned');
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
    assert.equal(scrollable.overflow,'visible');
