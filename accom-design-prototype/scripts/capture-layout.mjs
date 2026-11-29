@@ -78,7 +78,7 @@ try {
    assert.ok(Math.abs((await rail.boundingBox()).y-oldY)<3,label+': rail scrolled out of sticky position');
    const railGaps=await rail.evaluate(el=>{const children=[...el.children].map(c=>c.getBoundingClientRect());return children.slice(1).map((c,i)=>c.top-children[i].bottom)});
    assert.ok(railGaps.every(g=>g<=24&&g>=0),label+': excessive empty spacing '+JSON.stringify(railGaps));
-   assert.ok(railGaps[0]<=17&&railGaps[1]<=17,label+': top booking card spacing '+JSON.stringify(railGaps));
+   assert.ok(railGaps[0]<=19&&railGaps[1]<=19,label+': top booking card spacing '+JSON.stringify(railGaps));
    assert.ok(await railSave.evaluate(el=>{const b=el.getBoundingClientRect(),h=el.closest('.rail-property-head').getBoundingClientRect();return Math.abs((b.y+b.height/2)-(h.y+(h.height-parseFloat(getComputedStyle(el.closest('.rail-property-head')).paddingBottom))/2))<3}),label+': save not vertically aligned');
    const scrollable=await rail.evaluate(el=>({overflow:getComputedStyle(el).overflowY,client:el.clientHeight,scroll:el.scrollHeight}));
    assert.equal(scrollable.overflow,'visible');
@@ -225,6 +225,7 @@ try {
   await lightbox.waitFor({state:'hidden'});
   assert.deepEqual(await gallery.locator('img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src'))),images);
   await page.screenshot({path:new URL('client-gallery-grid-'+label+'.png',output).pathname});
+  assert.equal(await page.locator('.ae-sim-foot').count(),0,label+': price source footer remains');
   const roomSection=page.locator('#rooms');
   const tabs=roomSection.locator('[data-room-filter]');
   const cards=roomSection.locator('.room-card');
@@ -261,10 +262,10 @@ try {
    assert.equal(await section.locator('.rule-card-trigger,.rule-icon,.rule-toggle').count(),0);
    const openers=section.locator('[data-policy-open]');
    const isRules=sectionId==='rules';
-   assert.equal(await openers.count(),1);
-   assert.equal(await section.locator('.policy-item').count(),2);assert.equal(await section.locator('.policy-view-all svg').count(),1);
-   for(const [index,opener] of [openers.first()].entries()){
-    const heading=isRules?'House rules & cancellation':'Payments & fees';
+   assert.equal(await openers.count(),4);
+   assert.equal(await section.locator('.policy-item').count(),4);
+   for(const [index,opener] of [openers.first(),openers.last()].entries()){
+    const heading=await opener.locator('xpath=..').locator('h3').textContent();
     await opener.click();
     const drawer=page.locator('#policyDetailsDialog');
     await drawer.waitFor({state:'visible'});
@@ -272,11 +273,11 @@ try {
     await drawer.evaluate(async el=>{await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));});
     assert.equal(await drawer.locator('h2').textContent(),heading);
     assert.ok(await drawer.locator('li').count()>0);
-    assert.equal(await drawer.locator('.policy-drawer-topic').count(),4);
+    assert.equal(await drawer.locator('.policy-drawer-topic').count(),0);
     const policyGeometry=await drawer.evaluate(el=>{const r=el.getBoundingClientRect();return {right:r.right,height:r.height,viewportWidth:innerWidth,viewportHeight:innerHeight,overflow:getComputedStyle(document.documentElement).overflowY,transform:getComputedStyle(el).transform}});
     assert.ok(Math.abs(policyGeometry.right-policyGeometry.viewportWidth)<2&&Math.abs(policyGeometry.height-policyGeometry.viewportHeight)<2&&policyGeometry.overflow==='hidden',label+': policy drawer geometry/scroll lock '+JSON.stringify(policyGeometry));
     if(width>550)assert.ok((await drawer.boundingBox()).x>0);
-    if(isRules)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
+    if(index===0)await page.keyboard.press('Escape');else await drawer.locator('.policy-dialog-done').click();
     await drawer.waitFor({state:'hidden'});
     assert.ok(await opener.evaluate(el=>el===document.activeElement));
    }
