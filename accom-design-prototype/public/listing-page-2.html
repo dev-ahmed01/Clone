@@ -4282,7 +4282,9 @@ if(orderedOverview){
  let frame=0;
  const update=()=>{frame=0;
   const gap=parseFloat(getComputedStyle(rail).getPropertyValue('--rail-edge-gap'))||16;
-  const headerBottom=header.getBoundingClientRect().bottom;
+  /* Measure the pinned header geometry, not its transient rectangle while a modal locks scrolling. */
+  const pinnedInset=parseFloat(getComputedStyle(header).top)||0;
+  const headerBottom=pinnedInset+header.getBoundingClientRect().height;
   const top=Math.max(0,headerBottom)+gap;
   rail.style.setProperty('--ae-rail-top',top+'px');
   const available=Math.max(0,window.innerHeight-top-gap);
