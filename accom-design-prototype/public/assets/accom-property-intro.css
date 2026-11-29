@@ -1,0 +1,44 @@
+/* Unified property introduction: no gallery rating ribbon or separate About card.
+   Keep existing review content and shared feature pills; only the overview layout changes. */
+html body .site-container .content-column #overview.ae-unified-intro{
+ padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+}
+html body .site-container #overview.ae-unified-intro .property-heading{
+ padding:32px 0 0!important;margin:0!important;border:0;align-items:flex-start;min-height:0;gap:16px;
+}
+html body #property-identity>div:first-child{padding-left:0!important}
+html body .content-column #overview.ae-unified-intro > #about.about-editorial{
+ padding:0!important;margin:20px 0 0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0;
+}
+html body .content-column #overview.ae-unified-intro #about .about-editorial-surface{
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:0;overflow:visible;
+}
+html body .content-column #overview.ae-unified-intro #about .about-editorial-lede{
+ margin:0 0 20px!important;max-width:none;font:400 var(--ae-subheading)/1.65 var(--font-body)!important;
+}
+html body .content-column #overview.ae-unified-intro #about .about-feature-pills{margin:0!important}
+html body .content-column #overview.ae-unified-intro #about .about-editorial-actions{justify-content:flex-end;margin:18px 0 0!important}
+html body #overview.ae-unified-intro #about .about-view-more:hover svg{transform:translateX(3px)}
+/* Right-hand reading drawer, independent of the other existing dialogs. */
+html body dialog#aboutDetailsDialog{
+ inset:0 0 0 auto!important;margin:0 0 0 auto!important;width:min(760px,90vw)!important;max-width:100vw!important;
+ height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+ border-radius:28px 0 0 28px!important;
+ transform:translate3d(105%,0,0);transform-origin:right center;
+ box-shadow:-35px 0 90px rgba(10,24,43,.18);
+ transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .28s ease;
+}
+html body dialog#aboutDetailsDialog.is-visible{transform:translate3d(0,0,0);opacity:1}
+html body dialog#aboutDetailsDialog::backdrop{background:rgba(8,20,37,.5);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+html body dialog#aboutDetailsDialog .about-detail-topbar{padding:16px clamp(20px,3vw,36px)}
+html body dialog#aboutDetailsDialog .about-detail-content{width:100%;max-width:none;min-height:0;overflow-y:auto;padding:0 clamp(20px,3vw,36px) 40px!important}
+html body dialog#aboutDetailsDialog .about-detail-hero{padding:32px 0 26px}
+html body dialog#aboutDetailsDialog .about-detail-hero h2{font:700 var(--ae-h2)/1.13 var(--font-title)!important}
+html body dialog#aboutDetailsDialog .about-detail-hero>p:last-child{font:400 var(--ae-subheading)/1.65 var(--font-body)!important}
+@media(max-width:550px){
+ html body .site-container #overview.ae-unified-intro .property-heading{padding-top:24px!important}
+ html body .content-column #overview.ae-unified-intro > #about.about-editorial{margin-top:16px!important}
+ html body dialog#aboutDetailsDialog{width:100vw!important;border-radius:0!important}
+ html body dialog#aboutDetailsDialog .about-detail-content{padding-inline:18px!important}
+}
+@media(prefers-reduced-motion:reduce){html body dialog#aboutDetailsDialog{transition:none!important;transform:none!important}}
