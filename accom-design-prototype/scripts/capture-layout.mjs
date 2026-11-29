@@ -212,6 +212,32 @@ try {
   await lightbox.waitFor({state:'hidden'});
   assert.deepEqual(await gallery.locator('img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src'))),images);
   await page.screenshot({path:new URL('client-gallery-grid-'+label+'.png',output).pathname});
+  const roomSection=page.locator('#rooms');
+  const tabs=roomSection.locator('[data-room-filter]');
+  const cards=roomSection.locator('.room-card');
+  assert.ok(await cards.count()>1,label+': no room cards');
+  const initialCount=await roomSection.locator('.room-card:visible').count();
+  assert.equal(await roomSection.locator('.room-filter').evaluate(el=>getComputedStyle(el).borderRadius),'999px');
+  assert.equal(await tabs.first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(237, 32, 36)');
+  for(const type of ['ensuite','studio']){
+   await roomSection.locator('[data-room-filter="'+type+'"]').click();
+   assert.equal(await roomSection.locator('[data-room-filter="'+type+'"]').getAttribute('aria-pressed'),'true');
+   const visible=roomSection.locator('.room-card:visible');
+   assert.ok(await visible.count()>0 && await visible.count()<initialCount,label+': category filter failed');
+  }
+  await roomSection.locator('[data-room-filter="all"]').click();
+  assert.equal(await roomSection.locator('.room-card:visible').count(),initialCount);
+  const card=cards.first();
+  assert.equal(await card.locator('.room-description').count(),1);
+  assert.equal(await card.locator('.room-facts svg path[d="m5 12 4 4L19 6"]').count(),3);
+  assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect();return el.scrollWidth<=el.clientWidth+2 && r.right<=innerWidth+1;}),label+': room card overflow');
+  assert.ok(await card.locator('.room-media').evaluate(el=>el.getBoundingClientRect().height>80),label+': room image collapsed');
+  await card.locator('[data-room-details]').click();
+  await page.locator('#roomDetailsDialog').waitFor({state:'visible'});
+  await page.keyboard.press('Escape');
+  await page.locator('#roomDetailsDialog').waitFor({state:'hidden'});
+  await roomSection.scrollIntoViewIfNeeded();
+  await page.screenshot({path:new URL('client-room-cards-'+label+'.png',output).pathname});
   assert.deepEqual(errors,[],label+': page error');
   await page.screenshot({path:new URL('listing-page-2-'+label+'.png',output).pathname,fullPage:true});
   for(const old of ['/listing.html','/listing-page-3.html']){
