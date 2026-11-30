@@ -11,7 +11,7 @@
   const images=(Array.isArray(p.gallery)?p.gallery:[]).map(x=>safeImage(x?.url)).filter(Boolean);
   if(!images.length)return null;
   const price=p.from_price==null?null:Number(p.from_price);
-  return {id:'cms-'+p.id,name:p.name,city:p.city||'',address:[p.address,p.city,p.postcode,p.country].filter(Boolean).join(', '),price:Number.isFinite(price)?price:null,currency:p.currency||'GBP',period:p.price_period||'week',types:Array.isArray(p.room_types)?p.room_types:[],bills:!!p.bills_included,features:Array.isArray(p.highlights)?p.highlights:[],near:p.university||'',images,url:origin+'/property/'+encodeURIComponent(p.slug),local:false};
+  return {id:'cms-'+p.id,name:p.name,city:p.city||'',address:[p.address,p.city,p.postcode,p.country].filter(Boolean).join(', '),price:Number.isFinite(price)?price:null,currency:p.currency||'GBP',period:p.price_period||'week',types:Array.isArray(p.room_types)?p.room_types:[],bills:!!p.bills_included,features:Array.isArray(p.highlights)?p.highlights:[],near:p.university||'',booking:{cashback:p.cashback?.accom,propertyCashback:p.cashback?.property,groupDiscount:p.cashback?.group},images,url:origin+'/property/'+encodeURIComponent(p.slug),local:false};
  };
  fetch(origin+'/api/listing-catalogue',{credentials:'omit',cache:'no-store'}).then(response=>{
   if(!response.ok)throw Error('Catalogue unavailable');return response.json();
