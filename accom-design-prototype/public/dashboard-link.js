@@ -16,6 +16,20 @@
   } catch (_) { return; }
 
   var loginUrl = new URL('/login', origin).href;
+  // Use the same trusted dashboard origin for the public legal index.
+  var legalUrl = new URL('/legal', origin).href;
+  var footer = document.querySelector('.page-footer, .site-footer, footer');
+  if (footer && !footer.querySelector('[data-accom-legal-link]') &&
+      !Array.from(footer.querySelectorAll('a')).some(function (a) { return a.textContent.trim().toLowerCase() === 'legal'; })) {
+    var legal = document.createElement('a');
+    legal.textContent = 'Legal';
+    legal.href = legalUrl;
+    legal.setAttribute('data-accom-legal-link', '');
+    legal.style.color = 'inherit';
+    legal.style.textDecoration = 'underline';
+    legal.style.textUnderlineOffset = '3px';
+    footer.appendChild(legal);
+  }
   document.querySelectorAll('.site-nav-login').forEach(function (anchor) {
     anchor.setAttribute('href', loginUrl);
     anchor.setAttribute('aria-label', 'Log in to Accom by Emlen dashboard');
