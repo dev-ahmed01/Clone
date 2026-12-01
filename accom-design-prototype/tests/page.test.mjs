@@ -32,7 +32,9 @@ test('home, archive and secure dashboard bridge remain available',async()=>{
  assert.match(login,/href="listing-page\.html"/);
  assert.doesNotMatch(login,/type="password"/);
  assert.ok(bridge.includes("new URL('/login', origin)"));
- assert.ok(config.includes("window.AE_DASHBOARD_ORIGIN = '';"));
+ assert.ok(config.includes("window.AE_DASHBOARD_ORIGIN = 'https://dashboard.skillsalazar.com';"));
+ const page=await read('listing-page.html');
+ assert.match(page, /<footer class="page-footer-shell">[^]*?<a href="https:\/\/dashboard\.skillsalazar\.com\/legal">Legal<\/a>[^]*?<\/footer>/);
 });
 
 test('payments precede rules and removed landmark categories have no pins',async()=>{
