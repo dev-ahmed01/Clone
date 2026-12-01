@@ -37,7 +37,7 @@ chmod -R a+rX "$PUBLIC"
 docker compose -f "$COMPOSE" config --quiet
 docker compose -f "$COMPOSE" up -d --build
 
-for page in listing.html listing-page-2.html listing-page-3.html; do
+for page in listing-page.html listing.html listing-page-2.html listing-page-3.html; do
   echo "Verifying $page"
   matched=0
   for attempt in $(seq 1 20); do

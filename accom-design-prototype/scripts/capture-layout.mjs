@@ -10,7 +10,7 @@ try {
  for(const [label,width,height] of [['wide',1920,1080],['desktop-large',1536,864],['desktop',1440,900],['laptop',1280,800],['short-desktop',1366,600],['very-short-desktop',1280,480],['tablet-wide',1024,768],['tablet',768,1024],['mobile-large',430,932],['mobile',390,844],['small-mobile',360,800]]){
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const response=await page.goto(base+'/listing-page-2.html',{waitUntil:'domcontentloaded'});
+  const response=await page.goto(base+'/listing-page.html',{waitUntil:'domcontentloaded'});
   assert.equal(response.status(),200);
   await page.locator('#property-identity').waitFor();
   for(const id of ['weGal','rooms','amenities','location','rules','payments','faqs','similar-properties']) assert.equal(await page.locator('#'+id).count(),1,label+': missing '+id);
@@ -44,7 +44,7 @@ try {
   await page.evaluate(()=>window.scrollTo({top:900,behavior:'instant'}));
   const sectionNav=page.locator('#scrollNav');
   await sectionNav.waitFor({state:'visible'});
-  assert.deepEqual(await sectionNav.locator('a').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['#overview','#offers','#amenities','#location','#rooms','#rules','#payments','#faqs','#reviews']);
+  assert.deepEqual(await sectionNav.locator('a').evaluateAll(els=>els.map(el=>el.getAttribute('href'))),['#overview','#offers','#amenities','#location','#rooms','#payments','#rules','#faqs','#reviews']);
   assert.equal(await sectionNav.locator('.section-nav-actions').count(),0);
   assert.equal(await page.locator('#ambassadorsHeading').textContent(),'Book here and meet us there!');
   assert.equal(await page.locator('.ae-ambassador-eligibility').textContent(),'After booking iQ Kingston with us, you will become eligible to apply as an Ambassador!');
@@ -171,9 +171,9 @@ try {
   assert.equal(await landmarks.locator('.ae-landmarks-map-foot').count(),0);
   assert.equal(await landmarks.locator('.ae-landmark-category h3').first().textContent(),'Universities & colleges');
   assert.equal(await landmarks.locator('.ae-landmark-category h3').nth(1).textContent(),'Stations & transport');
-  assert.equal(await landmarks.locator('[data-point]').count(),13);
+  assert.equal(await landmarks.locator('[data-point]').count(),8);
   assert.equal(await landmarks.locator('[data-point="2-0"]').count(),0);
-  assert.deepEqual(await landmarks.locator('.ae-landmark-number').allTextContents(),Array.from({length:13},(_,i)=>String(i+1)));
+  assert.deepEqual(await landmarks.locator('.ae-landmark-number').allTextContents(),Array.from({length:8},(_,i)=>String(i+1)));
   assert.ok((await landmarks.locator('.ae-landmarks-map-stage').boundingBox()).height>100);
   await landmarks.locator('[data-point="1-0"]').click();
   assert.equal(await landmarks.locator('[data-point="1-0"]').getAttribute('aria-pressed'),'true');
@@ -326,10 +326,10 @@ try {
   await faqDrawer.waitFor({state:'hidden'});
   assert.ok(await faqTrigger.evaluate(el=>el===document.activeElement));
   assert.deepEqual(errors,[],label+': page error');
-  await page.screenshot({path:new URL('listing-page-2-'+label+'.png',output).pathname,fullPage:true});
-  for(const old of ['/listing.html','/listing-page-3.html']){
+  await page.screenshot({path:new URL('listing-page-'+label+'.png',output).pathname,fullPage:true});
+  for(const old of ['/listing.html','/listing-page-2.html','/listing-page-3.html']){
    await page.goto(base+old+'?qa=1#rooms');
-   await page.waitForURL('**/listing-page-2.html?qa=1#rooms');
+   await page.waitForURL('**/listing-page.html?qa=1#rooms');
    assert.equal(await page.locator('#rooms').count(),1);
   }
   results.push({label,width,height,dimensions});
