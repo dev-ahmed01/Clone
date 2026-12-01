@@ -29,3 +29,6 @@ html body dialog#amenitiesDialog.ae-amx-category-drawer::backdrop{background:rgb
 #amenitiesDialog [data-amx-category="bills"] li svg{color:#16834d}
 @media(max-width:550px){html body dialog#amenitiesDialog.ae-amx-category-drawer{width:100vw!important;border-radius:0!important}#amenitiesDialog.ae-amx-category-drawer .about-detail-content{padding:24px 18px!important}#amenitiesDialog .ae-amx-subcategory ul{grid-template-columns:1fr;gap:9px}}
 @media(prefers-reduced-motion:reduce){html body dialog#amenitiesDialog.ae-amx-category-drawer{transition:none!important;transform:none!important}#amenities .ae-amx-more svg{transition:none}}
+
+/* The green Bills Included card already has its own edge; no extra separator below it. */
+#amenities.amenities-compact .amx-groups .amx-group.amx-group-common{border-top:0!important}
