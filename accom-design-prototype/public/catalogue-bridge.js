@@ -22,6 +22,7 @@
    const index=properties.findIndex(p=>normalized(p.name)===normalized(entry.name)&&normalized(p.city||'Kingston')===normalized(entry.city));
    if(index>=0)properties.splice(index,1,entry);else properties.push(entry);
   }
+  if(typeof refreshCatalogueChoices==='function')refreshCatalogueChoices();
   render();
  }).catch(()=>{/* Keep the existing catalogue if the CMS is temporarily unavailable. */});
 })();
