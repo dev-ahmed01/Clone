@@ -7,7 +7,8 @@ test('archive additional filters precede main bar filters',()=>{
  const ids=[...html.matchAll(/<input type="hidden" id="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(new Set(ids).size,ids.length);
  for(const m of html.matchAll(/data-mirror="([^"]+)"/g))assert.ok(ids.includes(m[1]),m[1]);
- const tabs=[...html.matchAll(/data-filter-tab="([^"]+)"/g)].map(m=>m[1]);
+ const nav=html.match(/<nav class="archive-filter-tabs"[^>]*>[\s\S]*?<\/nav>/)[0];
+ const tabs=[...nav.matchAll(/data-filter-tab="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(tabs.slice(0,3),['locality','commute','amenity']);
  assert.deepEqual(tabs.slice(-9),['sort','city','university','budget','moveIn','payment','pending-5','type','bills']);
  for(const id of ['pending-20','pending-19','offer','rating','pending-27'])assert.ok(!tabs.includes(id));
