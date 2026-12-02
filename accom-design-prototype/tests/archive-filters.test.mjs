@@ -11,7 +11,7 @@ test('archive additional filters precede main bar filters',()=>{
  const tabs=[...nav.matchAll(/data-filter-tab="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(tabs.slice(0,3),['locality','commute','amenity']);
  assert.deepEqual(tabs.slice(-9),['sort','city','university','budget','moveIn','payment','pending-5','type','bills']);
- for(const id of ['pending-20','pending-19','offer','rating','pending-27'])assert.ok(!tabs.includes(id));
+ for(const id of ['pending-20','pending-19','offer','rating','pending-27','pending-26','pending-12','pending-6','pending-7','pending-8'])assert.ok(!tabs.includes(id));
  assert.match(html,/<select data-mirror="amenity" multiple>/);
 });
 test('archive filters require all selected amenities and exclude unknown data',()=>{
