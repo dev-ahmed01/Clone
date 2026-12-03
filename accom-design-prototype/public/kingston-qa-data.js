@@ -1,4 +1,4 @@
-/* Amber research snapshots; QA scenarios are intentionally synthetic. */
+/* Property source snapshots and separate synthetic QA fixtures. */
 window.KINGSTON_QA=[
   {
     "id": "arbury",
@@ -112,7 +112,8 @@ window.KINGSTON_QA=[
         "En suite",
         "Studio"
       ]
-    }
+    },
+    "imageSource": "No verified photos supplied."
   },
   {
     "id": "bright",
@@ -190,7 +191,8 @@ window.KINGSTON_QA=[
       "types": [
         "En suite"
       ]
-    }
+    },
+    "imageSource": "No verified photos supplied."
   },
   {
     "id": "quebec",
@@ -256,7 +258,8 @@ window.KINGSTON_QA=[
     "local": true,
     "url": "kingston-qa-property.html?id=quebec",
     "images": [
-      "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20480%22%3E%3Crect%20width%3D%22800%22%20height%3D%22480%22%20fill%3D%22%23f1eee9%22%2F%3E%3Cpath%20d%3D%22M270%20315V165L400%2090%20530%20165V315Z%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M370%20315V230H430V315%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22390%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22%235b5149%22%3EQA%20placeholder%20%C2%B7%20no%20property%20photograph%3C%2Ftext%3E%3C%2Fsvg%3E"
+      "https://uniacco.imgix.net/inventory/Quebec_House_room_1.webp?auto=format&fit=max&w=800",
+      "https://uniacco.imgix.net/inventory/Quebec_House_common_area_1.webp?auto=format&fit=max&w=800"
     ],
     "qa": {
       "moveIn": "October",
@@ -272,7 +275,8 @@ window.KINGSTON_QA=[
       "types": [
         "Studio"
       ]
-    }
+    },
+    "imageSource": "Existing archive photo references, not independently verified."
   },
   {
     "id": "axo",
@@ -330,7 +334,8 @@ window.KINGSTON_QA=[
     "local": true,
     "url": "kingston-qa-property.html?id=axo",
     "images": [
-      "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20480%22%3E%3Crect%20width%3D%22800%22%20height%3D%22480%22%20fill%3D%22%23f1eee9%22%2F%3E%3Cpath%20d%3D%22M270%20315V165L400%2090%20530%20165V315Z%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M370%20315V230H430V315%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22390%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22%235b5149%22%3EQA%20placeholder%20%C2%B7%20no%20property%20photograph%3C%2Ftext%3E%3C%2Fsvg%3E"
+      "https://uniacco.imgix.net/inventory/Standard_Studio_room_XRge4za.jpeg?auto=format&fit=max&w=800",
+      "https://uniacco.imgix.net/inventory/Standard_Studio_room1_9hbMKhF.jpeg?auto=format&fit=max&w=800"
     ],
     "qa": {
       "moveIn": "November",
@@ -346,7 +351,8 @@ window.KINGSTON_QA=[
       "types": [
         "Studio"
       ]
-    }
+    },
+    "imageSource": "Existing archive photo references, not independently verified."
   },
   {
     "id": "davidson",
@@ -412,7 +418,8 @@ window.KINGSTON_QA=[
     "local": true,
     "url": "kingston-qa-property.html?id=davidson",
     "images": [
-      "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20480%22%3E%3Crect%20width%3D%22800%22%20height%3D%22480%22%20fill%3D%22%23f1eee9%22%2F%3E%3Cpath%20d%3D%22M270%20315V165L400%2090%20530%20165V315Z%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M370%20315V230H430V315%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22390%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22%235b5149%22%3EQA%20placeholder%20%C2%B7%20no%20property%20photograph%3C%2Ftext%3E%3C%2Fsvg%3E"
+      "https://uniacco.imgix.net/inventory/Classic_Ensuite_room_1FhvHKP.jpg?auto=format&fit=max&w=800",
+      "https://uniacco.imgix.net/inventory/Davidson_House_kitchen.webp?auto=format&fit=max&w=800"
     ],
     "qa": {
       "moveIn": "December",
@@ -429,7 +436,8 @@ window.KINGSTON_QA=[
         "En suite",
         "Studio"
       ]
-    }
+    },
+    "imageSource": "Existing archive photo references, not independently verified."
   },
   {
     "id": "tribu",
@@ -512,7 +520,8 @@ window.KINGSTON_QA=[
       "types": [
         "Studio"
       ]
-    }
+    },
+    "imageSource": "No verified photos supplied."
   },
   {
     "id": "rex",
@@ -590,7 +599,8 @@ window.KINGSTON_QA=[
       "types": [
         "Studio"
       ]
-    }
+    },
+    "imageSource": "No verified photos supplied."
   },
   {
     "id": "vibe",
@@ -636,7 +646,8 @@ window.KINGSTON_QA=[
     "local": true,
     "url": "kingston-qa-property.html?id=vibe",
     "images": [
-      "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20480%22%3E%3Crect%20width%3D%22800%22%20height%3D%22480%22%20fill%3D%22%23f1eee9%22%2F%3E%3Cpath%20d%3D%22M270%20315V165L400%2090%20530%20165V315Z%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M370%20315V230H430V315%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22390%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22%235b5149%22%3EQA%20placeholder%20%C2%B7%20no%20property%20photograph%3C%2Ftext%3E%3C%2Fsvg%3E"
+      "https://uniacco.imgix.net/inventory/9_Bed_Cluster_En-suite_-_Ground_Floo_room.jpeg?auto=format&fit=max&w=800",
+      "https://uniacco.imgix.net/inventory/9_Bed_Cluster_En-suite_-_Ground_Floo_kitchen.jpeg?auto=format&fit=max&w=800"
     ],
     "qa": {
       "moveIn": "March",
@@ -653,7 +664,8 @@ window.KINGSTON_QA=[
         "En suite",
         "Non en suite"
       ]
-    }
+    },
+    "imageSource": "Existing archive photo references, not independently verified."
   },
   {
     "id": "penrhyn",
@@ -692,7 +704,8 @@ window.KINGSTON_QA=[
     "local": true,
     "url": "kingston-qa-property.html?id=penrhyn",
     "images": [
-      "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20480%22%3E%3Crect%20width%3D%22800%22%20height%3D%22480%22%20fill%3D%22%23f1eee9%22%2F%3E%3Cpath%20d%3D%22M270%20315V165L400%2090%20530%20165V315Z%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M370%20315V230H430V315%22%20fill%3D%22none%22%20stroke%3D%22%23b1a69a%22%20stroke-width%3D%228%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22390%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22%235b5149%22%3EQA%20placeholder%20%C2%B7%20no%20property%20photograph%3C%2Ftext%3E%3C%2Fsvg%3E"
+      "https://uniacco.imgix.net/inventory/Studio_swkbgG0.jpg?auto=format&fit=max&w=800",
+      "https://uniacco.imgix.net/inventory/Studio1_jrUtQP7.jpg?auto=format&fit=max&w=800"
     ],
     "qa": {
       "moveIn": "September",
@@ -709,7 +722,8 @@ window.KINGSTON_QA=[
         "Studio",
         "Flat"
       ]
-    }
+    },
+    "imageSource": "Existing archive photo references, not independently verified."
   },
   {
     "id": "melrose",
@@ -780,6 +794,7 @@ window.KINGSTON_QA=[
       "types": [
         "En suite"
       ]
-    }
+    },
+    "imageSource": "No verified photos supplied."
   }
 ];
