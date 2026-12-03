@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#FAF7F2" name="theme-color"/>
-<meta name="description" content="Internal property QA preview, not a booking page."/>
-<title>Property QA · accom by Emlen</title>
+<meta name="description" content="Student accommodation listing preview."/>
+<title>Student accommodation · accom by Emlen</title>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ed2024'/%3E%3Ccircle cx='22' cy='10' r='3' fill='white'/%3E%3C/svg%3E" rel="icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -3246,10 +3246,11 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 <link rel="stylesheet" href="assets/accom-room-cards.css?v=20261129-compact">
 <link rel="stylesheet" href="assets/accom-policy-drawers.css?v=20261129-restored-rows">
 <style>
-.qa-notice{background:#ffedc7;color:#473600;padding:12px;text-align:center;font-size:13px;font-weight:600}
-.qa-gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:18px 0 24px}.qa-gallery img{width:100%;height:100%;min-height:140px;object-fit:cover;border-radius:12px}.qa-gallery img:first-child{grid-row:span 2}.qa-gallery img:not(:first-child){max-height:160px}.qa-nav{display:flex;flex-wrap:wrap;gap:12px;position:sticky;top:0;background:white;padding:12px;z-index:5}.qa-nav a{color:inherit;font-size:13px}.qa-section{padding:24px 0;border-bottom:1px solid #eee}.qa-section h2{margin-bottom:16px}.qa-pill{display:inline-block;border:1px solid #ddd;border-radius:18px;padding:7px 12px;margin:3px;font-size:13px}.qa-room{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;border:1px solid #e7e7e7;border-radius:14px;margin:10px 0;padding:12px}.qa-room img{width:100%;border-radius:8px}.qa-room p{font-size:13px;margin:4px 0}.qa-price{font-weight:700;font-size:20px}.qa-map{width:100%;height:300px;border:0;border-radius:14px}.qa-detail summary{cursor:pointer;padding:10px 0;font-weight:600}.qa-detail p{font-size:14px}.qa-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,1fr);gap:30px}.qa-rail{position:sticky;top:100px;align-self:start;border:1px solid #ddd;border-radius:18px;padding:20px;background:white}.qa-button{display:block;background:#ed2024;color:white;padding:12px;border-radius:10px;text-align:center;margin:12px 0;text-decoration:none}.qa-meta{color:#667285;font-size:12px}.qa-footer{padding:30px 0}.qa-section,.qa-rail{scroll-margin-top:120px}@media(max-width:800px){.qa-layout{display:block}.qa-rail{position:static;margin:20px 0}.qa-gallery{grid-template-columns:1fr 1fr}.qa-gallery img:first-child{grid-column:span 2;grid-row:auto}.qa-room{grid-template-columns:85px 1fr}.qa-room .qa-price{grid-column:2}.qa-nav{position:static}}
+body.qa-loading{visibility:hidden}.qa-badge{display:inline-flex;align-items:center;border:1px solid #e9c87e;background:#fff6df;color:#76551c;font:600 11px Poppins,sans-serif;padding:4px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap;margin-left:10px}.qa-source-link{display:inline-block;font-size:12px;color:inherit;margin-top:8px;text-decoration:underline}.qa-note{font-size:13px;line-height:1.6;opacity:.85}.qa-gallery-empty{display:grid;place-items:center;min-height:280px;border-radius:14px;background:#f0ece5;color:#635c53;font:500 14px Poppins,sans-serif;padding:24px;text-align:center}.qa-gallery-empty svg{width:32px;height:32px;display:block;margin:0 auto 12px}.qa-offer-empty{padding:16px 20px}.qa-snapshot{font-size:11px;line-height:1.45;margin-top:6px;color:#6e6a60}.qa-review-summary{padding:20px;min-width:0;width:100%}.we-gal__grid.qa-few-photos{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(180px,350px)!important}.we-gal__grid.qa-few-photos .we-tile{grid-area:auto!important;min-height:180px}.we-gal__grid.qa-few-photos .we-tile[hidden]{display:none!important}.we-gal__grid.qa-few-photos .we-tile img{height:100%;width:100%;object-fit:cover}@media(max-width:600px){.we-gal__grid.qa-few-photos{grid-template-rows:minmax(150px,240px)!important}.qa-gallery-empty{min-height:180px}}
 </style></head>
-<body><svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
+<body class="qa-loading">
+<a class="skip-link" href="#overview">Skip to listing details</a>
+<svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
 <symbol id="heart" viewbox="0 0 24 24"><path d="M20.8 8.7c0 4.9-8.8 10.5-8.8 10.5S3.2 13.6 3.2 8.7c0-4.7 6-6.2 8.8-2.2 2.8-4 8.8-2.5 8.8 2.2Z"></path></symbol>
 <symbol id="pin" viewbox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></symbol>
 <symbol id="arrow" viewbox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"></path></symbol>
@@ -3276,34 +3277,1287 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 <header class="site-header ae-glass-header" id="top"><div class="header-inner">
 <a class="logo" href="/" aria-label="Accom by Emlen home"><span class="logo-mark"><i></i></span><span class="logo-name">accom<small>BY EMLEN</small></span></a>
 <nav aria-label="Top navigation" class="header-links" id="aeHeaderLinks"><a class="ae-site-home" href="/">Home</a><a class="ae-site-listings" href="listing-archive.html">Listings</a><a href="#rooms">Explore rooms</a><a href="#amenities">Amenities</a><a href="#location">Location</a></nav>
-<div class="header-actions"><a class="header-contact" href="listing-archive.html">QA archive</a><button type="button" class="ae-header-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="aeHeaderLinks"><span></span><span></span><span></span></button></div>
-</div></header><div class="qa-notice">INTERNAL QA · not bookable · real property facts and synthetic test scenarios are separate</div><main class="site-container" id="qa-root"><p>Loading QA property…</p></main><script src="kingston-qa-data.js"></script><script>
+<div class="header-actions"><button class="header-contact" data-enquire="" type="button">Get help <svg><use href="#arrow"></use></svg></button><button type="button" class="ae-header-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="aeHeaderLinks"><span></span><span></span><span></span></button></div>
+</div></header>
+<nav aria-label="Jump to listing sections" class="section-nav listing-wide-nav ae-nav-ready" id="scrollNav">
+ <div class="section-nav-track" id="navTrack">
+  <span class="ae-nav-liquid-thumb" aria-hidden="true"></span>
+  <a class="active" href="#overview" aria-current="location">Overview</a>
+  <a href="#offers">Offers</a>
+  <a href="#amenities">Amenities</a>
+  <a href="#location">Location</a>
+  <a href="#rooms">Room Types</a>
+  <a href="#payments">Payment &amp; Fees</a>
+  <a href="#rules">House Rules</a>
+
+  <a href="#faqs">FAQs</a>
+  <a href="#reviews">Reviews</a>
+ </div>
+</nav>
+
+<main class="site-container">
+<div class="gallery-ribbon-frame">
+<section class="we-gal accom-we-gallery" id="weGal" aria-label="Student accommodation room and shared-space photo examples">
+  <div class="we-gal__shell">
+    <div class="we-dock we-dock--grid" id="gDock" role="group" aria-label="Student accommodation photo categories"></div>
+    <div class="we-gal__grid" id="weGalGrid" data-count="5"></div>
+  </div>
+</section>
+</div>
+<div class="layout">
+<div class="content-column">
+<div id="overview" class="property-about-slot ae-unified-intro">
+<div class="property-heading" id="property-identity">
+<div><div class="property-title-row"><h1>iQ Kingston</h1></div><p class="property-address"><svg><use href="#pin"></use></svg> 15 Wood Street, Kingston upon Thames, KT1 1TY</p></div>
+<div class="heading-end"><div class="heading-actions"><button aria-pressed="false" class="text-action save-toggle" type="button"><svg><use href="#heart"></use></svg><span>Save</span></button><button class="text-action" id="shareButton" type="button"><svg><use href="#share"></use></svg> Share</button></div></div>
+</div>
+<div aria-hidden="true" class="nav-sentinel"></div>
+<div class="property-story-section about-editorial" id="about">
+  <div class="about-editorial-surface">
+    <p class="about-editorial-lede about-meta-preview">Explore iQ Kingston student accommodation in Kingston upon Thames, with en suite rooms, private studios, bills included, study spaces and easy access to campus.</p>
+    <ul class="about-feature-pills" aria-label="Property features">
+      <li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19V5m18 14V9M3 14h18v5H3m3-9h6a4 4 0 0 1 4 4"/></svg><span class="about-feature-divider" aria-hidden="true"></span><span>En suites &amp; studios</span></li>
+      <li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18m-6 5h3"/></svg><span class="about-feature-divider" aria-hidden="true"></span><span>Bills included</span></li>
+      <li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13h18v2c0 3-2.5 5-5.5 5h-7C5.5 20 3 18 3 15v-2Zm2 0V6a2 2 0 0 1 2-2h2m0 0v3m0-3 2 2"/></svg><span class="about-feature-divider" aria-hidden="true"></span><span>Private bathrooms</span></li>
+      <li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20c-2-2-5-3-9-3V5c4 0 7 1 9 3m0 12c2-2 5-3 9-3V5c-4 0-7 1-9 3m0 0v12"/></svg><span class="about-feature-divider" aria-hidden="true"></span><span>Study spaces</span></li>
+      <li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8v8M3 10v4m15-6v8m3-6v4M6 12h12"/></svg><span class="about-feature-divider" aria-hidden="true"></span><span>On-site gym</span></li>
+      <li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span class="about-feature-divider" aria-hidden="true"></span><span>24/7 security</span></li>
+    </ul>
+    <div class="about-editorial-actions">
+      <button class="about-view-more" id="aboutViewMore" type="button" aria-haspopup="dialog" aria-controls="aboutDetailsDialog">
+        View more <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+<section class="section ae-offers-ticket" id="offers" aria-labelledby="offers-heading">
+  <header class="ae-ticket-header">
+    <div class="ae-ticket-heading"><h2 id="offers-heading">Offers</h2></div>
+    <svg class="ae-ticket-watermark" aria-hidden="true" viewBox="0 0 80 80"><path d="M9 9h31l31 31-31 31L9 40Z" fill="currentColor" stroke="none"/><circle cx="23" cy="23" r="4" fill="white" stroke="none"/><path d="m34 48 17-17" stroke="white" stroke-width="4"/><circle cx="34" cy="33" r="4" stroke="white" stroke-width="3"/><circle cx="51" cy="49" r="4" stroke="white" stroke-width="3"/></svg>
+  </header>
+  <ul class="ae-ticket-list" aria-label="Cashback, discounts and student opportunities">
+    <li class="ae-ticket-row"><button type="button" class="ae-ticket-offer" data-enquire="" data-offer="Accom by Emlen cashback (up to £100)" aria-label="Unlock offer: Accom by Emlen cashback (up to £100)">
+      <span class="ae-ticket-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 13.5 11 4H4v7l9.5 9.5a1.5 1.5 0 0 0 2.1 0l4.9-4.9a1.5 1.5 0 0 0 0-2.1Z" fill="#FFE4E3"/><circle cx="7.5" cy="7.5" r="1.25" fill="none"/></svg></span>
+      <span class="ae-ticket-copy">Book any room and Accomm by Emlen will give assured <strong>Cashback of upto £100</strong>*</span>
+      <svg class="ae-ticket-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </button></li>
+    <li class="ae-ticket-row"><button type="button" class="ae-ticket-offer" data-enquire="" data-offer="Property cashback (currently £0)" aria-label="Unlock offer: Property cashback (currently £0)">
+      <span class="ae-ticket-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 13.5 11 4H4v7l9.5 9.5a1.5 1.5 0 0 0 2.1 0l4.9-4.9a1.5 1.5 0 0 0 0-2.1Z" fill="#FFE4E3"/><circle cx="7.5" cy="7.5" r="1.25" fill="none"/></svg></span>
+      <span class="ae-ticket-copy">Book any room and Property will give assured <strong>Cashback of upto £0</strong>*</span>
+      <svg class="ae-ticket-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </button></li>
+    <li class="ae-ticket-row"><button type="button" class="ae-ticket-offer" data-enquire="" data-offer="Group discount (£50)" aria-label="Unlock offer: Group discount (£50)">
+      <span class="ae-ticket-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 13.5 11 4H4v7l9.5 9.5a1.5 1.5 0 0 0 2.1 0l4.9-4.9a1.5 1.5 0 0 0 0-2.1Z" fill="#FFE4E3"/><circle cx="7.5" cy="7.5" r="1.25" fill="none"/></svg></span>
+      <span class="ae-ticket-copy">Increase benefit with friends &amp; get additional <strong>Group Discount of £50</strong>*</span>
+      <svg class="ae-ticket-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </button></li>
+    <li class="ae-ticket-row" id="aeExtraOffer" hidden><button type="button" class="ae-ticket-offer" data-enquire="" data-offer="AE student internship opportunities (up to £500/month)" aria-label="Unlock offer: AE student internship opportunities (up to £500/month)">
+      <span class="ae-ticket-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 13.5 11 4H4v7l9.5 9.5a1.5 1.5 0 0 0 2.1 0l4.9-4.9a1.5 1.5 0 0 0 0-2.1Z" fill="#FFE4E3"/><circle cx="7.5" cy="7.5" r="1.25" fill="none"/></svg></span>
+      <span class="ae-ticket-copy">AE students get internship opportunities to earn upto <strong>£500/month</strong>*</span>
+      <svg class="ae-ticket-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </button></li>
+  </ul>
+  <div class="ae-ticket-footer"><button type="button" id="aeOffersMore" aria-expanded="false" aria-controls="aeExtraOffer"><span>View more offers</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div>
+</section>
+
+
+<section class="section amenities-redesign amenities-compact" id="amenities" aria-labelledby="amenitiesHeading">
+  <div class="amx-surface">
+    <header class="amx-head"><h2 id="amenitiesHeading">Amenities that make a difference.</h2></header>
+    <div class="amx-groups">
+      <section class="amx-group amx-group-special" aria-labelledby="amx-category-1">
+        <div class="amx-group-head"><h3 id="amx-category-1">Special Amenities</h3></div>
+        <div class="amx-grid" role="list" aria-label="Special Amenities">
+          <div class="amx-item" role="listitem"><span>Study spaces</span></div>
+          <div class="amx-item" role="listitem"><span>On-site gym</span></div>
+          <div class="amx-item" role="listitem"><span>Cinema room</span></div>
+          <div class="amx-item" role="listitem"><span>Games & social spaces</span></div>
+          <div class="amx-item" role="listitem"><span>Roof terrace</span></div>
+        </div>
+        <div class="ae-amx-category-action"><button class="ae-amx-more" type="button" data-amx-open="special" aria-label="View more special amenities" aria-haspopup="dialog" aria-controls="amenitiesDialog">View more <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      </section>
+      <section class="amx-group amx-group-bills" aria-labelledby="amx-category-2" aria-label="Bills included in rent">
+        <div class="amx-group-head"><h3 id="amx-category-2">Bills Included</h3><span class="amx-included-note">Included in rent</span></div>
+        <div class="amx-grid" role="list" aria-label="Bills Included">
+          <div class="amx-item" role="listitem"><span>Wi-Fi</span></div>
+          <div class="amx-item" role="listitem"><span>Electricity</span></div>
+          <div class="amx-item" role="listitem"><span>Heating</span></div>
+          <div class="amx-item" role="listitem"><span>Water</span></div>
+          <div class="amx-item" role="listitem"><span>Contents insurance</span></div>
+        </div>
+        <div class="ae-amx-category-action"><button class="ae-amx-more" type="button" data-amx-open="bills" aria-label="View more bills included" aria-haspopup="dialog" aria-controls="amenitiesDialog">View more <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      </section>
+      <section class="amx-group amx-group-common" aria-labelledby="amx-category-3">
+        <div class="amx-group-head"><h3 id="amx-category-3">Common Amenities</h3></div>
+        <div class="amx-grid" role="list" aria-label="Common Amenities">
+          <div class="amx-item" role="listitem"><span>Reception & parcels</span></div>
+          <div class="amx-item" role="listitem"><span>On-site laundry</span></div>
+          <div class="amx-item" role="listitem"><span>Secure bike storage</span></div>
+          <div class="amx-item" role="listitem"><span>24/7 security</span></div>
+        </div>
+        <div class="ae-amx-category-action"><button class="ae-amx-more" type="button" data-amx-open="common" aria-label="View more common amenities" aria-haspopup="dialog" aria-controls="amenitiesDialog">View more <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      </section>
+    </div>
+    
+  </div>
+</section>
+<section class="section ae-location-section" id="location" aria-label="Location">
+ <div class="ae-location-grid">
+  <article class="ae-location-card ae-location-map-card">
+   <div class="ae-location-map-head"><h3>iQ Kingston</h3></div>
+   <div class="ae-location-frame"><iframe title="Google Maps showing iQ Kingston and its neighbourhood" src="https://maps.google.com/maps?q=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;z=15&amp;output=embed" loading="lazy" tabindex="-1" inert referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </article>
+  <article class="ae-location-card ae-location-landmarks">
+   <h3>Nearby landmarks</h3>
+   <div class="ae-location-landmark-list">
+    <a class="ae-location-landmark" href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20University%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston University, approximately 15 minutes"><span class="ae-location-landmark-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/></svg></span><div class="ae-location-landmark-text"><strong>Kingston University</strong></div><span class="ae-location-time"><strong>15</strong><small>min walk</small></span></a>
+    <a class="ae-location-landmark" href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20College%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston College, approximately 9 minutes"><span class="ae-location-landmark-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/></svg></span><div class="ae-location-landmark-text"><strong>Kingston College</strong></div><span class="ae-location-time"><strong>9</strong><small>min walk</small></span></a>
+    <a class="ae-location-landmark" href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20Railway%20Station%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston Railway Station, approximately 4 minutes"><span class="ae-location-landmark-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M12 3v7M8 17l-2 4m10-4 2 4M8.5 14h.01m7 0h.01"/></svg></span><div class="ae-location-landmark-text"><strong>Kingston Railway Station</strong></div><span class="ae-location-time"><strong>4</strong><small>min walk</small></span></a>
+   </div>
+   <button type="button" class="ae-location-view-all" id="aeLocationViewAll" aria-haspopup="dialog" aria-controls="aeLandmarksDialog">View all landmarks</button>
+  </article>
+ </div>
+</section>
+<section class="section ae-ambassador-section" id="ambassadors" aria-labelledby="ambassadorsHeading">
+  <div class="ae-ambassador-compact">
+    <header class="ae-ambassador-intro">
+      <h2 id="ambassadorsHeading">Book here and meet us there!</h2>
+      <p>More than just a room! Meet our accommodation and university ambassadors, settle into life abroad and make friends from day one.</p>
+    </header>
+    <div class="ae-ambassador-types">
+      <div class="ae-ambassador-type"><h3>Accommodation<br/> Ambassadors</h3><div class="ae-ambassador-portraits" aria-hidden="true"><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy2-rjxn6t0vmznhq17p9irg4l2adyuhjpib03ksl4opac.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/image-rjxmn1h1xelfl7x9oh6v72mcpa9mou1hy9q8anzq4k.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy1-rjxn6s31g5m7ef92f0ctk3atskz4c0eknyxb3uq3gk.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/></div></div>
+      <div class="ae-ambassador-type"><h3>University<br/> Ambassadors</h3><div class="ae-ambassador-portraits" aria-hidden="true"><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy2-rjxn6t0vmznhq17p9irg4l2adyuhjpib03ksl4opac.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/image-rjxmn1h1xelfl7x9oh6v72mcpa9mou1hy9q8anzq4k.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/><img src="https://accombyemlen.com/wp-content/uploads/elementor/thumbs/boy1-rjxn6s31g5m7ef92f0ctk3atskz4c0eknyxb3uq3gk.png" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="this.hidden=true"/></div></div>
+    </div>
+    <p class="ae-ambassador-eligibility">After booking iQ Kingston with us, <strong>you will become eligible to apply as an Ambassador!</strong></p>
+  </div>
+</section>
+<section class="section section-rooms rooms-redesign" id="rooms" aria-labelledby="roomsTitle">
+  <div class="rooms-wrap">
+    <header class="rooms-heading">
+      <div><h2 id="roomsTitle">Find a <span>room that fits.</span></h2><p>Explore en suite rooms and studios to find the right space for you.</p></div>
+    </header>
+    <nav class="rooms-toolbar" aria-label="Room type categories">
+      <div class="room-filter" role="group" aria-label="Filter rooms by type">
+        <button type="button" class="selected" data-room-filter="all" aria-pressed="true">All rooms</button>
+        <button type="button" data-room-filter="ensuite" aria-pressed="false">En suites</button>
+        <button type="button" data-room-filter="studio" aria-pressed="false">Studios</button>
+      </div>
+    </nav>
+    <div class="room-list" id="roomList" aria-label="Available room styles in the listing"></div>
+    
+  </div>
+</section>
+<section class="section payments-redesign" id="payments" aria-labelledby="paymentsTitle"><div class="rules-surface"><h2 id="paymentsTitle">Payments &amp; fees</h2><div class="policy-list"><article class="policy-item"><div><h3>Rent instalments</h3><p>Instalment payments may be available with a qualifying guarantor, subject to the current agreement.</p></div><button class="policy-more" type="button" data-policy-open="payments-1" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Rent instalments">View more</button></article>
+<article class="policy-item"><div><h3>Booking fee</h3><p>The amount of any booking fee and whether it is refundable can vary by academic year and contract.</p></div><button class="policy-more" type="button" data-policy-open="payments-2" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Booking fee">View more</button></article>
+<article class="policy-item"><div><h3>Deposit and cancellations</h3><p>Find out whether your chosen room requires a deposit and what happens if your plans change.</p></div><button class="policy-more" type="button" data-policy-open="payments-3" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Deposit and cancellations">View more</button></article>
+<article class="policy-item"><div><h3>Total contract cost</h3><p>The weekly rate is only part of the picture.</p></div><button class="policy-more" type="button" data-policy-open="payments-4" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Total contract cost">View more</button></article>
+</div></div></section>
+<section class="section house-rules-redesign" id="rules" aria-labelledby="rulesTitle"><div class="rules-surface"><h2 id="rulesTitle">House rules &amp; cancellation</h2><div class="policy-list"><article class="policy-item"><div><h3>Cancellation and visa conditions</h3><p>Conditions depend on your current signed agreement and may require supporting documents.</p></div><button class="policy-more" type="button" data-policy-open="rules-1" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Cancellation and visa conditions">View more</button></article>
+<article class="policy-item"><div><h3>Guests and visitors</h3><p>Visitor rules and overnight stays depend on the property's current house policy.</p></div><button class="policy-more" type="button" data-policy-open="rules-2" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Guests and visitors">View more</button></article>
+<article class="policy-item"><div><h3>Smoking and pets</h3><p>The listing describes non-smoking accommodation and restrictions on pets.</p></div><button class="policy-more" type="button" data-policy-open="rules-3" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Smoking and pets">View more</button></article>
+<article class="policy-item"><div><h3>Room requests and check-in</h3><p>Room allocation preferences depend on availability.</p></div><button class="policy-more" type="button" data-policy-open="rules-4" aria-haspopup="dialog" aria-controls="policyDetailsDialog" aria-label="View more about Room requests and check-in">View more</button></article>
+</div></div></section>
+
+
+<section class="section ae-workspace-faq" id="faqs" aria-labelledby="aeFaqTitle">
+  <div class="ae-faq-heading">
+    <h2 id="aeFaqTitle">FAQs</h2>
+  </div>
+  <div class="ae-faq-list" id="faqList">
+    <details class="ae-faq-item"><summary class="ae-faq-q"><span>What is included in the rent?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>The listing includes Wi-Fi, electricity, water, heating and contents insurance. Confirm details and any exclusions in your contract.</p></div></div></details>
+    <details class="ae-faq-item"><summary class="ae-faq-q"><span>What is the difference between an en suite and a studio?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>An en suite has its own bathroom and a shared kitchen. A studio has a private bathroom and its own kitchenette.</p></div></div></details>
+    <details class="ae-faq-item"><summary class="ae-faq-q"><span>Can I reserve a specific room?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Request a specific room or floor plan, subject to the operator's confirmed availability. An Accom enquiry is not a reservation.</p></div></div></details>
+    <details class="ae-faq-item"><summary class="ae-faq-q"><span>Is there a guarantor requirement?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>A guarantor may be required for instalment payments. Confirm the current requirement before paying a booking fee.</p></div></div></details>
+    <details class="ae-faq-item"><summary class="ae-faq-q"><span>Are viewings available?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Ask the property team for the latest viewing or virtual tour options.</p></div></div></details>
+  </div>
+  <div class="ae-faq-footer"><button id="aeFaqViewAll" class="ae-faq-view-all" type="button" aria-controls="aeFaqDialog" aria-haspopup="dialog" hidden><span>View more</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+</section>
+
+
+<section class="section ae-review-section" id="reviews" aria-labelledby="aeReviewsTitle">
+  <header class="ae-review-heading"><h2 id="aeReviewsTitle">Stories that make <span>student life feel better.</span></h2></header>
+  <div class="ae-review-window" id="aeReviewWindow" tabindex="0" aria-label="Student review summaries, scroll horizontally to explore">
+    <div class="ae-review-track" id="aeReviewTrack">
+      <div class="ae-review-group" id="aeReviewGroup">
+        <article class="ae-review-card"><div class="ae-review-top"><h3>Friendly team</h3><span aria-hidden="true">“</span></div><p>Praised the welcoming staff and said her silver en suite was clean when she arrived.</p><div class="ae-review-person"><span class="ae-review-initial" aria-hidden="true">LJ</span><div><strong><a href="https://amberstudent.com/places/iq-kingston-1709160215838" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Lisa J, original review">Lisa J</a></strong><small>Student review</small></div></div></article>
+        <article class="ae-review-card"><div class="ae-review-top"><h3>Facilities and support</h3><span aria-hidden="true">“</span></div><p>Enjoyed the facilities and gym, and appreciated the helpful team during his studies.</p><div class="ae-review-person"><span class="ae-review-initial" aria-hidden="true">EN</span><div><strong><a href="https://amberstudent.com/places/iq-kingston-1709160215838" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Evans N, original review">Evans N</a></strong><small>Student review</small></div></div></article>
+        <article class="ae-review-card"><div class="ae-review-top"><h3>Central location</h3><span aria-hidden="true">“</span></div><p>Valued the nearby shops and transport links, as well as the spacious rooms and gym.</p><div class="ae-review-person"><span class="ae-review-initial" aria-hidden="true">AS</span><div><strong><a href="https://amberstudent.com/places/iq-kingston-1709160215838" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Alexander S, original review">Alexander S</a></strong><small>Student review</small></div></div></article>
+        <article class="ae-review-card"><div class="ae-review-top"><h3>Everyday convenience</h3><span aria-hidden="true">“</span></div><p>Highlighted the cleanliness, friendly staff and convenient town-centre setting.</p><div class="ae-review-person"><span class="ae-review-initial" aria-hidden="true">HP</span><div><strong><a href="https://amberstudent.com/places/iq-kingston-1709160215838" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Himali P, original review">Himali P</a></strong><small>Student review</small></div></div></article>
+        <article class="ae-review-card"><div class="ae-review-top"><h3>Space to connect</h3><span aria-hidden="true">“</span></div><p>Liked the furnished room, social spaces and opportunities to relax between study sessions.</p><div class="ae-review-person"><span class="ae-review-initial" aria-hidden="true">SF</span><div><strong><a href="https://amberstudent.com/places/iq-kingston-1709160215838" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Stephen F, original review">Stephen F</a></strong><small>Student review</small></div></div></article>
+        <article class="ae-review-card"><div class="ae-review-top"><h3>Comfortable living</h3><span aria-hidden="true">“</span></div><p>Appreciated the riverside location, helpful team and on-site facilities, while noting summer heat.</p><div class="ae-review-person"><span class="ae-review-initial" aria-hidden="true">SL</span><div><strong><a href="https://amberstudent.com/places/iq-kingston-1709160215838" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Sierra L, original review">Sierra L</a></strong><small>Student review</small></div></div></article>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="section ae-similar-section" id="similar-properties" aria-label="Similar properties">
+ <div class="ae-sim-group" aria-labelledby="aeSimHeading-rent">
+  <div class="ae-sim-heading"><h2 id="aeSimHeading-rent">Similar Rent</h2></div>
+  <div class="ae-sim-carousel">
+   <button class="ae-sim-nav ae-sim-nav-left" type="button" data-sim-scroll="-1" aria-controls="aeSimRow-rent" aria-label="Previous similar rent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+   <div class="ae-sim-row" id="aeSimRow-rent" tabindex="0" aria-label="Similar Rent, scroll horizontally for more">
+<article class="ae-sim-card" data-property="quebec">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/quebec-house" target="_blank" rel="noopener noreferrer" aria-label="Explore Quebec House">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Quebec_House_room_1.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="Quebec House room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Quebec_House_common_area_1.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save Quebec House" aria-pressed="false" data-save-property="quebec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/quebec-house" target="_blank" rel="noopener noreferrer">
+  <h3>Quebec House</h3><span class="ae-sim-location">Cromwell Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£325</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="axo">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/axo-kingston" target="_blank" rel="noopener noreferrer" aria-label="Explore AXO Kingston">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Standard_Studio_room_XRge4za.jpeg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="AXO Kingston room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Standard_Studio_room1_9hbMKhF.jpeg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save AXO Kingston" aria-pressed="false" data-save-property="axo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/axo-kingston" target="_blank" rel="noopener noreferrer">
+  <h3>AXO Kingston</h3><span class="ae-sim-location">London Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£325</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="davidson">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/davidson-house" target="_blank" rel="noopener noreferrer" aria-label="Explore Davidson House">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Classic_Ensuite_room_1FhvHKP.jpg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="Davidson House room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Davidson_House_kitchen.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save Davidson House" aria-pressed="false" data-save-property="davidson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/davidson-house" target="_blank" rel="noopener noreferrer">
+  <h3>Davidson House</h3><span class="ae-sim-location">Penrhyn Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£295</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="penrhyn">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/one-penrhyn-road" target="_blank" rel="noopener noreferrer" aria-label="Explore One Penrhyn Road">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Studio_swkbgG0.jpg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="One Penrhyn Road room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Studio1_jrUtQP7.jpg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save One Penrhyn Road" aria-pressed="false" data-save-property="penrhyn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/one-penrhyn-road" target="_blank" rel="noopener noreferrer">
+  <h3>One Penrhyn Road</h3><span class="ae-sim-location">Penrhyn Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£295</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+   </div>
+   <button class="ae-sim-nav ae-sim-nav-right" type="button" data-sim-scroll="1" aria-controls="aeSimRow-rent" aria-label="Next similar rent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+ </div>
+ <div class="ae-sim-group" aria-labelledby="aeSimHeading-nearby">
+  <div class="ae-sim-heading"><h2 id="aeSimHeading-nearby">Nearby properties</h2></div>
+  <div class="ae-sim-carousel">
+   <button class="ae-sim-nav ae-sim-nav-left" type="button" data-sim-scroll="-1" aria-controls="aeSimRow-nearby" aria-label="Previous nearby properties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+   <div class="ae-sim-row" id="aeSimRow-nearby" tabindex="0" aria-label="Nearby properties, scroll horizontally for more">
+<article class="ae-sim-card" data-property="quebec">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/quebec-house" target="_blank" rel="noopener noreferrer" aria-label="Explore Quebec House">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Quebec_House_room_1.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="Quebec House room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Quebec_House_common_area_1.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save Quebec House" aria-pressed="false" data-save-property="quebec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/quebec-house" target="_blank" rel="noopener noreferrer">
+  <h3>Quebec House</h3><span class="ae-sim-location">Cromwell Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£325</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="penrhyn">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/one-penrhyn-road" target="_blank" rel="noopener noreferrer" aria-label="Explore One Penrhyn Road">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Studio_swkbgG0.jpg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="One Penrhyn Road room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Studio1_jrUtQP7.jpg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save One Penrhyn Road" aria-pressed="false" data-save-property="penrhyn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/one-penrhyn-road" target="_blank" rel="noopener noreferrer">
+  <h3>One Penrhyn Road</h3><span class="ae-sim-location">Penrhyn Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£295</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="davidson">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/davidson-house" target="_blank" rel="noopener noreferrer" aria-label="Explore Davidson House">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Classic_Ensuite_room_1FhvHKP.jpg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="Davidson House room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Davidson_House_kitchen.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save Davidson House" aria-pressed="false" data-save-property="davidson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/davidson-house" target="_blank" rel="noopener noreferrer">
+  <h3>Davidson House</h3><span class="ae-sim-location">Penrhyn Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£295</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="vibe">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/vibe-student-living" target="_blank" rel="noopener noreferrer" aria-label="Explore ViBe Student Living">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/9_Bed_Cluster_En-suite_-_Ground_Floo_room.jpeg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="ViBe Student Living room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/9_Bed_Cluster_En-suite_-_Ground_Floo_kitchen.jpeg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save ViBe Student Living" aria-pressed="false" data-save-property="vibe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/vibe-student-living" target="_blank" rel="noopener noreferrer">
+  <h3>ViBe Student Living</h3><span class="ae-sim-location">Cambridge Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£252</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+   </div>
+   <button class="ae-sim-nav ae-sim-nav-right" type="button" data-sim-scroll="1" aria-controls="aeSimRow-nearby" aria-label="Next nearby properties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+ </div>
+ <div class="ae-sim-group" aria-labelledby="aeSimHeading-popular">
+  <div class="ae-sim-heading"><h2 id="aeSimHeading-popular">Popular properties</h2></div>
+  <div class="ae-sim-carousel">
+   <button class="ae-sim-nav ae-sim-nav-left" type="button" data-sim-scroll="-1" aria-controls="aeSimRow-popular" aria-label="Previous popular properties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+   <div class="ae-sim-row" id="aeSimRow-popular" tabindex="0" aria-label="Popular properties, scroll horizontally for more">
+<article class="ae-sim-card" data-property="vibe">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/vibe-student-living" target="_blank" rel="noopener noreferrer" aria-label="Explore ViBe Student Living">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/9_Bed_Cluster_En-suite_-_Ground_Floo_room.jpeg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="ViBe Student Living room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/9_Bed_Cluster_En-suite_-_Ground_Floo_kitchen.jpeg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save ViBe Student Living" aria-pressed="false" data-save-property="vibe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/vibe-student-living" target="_blank" rel="noopener noreferrer">
+  <h3>ViBe Student Living</h3><span class="ae-sim-location">Cambridge Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£252</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="davidson">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/davidson-house" target="_blank" rel="noopener noreferrer" aria-label="Explore Davidson House">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Classic_Ensuite_room_1FhvHKP.jpg?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="Davidson House room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Davidson_House_kitchen.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save Davidson House" aria-pressed="false" data-save-property="davidson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/davidson-house" target="_blank" rel="noopener noreferrer">
+  <h3>Davidson House</h3><span class="ae-sim-location">Penrhyn Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£295</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+<article class="ae-sim-card" data-property="quebec">
+ <a class="ae-sim-media" href="https://uniacco.com/uk/kingston/quebec-house" target="_blank" rel="noopener noreferrer" aria-label="Explore Quebec House">
+  <img class="ae-sim-photo ae-sim-photo-primary" src="https://uniacco.imgix.net/inventory/Quebec_House_room_1.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="Quebec House room">
+  <img class="ae-sim-photo ae-sim-photo-secondary" src="https://uniacco.imgix.net/inventory/Quebec_House_common_area_1.webp?auto=format&amp;fit=max&amp;w=800" loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span>
+ </a>
+ <button type="button" class="ae-sim-save" aria-label="Save Quebec House" aria-pressed="false" data-save-property="quebec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+ <a class="ae-sim-info" href="https://uniacco.com/uk/kingston/quebec-house" target="_blank" rel="noopener noreferrer">
+  <h3>Quebec House</h3><span class="ae-sim-location">Cromwell Road, Kingston</span>
+  <div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£325</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div>
+ </a>
+</article>
+   </div>
+   <button class="ae-sim-nav ae-sim-nav-right" type="button" data-sim-scroll="1" aria-controls="aeSimRow-popular" aria-label="Next popular properties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+ </div>
+
+</section>
+
+
+</div>
+<aside aria-label="Starting room price and enquiry" class="cta-aside">
+  <div class="cta-sticky">
+    <div class="booking-card booking-card--compact" role="region" aria-label="Property pricing and nearby landmarks">
+      <div class="rail-property-head">
+        <strong class="rail-property-name">iQ Kingston</strong>
+        <button aria-label="Save iQ Kingston" aria-pressed="false" class="icon-button save-toggle rail-save-toggle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#heart"></use></svg></button>
+        
+      </div>
+      <div class="rail-summary">
+        <div class="rail-title">Starting from</div>
+        <div class="price-line"><strong id="railPrice">£315</strong><span id="railPriceUnit">/week</span></div>
+      </div>
+      <div class="rail-controls">
+        <button class="primary-button full" id="railRooms" type="button">View room types <svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+        <button class="outline-button full" data-enquire="" type="button">Enquire now</button>
+      </div>
+      <div class="rail-nearby rail-nearby--compact" aria-label="Nearby landmarks and approximate walking times">
+        <div class="rail-nearby-header"><strong>Nearby on foot</strong><span>Approx. walk</span></div>
+        <div class="rail-nearby-list">
+          <div class="rail-walk-row"><span class="rail-walk-marker" aria-hidden="true"><svg><use href="#pin"></use></svg></span><span>Kingston Railway Station</span><strong>4 min</strong></div>
+          <div class="rail-walk-row"><span class="rail-walk-marker" aria-hidden="true"><svg><use href="#graduation"></use></svg></span><span>Kingston College</span><strong>9 min</strong></div>
+          <div class="rail-walk-row"><span class="rail-walk-marker" aria-hidden="true"><svg><use href="#graduation"></use></svg></span><span>Kingston University</span><strong>15 min</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+</div>
+</main>
+<footer class="page-footer-shell"><div class="page-footer"><span>accom <small>BY EMLEN</small></span><p>Student accommodation, made simpler.</p><a href="https://dashboard.skillsalazar.com/legal">Legal</a><a href="#top">Back to top ↑</a></div></footer>
+<div class="mobile-cta"><div><small>From</small><strong id="mobilePrice">£315/wk</strong></div><button class="primary-button" data-enquire="" type="button">Enquire <svg><use href="#arrow"></use></svg></button></div>
+<div class="compare-tray" hidden="" id="compareTray"><span id="compareTrayLabel">1 room selected</span><button class="primary-button" data-compare-open="" type="button">Compare</button><button class="compare-clear" id="clearCompare" type="button">Clear</button></div>
+<div class="we-lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Student accommodation photo gallery" aria-hidden="true" hidden>
+<div class="we-lb__bg" aria-hidden="true"><img id="lbBgA" alt=""><img id="lbBgB" alt=""></div>
+<div class="we-lb__top">
+<div class="we-dock we-dock--lb" id="lbDock" role="group" aria-label="Photo categories"></div>
+<button class="we-lb__close" id="lbClose" type="button" aria-label="Close gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="we-lb__stage" id="lbStage">
+<button class="we-lb__arrow we-lb__arrow--prev" id="lbPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+<div class="we-lb__frame" id="lbFrame"><img id="lbImg" alt="" draggable="false"></div>
+<button class="we-lb__arrow we-lb__arrow--next" id="lbNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+</div>
+<div class="we-lb__bottom">
+<div class="we-lb__cap"><span class="we-lb__kicker" id="lbKicker"></span><h3 class="we-lb__title" id="lbTitle" aria-live="polite"></h3></div>
+<div class="we-lb__thumbs" id="lbThumbs"></div>
+<div class="we-lb__count"><span id="lbCount">01 / 10</span><i><b id="lbBar"></b></i></div>
+</div>
+</div>
+<div aria-label="Property photo tour" aria-modal="true" class="modal-layer photo-modal" hidden="" id="galleryDialog" role="dialog"><div class="photo-modal-content"><img class="photo-ambient" id="photoAmbient" alt="" aria-hidden="true"/><header class="modal-header"><div><strong>iQ Kingston</strong><small>Photo tour · indicative imagery</small></div><button aria-label="Close photo tour" class="modal-icon" data-close=""><svg><use href="#close"></use></svg></button></header><div class="photo-tabs" id="photoTabs"><button class="selected" data-photo-category="all" type="button">All photos <span>7</span></button><button data-photo-category="bedrooms" type="button">En suites <span>2</span></button><button data-photo-category="studios" type="button">Studios <span>2</span></button><button data-photo-category="shared" type="button">Shared spaces <span>2</span></button><button data-photo-category="exterior" type="button">Exterior <span>1</span></button></div><div class="photo-body" id="photoBody"><div class="photo-viewer"><button aria-label="Previous image" class="photo-arrow prev" id="photoPrev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><img alt="" data-asset="assets/hero-bedroom.webp" id="photoActive"/><button aria-label="Next image" class="photo-arrow next" id="photoNext" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="photo-footer"><div class="photo-description"><span class="photo-category-caption" id="photoCategoryCaption">All photos</span><strong id="photoTitle">En suite bedroom</strong><small>Concept imagery may not depict the actual building or rooms.</small></div><div class="photo-thumbnails" id="photoThumbnails" aria-label="Photo thumbnails"></div><div class="photo-position"><span id="photoIndex" aria-live="polite">01 / 07</span><div class="photo-progress" aria-hidden="true"><i id="photoProgress"></i></div></div></div></div><div class="missing-media" hidden="" id="missingMedia"><h3>Official video tour not supplied</h3><p>Contact Accom to request the property’s current video or 360° media.</p><a id="officialTourLink" class="outline-button" href="https://my.matterport.com/show/?dh=0&amp;f=0&amp;fp=0&amp;hr=1&amp;m=BDsCpY9882w&amp;play=1&amp;qs=1" target="_blank" rel="noopener noreferrer" hidden>Open official 3D tour</a> <button class="outline-button" data-enquire="" type="button">Request a tour</button></div></div></div>
+<div class="modal-layer" id="roomDetailsDialog" role="dialog" aria-modal="true" aria-labelledby="roomDetailsTitle" hidden>
+ <div class="dialog-surface room-detail-surface">
+  <header class="rd-header"><div><h2 id="roomDetailsTitle"></h2><p id="roomDetailsType"></p></div><button aria-label="Close room details" class="modal-icon modal-close" data-close="" type="button"><svg aria-hidden="true"><use href="#close"></use></svg></button></header>
+  <div class="rd-scroll" id="roomDetailsBody"></div>
+ </div>
+</div>
+<div aria-label="Room comparison" aria-modal="true" class="modal-layer" hidden="" id="compareDialog" role="dialog"><div class="dialog-surface"><button aria-label="Close comparison" class="modal-icon modal-close" data-close=""><svg><use href="#close"></use></svg></button><h2>Compare rooms</h2><p>Compare up to two room styles without losing the details.</p><div id="comparisonTable"></div><button class="outline-button" data-close="" type="button">Back to listing</button></div></div>
+<div aria-label="Property enquiry" aria-modal="true" class="modal-layer" hidden="" id="enquiryDialog" role="dialog"><div class="dialog-surface enquiry-surface"><button aria-label="Close enquiry" class="modal-icon modal-close" data-close=""><svg><use href="#close"></use></svg></button><p class="modal-context">iQ Kingston · Accom by Emlen</p><h2>Ask about this property</h2><p>Questions about a room, contract or move-in date? Tell us what you need to know.</p><form id="enquiryForm" novalidate=""><label>Your name<input autocomplete="name" name="name" placeholder="Full name" required=""/></label><label>Email address<input autocomplete="email" name="email" placeholder="student@university.ac.uk" required="" type="email"/></label><label>Enquiry about<select name="topic"><option>Room availability</option><option>Viewing or floor plan</option><option>Current pricing</option><option>Fees and payments</option><option>Other question</option></select></label><label>University (optional)<input autocomplete="organization" name="university" placeholder="Your university"/></label><label>Preferred move-in date (optional)<input name="moveIn" type="date"/></label><label>Phone (optional)<input autocomplete="tel" name="phone" placeholder="Phone number" type="tel"/></label><label>Your question (optional)<input name="message" placeholder="What would help you decide?"/></label><label class="consent-line"><input name="consent" type="checkbox"/><span>I agree Accom may contact me about this property.</span></label><p class="form-error" hidden="" id="enquiryError"></p><button class="primary-button full" type="submit">Check enquiry <svg><use href="#arrow"></use></svg></button></form><div hidden="" id="enquirySuccess"><h3>Form checked</h3><p>Your details are complete. This prototype does not transmit them.</p><button class="outline-button" data-close="" type="button">Back to listing</button></div></div></div>
+<dialog id="aboutDetailsDialog" class="about-detail-dialog" aria-labelledby="aboutDetailTitle" aria-describedby="aboutDetailLead">
+  <div class="about-detail-shell">
+    <header class="about-detail-topbar">
+      <div class="about-detail-brand"><span class="about-detail-brand-mark" aria-hidden="true"></span><span>accom <small>BY EMLEN</small></span></div>
+      <button type="button" class="about-detail-close" aria-label="Close property description" data-about-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+    </header>
+    <div class="about-detail-content">
+      <div class="about-detail-hero">
+        <p class="about-detail-kicker">THE RESIDENCE</p>
+        <h2 id="aboutDetailTitle">About iQ Kingston<span class="about-detail-dot">.</span></h2>
+        <p id="aboutDetailLead">Your own space, in a part of Kingston that keeps everyday life within easy reach.</p>
+      </div>
+      <div class="about-detail-reading">
+        <section class="about-detail-section">
+          <h3>A space to settle into</h3>
+          <p>A home base in the heart of Kingston, with room for your own routine.</p>
+          <p><strong>At iQ Kingston, furnished en suites and studios put your private space first.</strong> Both room styles include a private bathroom, so you can settle into a space that feels your own while staying connected to life around you.</p>
+          <p>Choose an en suite with a shared kitchen or a studio with its own kitchenette. With study areas, social spaces and an on-site gym, there's more to explore beyond your room. Kingston's shops, riverside and transport links are close by.</p>
+          <p>There isn't one right way to live here: the better fit comes down to whether you enjoy a shared kitchen or prefer having your own place to prepare food. Compare individual room features and current availability before you choose.</p>
+        </section>
+        <section class="about-detail-section">
+          <h3>Find a room that fits your routine</h3>
+          <p><strong>En suite.</strong> Furnished private bedroom and bathroom, with access to a shared kitchen.</p>
+          <p><strong>Studio.</strong> A private bathroom and your own kitchenette for a more self-contained setup.</p>
+        </section>
+        <section class="about-detail-section">
+          <h3>More than just your room</h3>
+          <p>When you want a change of scene, the property listing highlights study areas, shared social spaces and an on-site gym. These give you options for focused work, taking a break or spending time outside your room without always needing to head into town.</p>
+          <p>Facilities and access arrangements can differ by room plan and academic year. Check the latest details with the accommodation provider before booking.</p>
+        </section>
+        <section class="about-detail-section">
+          <h3>Everyday essentials, considered</h3>
+          <p>The current listing describes Wi-Fi, electricity, heating, water and contents insurance as included in the rent. That can make it easier to compare your weekly costs, but you should still check current coverage, any usage limits and the full terms of your chosen agreement.</p>
+          <p>The listing also references 24-hour security measures. Ask the provider which systems, staffing and access arrangements apply to your stay.</p>
+        </section>
+        <section class="about-detail-section">
+          <h3>Connected to Kingston</h3>
+          <p>With an address on Wood Street, iQ Kingston sits close to the town centre, its shops and cafés, and the riverside. Transport connections and local campuses are part of what makes this location convenient for everyday student life.</p>
+          <p>Approximate walking times: Kingston Railway Station (4 minutes), Kingston College (9 minutes) and Kingston University (15 minutes).</p>
+          <p class="about-detail-fineprint">Approximate walking times shown in the listing. *Kingston University walking time varies by campus.</p>
+        </section>
+        <section class="about-detail-section">
+          <h3>Before you decide</h3>
+          <p>Start with the room style you prefer, then check the actual room dimensions, move-in date, contract length and the full-term rent total. Confirm what's included, the latest availability, any booking or cancellation conditions and whether an offer is applicable before committing.</p>
+          <p>This page provides a listing snapshot rather than a binding description of every room. Use the official property details for current specifications and ask about anything that could affect your stay.</p>
+        </section>
+      </div>
+      <footer class="about-detail-footer">
+        <a class="about-detail-primary" href="#rooms" data-about-jump>Explore room types <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+        <a class="about-detail-secondary" href="https://www.iqstudentaccommodation.com/kingston/iq-kingston" target="_blank" rel="noopener noreferrer">Official property website <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      </footer>
+    </div>
+  </div>
+</dialog>
+<dialog id="amenitiesDialog" class="ae-amx-category-drawer" aria-labelledby="amenitiesDialogTitle">
+<div class="about-detail-shell"><header class="about-detail-topbar"><div class="about-detail-brand"><span class="about-detail-brand-mark" aria-hidden="true"></span><span>accom <small>BY EMLEN</small></span></div><button type="button" class="about-detail-close" data-amx-close aria-label="Close amenities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></header>
+<div class="about-detail-content"><h2 id="amenitiesDialogTitle">Amenities</h2>
+<div class="ae-amx-category-details" data-amx-category="special" hidden><section class="ae-amx-subcategory" aria-labelledby="amx-special-0"><h3 id="amx-special-0">Study &amp; productivity</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Study spaces</span></li></ul></section><section class="ae-amx-subcategory" aria-labelledby="amx-special-1"><h3 id="amx-special-1">Fitness &amp; recreation</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>On-site gym</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Outdoor table tennis</span></li></ul></section><section class="ae-amx-subcategory" aria-labelledby="amx-special-2"><h3 id="amx-special-2">Entertainment &amp; social life</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Cinema room</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Games &amp; social spaces</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>TV lounge</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Resident events</span></li></ul></section><section class="ae-amx-subcategory" aria-labelledby="amx-special-3"><h3 id="amx-special-3">Outdoor spaces</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Roof terrace</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Terrace courtyard</span></li></ul></section></div>
+<div class="ae-amx-category-details" data-amx-category="bills" hidden><section class="ae-amx-subcategory" aria-labelledby="amx-bills-0"><h3 id="amx-bills-0">Internet</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Wi-Fi</span></li></ul></section><section class="ae-amx-subcategory" aria-labelledby="amx-bills-1"><h3 id="amx-bills-1">Utilities</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Electricity</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Heating</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Water</span></li></ul></section><section class="ae-amx-subcategory" aria-labelledby="amx-bills-2"><h3 id="amx-bills-2">Insurance</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Contents insurance</span></li></ul></section></div>
+<div class="ae-amx-category-details" data-amx-category="common" hidden><section class="ae-amx-subcategory" aria-labelledby="amx-common-0"><h3 id="amx-common-0">Resident services</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Reception &amp; parcels</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Residents’ app</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Wellbeing support</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>On-site management</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>On-site maintenance</span></li></ul></section><section class="ae-amx-subcategory" aria-labelledby="amx-common-1"><h3 id="amx-common-1">Everyday facilities</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>On-site laundry</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Secure bike storage</span></li></ul></section><section class="ae-amx-subcategory" aria-labelledby="amx-common-2"><h3 id="amx-common-2">Safety &amp; security</h3><ul><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>24/7 security</span></li></ul></section></div>
+</div></div></dialog>
+<dialog id="policyDetailsDialog" aria-labelledby="policyDetailsTitle"><div class="policy-dialog-shell"><header class="policy-dialog-head"><h2 id="policyDetailsTitle"></h2><button type="button" class="policy-dialog-close" data-policy-close aria-label="Close policy details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></header><div class="policy-dialog-body" id="policyDetailsBody"></div><footer class="policy-dialog-footer"><button class="policy-dialog-done" type="button" data-policy-close>Got it</button></footer></div></dialog>
+<template id="policy-rules-1"><ul><li>Conditions depend on your current signed agreement and may require supporting documents.</li><li>Request the full policy—including visa refusal or university place changes—before making any payment.</li></ul></template>
+<template id="policy-rules-2"><ul><li>Visitor rules and overnight stays depend on the property's current house policy.</li><li>Confirm what is permitted with the site team.</li></ul></template>
+<template id="policy-rules-3"><ul><li>The listing describes non-smoking accommodation and restrictions on pets.</li><li>Ask for exceptions or assistance-animal arrangements where applicable.</li></ul></template>
+<template id="policy-rules-4"><ul><li>Room allocation preferences depend on availability.</li><li>Ask for written move-in instructions, check-in requirements and any early-arrival fees.</li></ul></template>
+<template id="policy-payments-1"><ul><li>Instalment payments may be available with a qualifying guarantor, subject to the current agreement.</li><li>Your options can depend on the selected room and tenancy.</li><li><strong>Before you book:</strong> Ask for the number of payments, due dates, guarantor requirements and any late-payment charges.</li></ul></template>
+<template id="policy-payments-2"><ul><li>The amount of any booking fee and whether it is refundable can vary by academic year and contract.</li><li>Request the current fee in writing rather than relying on an earlier listing.</li><li><strong>Before you pay:</strong> Confirm the amount, when it is due, whether it counts towards your rent and when a refund may no longer be available.</li></ul></template>
+<template id="policy-payments-3"><ul><li>Find out whether your chosen room requires a deposit and what happens if your plans change.</li><li>Cancellation, visa-refusal and university-related conditions depend on the written agreement.</li><li><strong>Before you sign:</strong> Check any deductions, refund timelines, evidence requirements and deadlines for a cancellation request.</li></ul></template>
+<template id="policy-payments-4"><ul><li>The weekly rate is only part of the picture.</li><li>Request a written total for the entire tenancy, based on your exact room, start date and contract length.</li><li><strong>Before you decide:</strong> Check what the rent includes, whether separate charges apply and how any eligible offers affect the final amount.</li></ul></template>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+
+
+
+
+
+
+
+
+<dialog id="aeFaqDialog" class="ae-faq-sheet" aria-labelledby="aeFaqDialogTitle">
+ <header class="ae-faq-sheet-head"><h2 id="aeFaqDialogTitle">Frequently asked questions</h2><button id="aeFaqClose" type="button" aria-label="Close FAQs" class="ae-faq-sheet-close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+ <div class="ae-faq-sheet-body"><div id="aeFaqMore" class="ae-faq-more">
+    <div class="ae-faq-category"><h3>Rooms & amenities</h3><div class="ae-faq-list"><details class="ae-faq-item"><summary class="ae-faq-q"><span>Can I choose a studio instead of an en suite?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Yes, studios have their own kitchenette and bathroom. Ask about current studio availability.</p></div></div></details>
+<details class="ae-faq-item"><summary class="ae-faq-q"><span>Is Wi-Fi included?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Wi-Fi is included in the listed rent. Confirm the service details in your tenancy agreement.</p></div></div></details>
+<details class="ae-faq-item"><summary class="ae-faq-q"><span>Are there shared study and social spaces?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>The property lists study and social spaces. Ask about access and opening arrangements.</p></div></div></details></div></div>
+    <div class="ae-faq-category"><h3>Booking & payments</h3><div class="ae-faq-list"><details class="ae-faq-item"><summary class="ae-faq-q"><span>Can I pay my rent in instalments?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Instalment options may be available with a qualifying guarantor. Confirm the payment schedule before booking.</p></div></div></details>
+<details class="ae-faq-item"><summary class="ae-faq-q"><span>Do I need to pay a booking fee or deposit?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Any fee or deposit depends on the current contract. Ask for the amount and refund terms in writing.</p></div></div></details>
+<details class="ae-faq-item"><summary class="ae-faq-q"><span>What happens if I need to cancel?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Cancellation conditions depend on the signed tenancy agreement. Check deadlines and evidence requirements before booking.</p></div></div></details></div></div>
+    <div class="ae-faq-category"><h3>Living & moving in</h3><div class="ae-faq-list"><details class="ae-faq-item"><summary class="ae-faq-q"><span>Are pets allowed?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Check the property’s current house rules before bringing any pet.</p></div></div></details>
+<details class="ae-faq-item"><summary class="ae-faq-q"><span>Can friends or family visit?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Guest access and overnight stays are subject to the property’s visitor policy.</p></div></div></details>
+<details class="ae-faq-item"><summary class="ae-faq-q"><span>Can I move in early?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Ask the property team about early arrival availability, charges and check-in arrangements.</p></div></div></details></div></div>
+    <div class="ae-faq-category"><h3>Location & transport</h3><div class="ae-faq-list"><details class="ae-faq-item"><summary class="ae-faq-q"><span>How far is the nearest railway station?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>Kingston Railway Station is approximately four minutes away on foot.</p></div></div></details>
+<details class="ae-faq-item"><summary class="ae-faq-q"><span>How far is Kingston University?</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>The listing indicates approximately 15 minutes on foot; the journey varies by campus and route.</p></div></div></details></div></div>
+  </div></div>
+</dialog>
+
+
+<dialog id="aeLandmarksDialog" aria-labelledby="aeLandmarksTitle"><header class="ae-landmarks-head"><h2 id="aeLandmarksTitle">Nearby landmarks</h2><button type="button" id="aeLandmarksClose" aria-label="Close landmarks" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+<div class="ae-landmarks-body"><div class="ae-landmarks-map-card"><div class="ae-landmarks-map-head"><strong>iQ Kingston</strong><button type="button" id="aeLandmarkReset" hidden>Show all</button></div><div class="ae-landmarks-map-stage"><div id="aeLandmarksMap" aria-label="Map of iQ Kingston and nearby landmarks"></div><iframe id="aeLandmarksFallback" title="iQ Kingston neighbourhood map" data-src="https://maps.google.com/maps?q=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;z=15&amp;output=embed" loading="lazy" tabindex="-1" inert></iframe></div></div>
+<div class="ae-landmarks-list" id="aeLandmarksList"><section class="ae-landmark-category"><h3>Universities & colleges</h3><div class="ae-landmark-entry" data-landmark-id="1-0"><button type="button" class="ae-landmark-select" data-point="1-0" aria-pressed="false"><span class="ae-landmark-number">1</span><strong>Kingston University · Penrhyn Road</strong><small>15 min walk</small></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20University%2C%20Penrhyn%20Road%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston University · Penrhyn Road">Directions</a></div><div class="ae-landmark-entry" data-landmark-id="1-1"><button type="button" class="ae-landmark-select" data-point="1-1" aria-pressed="false"><span class="ae-landmark-number">2</span><strong>Kingston College · Kingston Hall Road</strong><small>9 min walk</small></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20College%2C%20Kingston%20Hall%20Road%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston College · Kingston Hall Road">Directions</a></div></section><section class="ae-landmark-category"><h3>Stations & transport</h3><div class="ae-landmark-entry" data-landmark-id="0-0"><button type="button" class="ae-landmark-select" data-point="0-0" aria-pressed="false"><span class="ae-landmark-number">3</span><strong>Kingston Railway Station</strong><small>4 min walk</small></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20Railway%20Station%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston Railway Station">Directions</a></div><div class="ae-landmark-entry" data-landmark-id="0-1"><button type="button" class="ae-landmark-select" data-point="0-1" aria-pressed="false"><span class="ae-landmark-number">4</span><strong>Wood Street bus stop</strong></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Wood%20Street%20bus%20stop%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Wood Street bus stop">Directions</a></div></section><section class="ae-landmark-category"><h3>Shopping & groceries</h3><div class="ae-landmark-entry" data-landmark-id="2-1"><button type="button" class="ae-landmark-select" data-point="2-1" aria-pressed="false"><span class="ae-landmark-number">5</span><strong>Sainsbury’s · Sury Basin</strong></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Sainsbury%E2%80%99s%2C%20Sury%20Basin%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Sainsbury’s · Sury Basin">Directions</a></div><div class="ae-landmark-entry" data-landmark-id="2-2"><button type="button" class="ae-landmark-select" data-point="2-2" aria-pressed="false"><span class="ae-landmark-number">6</span><strong>Waitrose · Wood Street</strong></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Waitrose%2C%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Waitrose · Wood Street">Directions</a></div><div class="ae-landmark-entry" data-landmark-id="2-3"><button type="button" class="ae-landmark-select" data-point="2-3" aria-pressed="false"><span class="ae-landmark-number">7</span><strong>Kingston Ancient Market Place</strong></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20Ancient%20Market%20Place%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston Ancient Market Place">Directions</a></div></section><section class="ae-landmark-category"><h3>Study & everyday life</h3><div class="ae-landmark-entry" data-landmark-id="4-0"><button type="button" class="ae-landmark-select" data-point="4-0" aria-pressed="false"><span class="ae-landmark-number">8</span><strong>Kingston Library</strong></button><a href="https://www.google.com/maps/dir/?api=1&amp;origin=iQ%20Kingston%2C%2015%20Wood%20Street%2C%20Kingston%20upon%20Thames%2C%20KT1%201TY%2C%20United%20Kingdom&amp;destination=Kingston%20Library%2C%20Kingston%20upon%20Thames%2C%20United%20Kingdom&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="Walking directions to Kingston Library">Directions</a></div></section><p>Walking times and map pins are approximate; check directions for your route.</p></div></div></dialog>
+
+
+
+
+
+
+<script src="kingston-qa-data.js"></script>
+<script id="qa-property-hydration">
+
 (function(){
-const e=v=>String(v??"Not confirmed").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
-const p=window.KINGSTON_QA.find(x=>x.id===new URLSearchParams(location.search).get("id")),root=document.getElementById("qa-root");
-if(!p){root.innerHTML='<h1>Property not found</h1><a href="listing-archive.html">Return to QA archive</a>';return}
-document.title=p.name+" · accom by Emlen · QA";
-const chips=xs=>(xs||[]).map(x=>'<span class="qa-pill">'+e(x)+'</span>').join("")||'<p>Not confirmed</p>';
-const sec=(id,title,body)=>'<section class="section qa-section" id="'+id+'"><h2>'+title+'</h2>'+body+'</section>';
-const details=(title,body)=>'<details class="qa-detail"><summary>'+e(title)+'</summary><p>'+e(body)+'</p></details>';
-const text=v=>e(v??"Not confirmed");
-const money=v=>v===null?'Not confirmed':'£'+e(v)+'/week';
-const picture='<img src="'+e(p.images[0])+'" alt="QA placeholder, not a photograph of '+e(p.name)+'">';
-const roomCards=p.rooms.map(r=>'<article class="qa-room">'+picture+'<div><h3>'+e(r.name)+'</h3><p>'+e(r.type)+' · '+e(r.bathroom)+' bathroom · '+e(r.kitchen)+' kitchen</p><p>Advertised start: '+text(r.moveIn)+'</p><p>Move-out / tenancy weeks: not confirmed</p></div><div class="qa-price">'+money(r.price)+'</div></article>').join("");
-const links=[["overview","Overview"],["offers","Offers"],["amenities","Amenities"],["location","Location"],["rooms","Room Types"],["payments","Payment & Fees"],["rules","House Rules"],["faqs","FAQs"],["reviews","Reviews"],["qa","Test scenario"]];
-const map="https://maps.google.com/maps?q="+encodeURIComponent(p.name+", "+p.address+", UK")+"&z=15&output=embed";
-root.innerHTML='<p class="qa-meta"><a href="listing-archive.html">Listings</a> / '+e(p.name)+'</p><div class="qa-gallery">'+picture.repeat(5)+'</div><nav class="qa-nav" aria-label="Property sections">'+links.map(([id,n])=>'<a href="#'+id+'">'+n+'</a>').join("")+'</nav><div class="qa-layout"><div class="content-column">'+
-sec("overview",e(p.name),'<p>'+e(p.address)+', United Kingdom</p><p>'+e(p.name)+' offers '+e(p.types.join(" and "))+' student accommodation in '+e(p.city)+'. The research snapshot lists the following facilities.</p>'+chips(p.features.slice(0,6))+'<p class="qa-meta">Built: '+text(p.built)+' · Highest floor: '+text(p.floors)+' · Total rooms: not confirmed</p>')+
-sec("offers","Offers",'<p>No Accom or property cashback has been verified for this QA listing. Amber offers are not Accom offers.</p>')+
-sec("amenities","Amenities that make a difference.",'<h3>Property facilities</h3>'+chips(p.features)+'<h3>Bills included (source)</h3>'+chips(p.billItems))+
-sec("location","Location",'<iframe class="qa-map" title="Map of '+e(p.name)+'" src="'+e(map)+'" loading="lazy"></iframe><h3>Nearby university</h3><p>'+e(p.university)+' — walking time not confirmed unless shown in source.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin='+encodeURIComponent(p.name+", "+p.address)+'&amp;destination='+encodeURIComponent(p.university)+'&amp;travelmode=walking" target="_blank" rel="noopener">View directions</a>')+
-sec("rooms","Room types and tenancy plans",chips(p.types)+'<p>Advertised room options: '+text(p.roomCount)+' · '+e(p.availability||"Live availability not confirmed")+'</p>'+ (roomCards||'<p>Individual room names, rates and tenancy dates not confirmed.</p>')+'<p class="qa-meta">Only individually retrieved room options are shown. Search and detail snapshots may disagree.</p>')+
-sec("payments","Payment & fees",details("Payment terms",p.payment)+details("Deposit / guarantor","See verified payment note above. Any additional terms require provider confirmation."))+
-sec("rules","House rules",details("Property policies",p.policy||"Not confirmed; consult provider agreement.")+details("Check-in / check-out","Not confirmed."))+
-sec("faqs","FAQs",details("Are bills included?",p.billItems?p.billItems.join(", "):"Not confirmed.")+details("What room types are listed?",p.types.join(", "))+details("Can I book from this preview?","No. Internal QA only."))+
-sec("reviews","Reviews",p.rating===null?'<p>No rating confirmed.</p>':'<p>Amber rating: '+e(p.rating)+'/5 · '+text(p.reviewCount)+' reviews</p><p class="qa-meta">No individual review text reproduced.</p>')+
-sec("qa","Synthetic filter test scenario",'<p>These values exist solely to exercise archive filters; they are not property claims.</p><dl>'+Object.entries(p.qa).map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(Array.isArray(v)?v.join(", "):v)+'</dd>').join("")+'</dl><p>Source checked: '+e(p.checked)+'</p><a href="'+e(p.source)+'" target="_blank" rel="noopener">Original Amber listing</a>')+
-'</div><aside class="qa-rail"><h2>'+e(p.name)+'</h2><p class="qa-price">From '+money(p.price)+'</p><p class="qa-meta">Dated advertised price; not a booking quote</p><a class="qa-button" href="#rooms">Explore rooms</a><a href="listing-archive.html">Back to QA archive</a><p>'+e(p.university)+'</p></aside></div><footer class="qa-footer"><a href="listing-archive.html">Listings</a> · Internal QA · <a href="'+e(p.source)+'" target="_blank" rel="noopener">Source</a></footer>';
-const toggle=document.querySelector('.ae-header-toggle');if(toggle)toggle.onclick=()=>{const n=document.getElementById('aeHeaderLinks');const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));n.style.display=open?'flex':''};
+'use strict';
+const p=window.KINGSTON_QA.find(x=>x.id===new URLSearchParams(location.search).get('id'));
+if(!p){document.body.innerHTML='<main style="padding:40px"><h1>Property not found</h1><a href="listing-archive.html">Back to listings</a></main>';document.body.classList.remove('qa-loading');throw Error('Unknown property');}
+window.qaProperty=p;
+const $=(sel,root=document)=>root.querySelector(sel),$$=(sel,root=document)=>[...root.querySelectorAll(sel)];
+const e=x=>String(x??'To confirm').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const set=(s,v)=>{const el=$(s);if(el)el.textContent=v};
+const put=(s,v)=>{const el=$(s);if(el)el.innerHTML=v};
+const rm=s=>$(s)?.remove();
+const badge='<span class="qa-badge" title="Internal test listing · not bookable">QA</span>';
+const address=p.address+', United Kingdom';
+const map='https://maps.google.com/maps?q='+encodeURIComponent(p.name+', '+address)+'&z=15&output=embed';
+const directions='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(p.name+', '+address)+'&destination='+encodeURIComponent(p.university)+'&travelmode=walking';
+const description=p.name+' offers '+p.types.map(x=>x.toLowerCase()).join(' and ')+' accommodation in '+p.city+'. '+(p.features.length?'Facilities listed include '+p.features.slice(0,4).map(x=>x.toLowerCase()).join(', ')+'. ':'')+(p.billItems?.length?'The listing identifies included utilities and services. ':'')+'Explore the room types, facilities and location before choosing your stay.';
+document.title=p.name+' · accom by Emlen';$('meta[name=description]')?.setAttribute('content',description);
+put('.property-title-row h1',e(p.name)+badge);put('.property-address','<svg><use href="#pin"></use></svg> '+e(p.address));set('.about-editorial-lede',description);
+const pill=x=>'<li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span class="about-feature-divider" aria-hidden="true"></span><span>'+e(x)+'</span></li>';
+put('.about-feature-pills',[p.types.join(' & '),...(p.billItems?.length?['Included bills']:[]),...p.features].slice(0,6).map(pill).join(''));
+set('#aboutDetailTitle','About '+p.name+'.');set('#aboutDetailLead',description);
+const details=(title,copy)=>'<section class="about-detail-section"><h3>'+e(title)+'</h3><p>'+e(copy)+'</p></section>';
+put('.about-detail-reading',details('A place to call home',description)+details('Room types',p.types.join(', '))+details('Facilities',p.features.join(', '))+details('Bills and everyday essentials',p.billItems?.join(', ')||'Confirm inclusions with the provider.')+details('Location',address+' · '+p.university)+details('Before you decide','Check current rent, tenancy dates, availability and contractual terms with the operator.'));
+const aboutLink=$('.about-detail-secondary');if(aboutLink){aboutLink.href=p.source;aboutLink.textContent='View source listing ↗'}
+put('.ae-ticket-list','<li class="ae-ticket-row qa-offer-empty"><span class="ae-ticket-copy">Current offers are subject to confirmation. <a class="qa-source-link" href="'+e(p.source)+'" target="_blank" rel="noopener">View property source</a></span></li>');rm('.ae-ticket-footer');
+const common=p.features.filter(x=>/laundry|bike|cctv|maintenance|concierge|vending/i.test(x)),special=p.features.filter(x=>!common.includes(x));
+const groups={special,bills:p.billItems||[],common};
+for(const [kind,items] of Object.entries(groups)){const group=$('.amx-group-'+kind);if(!group)continue;put('.amx-group-'+kind+' .amx-grid',items.length?items.slice(0,5).map(x=>'<div class="amx-item" role="listitem"><span>'+e(x)+'</span></div>').join(''):'<p class="qa-note">Details to confirm</p>');const full=$('[data-amx-category="'+kind+'"]');if(full)full.innerHTML='<section class="ae-amx-subcategory"><h3>'+({special:'Property facilities',bills:'Included utilities and services',common:'Everyday amenities'}[kind])+'</h3><ul>'+items.map(x=>'<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>'+e(x)+'</span></li>').join('')+'</ul>'+(items.length?'':'<p>Details to confirm.</p>')+'</section>';const note=group.querySelector('.amx-included-note');if(note&&!items.length)note.textContent='To confirm';}
+set('.ae-location-map-head h3',p.name);const frame=$('.ae-location-frame iframe');if(frame){frame.src=map;frame.title='Map of '+p.name}
+put('.ae-location-landmark-list','<a class="ae-location-landmark" href="'+e(directions)+'" target="_blank" rel="noopener noreferrer"><span class="ae-location-landmark-icon"><svg><use href="#graduation"></use></svg></span><div class="ae-location-landmark-text"><strong>'+e(p.university)+'</strong></div><span class="ae-location-time"><small>Directions</small></span></a>');
+set('.ae-landmarks-map-head strong',p.name);const fallback=$('#aeLandmarksFallback');if(fallback){fallback.dataset.src=map;fallback.src=map;fallback.title='Map of '+p.name;fallback.style.display='block'}rm('#aeLandmarksMap');
+put('#aeLandmarksList','<section class="ae-landmark-category"><h3>Universities &amp; colleges</h3><div class="ae-landmark-entry"><span><strong>'+e(p.university)+'</strong></span><a href="'+e(directions)+'" target="_blank" rel="noopener">Directions</a></div></section>');
+rm('#ambassadors');rm('#similar-properties');set('.rooms-heading p',p.rooms.length?'Explore the available room categories and advertised tenancy options.':'Explore the listed room categories. Individual prices and tenancy details need confirmation.');
+$$('[data-room-filter]').forEach(b=>{const type=b.dataset.roomFilter;if(type!=='all'&&!p.types.includes(type==='studio'?'Studio':'En suite'))b.remove()});
+const policy=(id,title,summary,full)=>{const row=$('[data-policy-open="'+id+'"]')?.closest('.policy-item');if(!row)return;row.querySelector('h3').textContent=title;row.querySelector('p').textContent=summary;row.querySelector('button').setAttribute('aria-label','View more about '+title);const template=$('#policy-'+id);if(template)template.innerHTML='<p>'+e(full||summary)+'</p>';};
+policy('payments-1','Rent instalments',p.payment||'Confirm payment options with the property.');
+policy('payments-2','Booking fee','Confirm the current booking fee and refund terms.');
+policy('payments-3','Deposit and cancellations','Ask for deposit amount and cancellation terms in writing.',p.policy||'Current contractual details are not confirmed.');
+policy('payments-4','Total contract cost','Weekly rent is indicative; confirm your full tenancy cost.');
+policy('rules-1','Cancellation and visa conditions',p.policy||'Confirm the current cancellation and visa policy.');
+policy('rules-2','Guests and visitors','Confirm guest and visitor arrangements with the provider.');
+policy('rules-3','Smoking and pets','Check the current house rules and any permitted exceptions.');
+policy('rules-4','Check-in and room allocation','Ask for your move-in instructions and room allocation.');
+const faq=(q,a)=>'<details class="ae-faq-item"><summary class="ae-faq-q"><span>'+e(q)+'</span><span class="ae-faq-plus" aria-hidden="true"></span></summary><div class="ae-faq-a"><div class="ae-faq-answer-inner"><p>'+e(a)+'</p></div></div></details>';
+const faqs=[['What is included in the rent?',p.billItems?.join(', ')||'Confirm bill inclusions with the operator.'],['What room types are listed?',p.types.join(', ')+'.'],['Can I pay in instalments?',p.payment||'Confirm with the operator.'],['Which university is nearby?',p.university+'. Check your specific campus route.'],['Can I reserve a room?', 'This is a QA listing. Contact the operator for actual availability.'],['What are the cancellation terms?',p.policy||'Confirm the current agreement before paying.'],['Are viewings available?','Ask the provider for current viewing options.']];
+put('#faqList',faqs.slice(0,5).map(x=>faq(...x)).join(''));put('#aeFaqMore','<div class="ae-faq-category"><h3>Rooms and booking</h3><div class="ae-faq-list">'+faqs.map(x=>faq(...x)).join('')+'</div></div>');$('#aeFaqViewAll')?.removeAttribute('hidden');
+put('#aeReviewsTitle','Student <span>reviews.</span>');put('#aeReviewGroup','<article class="ae-review-card qa-review-summary"><div class="ae-review-top"><h3>'+ (p.rating!=null?e(p.rating)+'/5 on Amber':'Reviews')+'</h3></div><p>'+ (p.reviewCount!=null?e(p.reviewCount)+' published reviews. ':'')+'Read the source for individual student experiences.</p><a class="qa-source-link" href="'+e(p.source)+'" target="_blank" rel="noopener">View original listing and reviews ↗</a></article>');
+set('.rail-property-name',p.name);$('.rail-property-name')?.insertAdjacentHTML('afterend',badge);set('#railPrice','£'+p.price);set('#mobilePrice','£'+p.price+'/wk');
+$('.rail-summary')?.insertAdjacentHTML('beforeend','<p class="qa-snapshot">Indicative advertised rent · QA preview, not bookable</p>');
+set('.rail-nearby-header strong','Nearby university');set('.rail-nearby-header span','Directions');put('.rail-nearby-list','<div class="rail-walk-row"><span class="rail-walk-marker"><svg><use href="#graduation"></use></svg></span><span>'+e(p.university)+'</span><a href="'+e(directions)+'" target="_blank" rel="noopener">↗</a></div>');
+set('.modal-context',p.name+' · QA enquiry');const consent=$('#enquiryForm .consent-line span');if(consent)consent.textContent='I acknowledge this is a test form and no enquiry will be transmitted.';
+$$('.save-toggle').forEach(b=>b.setAttribute('aria-label','Save '+p.name));
+const photoSet=p.imageSource?.startsWith('Existing')?p.images:[];
+window.qaPropertyPhotos=photoSet.map((image,i)=>({image,category:p.types.length===1&&p.types[0]==='Studio'?'studios':p.types.length===1&&p.types[0]==='En suite'?'bedrooms':'all',title:p.name+' · gallery reference '+(i+1),alt:p.name+' gallery reference'}));
+const roomSource=p.rooms.length?p.rooms:p.types.map(type=>({name:type,type,price:null,weeks:null,moveIn:null,moveOut:null,kitchen:'To confirm',bathroom:'To confirm'}));
+window.qaPropertyRooms=roomSource.map((r,i)=>({id:p.id+'-room-'+(i+1),name:r.name,type:r.type==='Studio'?'studio':'ensuite',pricing:{price:r.price,weeks:r.weeks,availableFrom:r.moveIn||'To confirm',moveOut:r.moveOut||'To confirm',verified:false,illustrative:Number.isFinite(r.price),reference:null},size:'Size to confirm',kitchen:r.kitchen==='To confirm'?'Kitchen to confirm':r.kitchen+' kitchen',bathroom:r.bathroom==='To confirm'?'Bathroom to confirm':r.bathroom+' bathroom',image:null}));
+if(!photoSet.length){$('#weGal')?.classList.add('is-in','is-done');put('#weGalGrid','<div class="qa-gallery-empty" style="grid-column:1/-1;grid-row:1/-1"><div><svg><use href="#image"></use></svg>Property photos not supplied</div></div>');$('#gDock')?.setAttribute('hidden','');}
+else if(photoSet.length<5)$('#weGalGrid')?.classList.add('qa-few-photos');
+set('#galleryDialog .modal-header strong',p.name);const official=$('#officialTourLink');if(official){official.href=p.source;official.hidden=true}$$('#galleryDialog [data-photo-category]').forEach(b=>{const cat=b.dataset.photoCategory;if(cat!=='all'&&!window.qaPropertyPhotos.some(x=>x.category===cat))b.remove()});const allTab=$('#galleryDialog [data-photo-category=all] span');if(allTab)allTab.textContent=String(photoSet.length);
+const footer=$('.page-footer');if(footer)footer.insertAdjacentHTML('beforeend','<a href="listing-archive.html">All listings</a><a href="'+e(p.source)+'" target="_blank" rel="noopener">Source listing</a>');
+const b=$('#aeLocationViewAll'),dlg=$('#aeLandmarksDialog');b?.addEventListener('click',()=>dlg?.showModal());$('#aeLandmarksClose')?.addEventListener('click',()=>dlg?.close());dlg?.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
+document.body.classList.remove('qa-loading');
 })();
-</script></body></html>
+
+</script>
+<script id="qa-listing-interactions">
+
+const embeddedAssets={};
+document.querySelectorAll('img[data-asset]').forEach(img=>{img.removeAttribute('data-asset');img.removeAttribute('src');});
+'use strict';
+const $ = (selector,scope=document)=>scope.querySelector(selector);
+const $$ = (selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
+const formatGBP = amount => Number.isFinite(amount)?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(amount):'To confirm';
+const photos=window.qaPropertyPhotos;
+const rooms=window.qaPropertyRooms;
+function getDiscount(pricing, weeks=44) {
+  if(!pricing?.verified||!pricing.referenceSource||!pricing.referenceDate||!Number.isFinite(pricing.price)||!Number.isFinite(pricing.reference)||pricing.price<=0||pricing.reference<=pricing.price||!Number.isFinite(weeks)||weeks<=0) return null;
+  const weeklySaving=pricing.reference-pricing.price;
+  const rawPercent=(weeklySaving/pricing.reference)*100;
+  return {weeklySaving,rawPercent,displayPercent:Math.floor(rawPercent+1e-9),termSaving:weeklySaving*weeks,highlight:rawPercent>15};
+}
+function priceMarkup(room,weeks,{compact=false}={}){
+  const deal=getDiscount(room.pricing,weeks);
+  if(room.pricing.illustrative)return compact?'':`<div class="room-price-label"><span>INDICATIVE RATE</span></div><div class="room-price-line"><strong>${formatGBP(room.pricing.price)}<small>/week</small></strong></div><span class="availability-note">${room.pricing.availableFrom} to ${room.pricing.moveOut}</span><span class="contract-status">${room.pricing.weeks?room.pricing.weeks+' weeks':'To confirm'} · ${formatGBP(room.pricing.price*room.pricing.weeks)} sample total</span>`;
+  if(!room.pricing.verified)return compact?'':'<div class="rate-unavailable"><div class="room-price-label"><span>RATE TO CONFIRM</span></div><div class="room-price-line"><strong>Price on request</strong></div><span class="weekly-difference neutral">No traceable current rate in the dated source snapshot</span><span class="contract-status">Contract length and full total: ask the operator</span></div>';
+  const badge=deal?.highlight?`<span class="deal-badge">${deal.displayPercent}% off</span>`:'';
+  if(compact)return badge;
+  return `<div class="room-price-label"><span>LISTING SNAPSHOT</span></div><div class="room-price-line">${deal?`<del>${formatGBP(room.pricing.reference)}</del>`:''}<strong>${formatGBP(room.pricing.price)}<small>/week</small></strong></div>${deal?`<span class="weekly-difference">${formatGBP(deal.termSaving)} across ${weeks} weeks</span>`:''}<span class="availability-note">Available from ${room.pricing.availableFrom}</span><span class="contract-status">Contract length and full total: ask the operator</span><small class="room-price-foot">Source: ${room.pricing.referenceSource} · ${room.pricing.referenceDate}</small>`;
+}
+window.accomPricingDemo={getDiscount};
+let filter='all',selectedRoom=null,saved=false,photoCategory='all',photoIndex=0,dialog=null,focusBeforeDialog=null,dialogScrollY=0,toastTimeout;
+const compared=new Set();
+function notify(message){const toast=$('#toast');toast.textContent=message;toast.classList.add('shown');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>toast.classList.remove('shown'),2400);}
+function openDialog(node){if(dialog)closeDialog(false);dialog=node;focusBeforeDialog=document.activeElement;dialogScrollY=window.scrollY;node.hidden=false;document.body.classList.add('lock-scroll');const close=$('[data-close]',node);close?.focus();}
+function closeDialog(restore=true){if(!dialog)return;dialog.hidden=true;dialog=null;document.body.classList.remove('lock-scroll');window.scrollTo({top:dialogScrollY,behavior:'instant'});if(restore&&focusBeforeDialog)focusBeforeDialog.focus({preventScroll:true});}
+$$('.modal-layer').forEach(el=>{el.addEventListener('click',event=>{if(event.target===el)closeDialog();});$$('[data-close]',el).forEach(b=>b.addEventListener('click',()=>closeDialog()));});
+
+function photosInCategory(){return photos.map((entry,index)=>({...entry,index})).filter(entry=>photoCategory==='all'||entry.category===photoCategory);}
+function paintPhotos(){const list=photosInCategory();if(!list.length)return;if(!list.some(entry=>entry.index===photoIndex))photoIndex=list[0].index;
+  const item=photos[photoIndex],activePhoto=$('#photoActive'),position=list.findIndex(entry=>entry.index===photoIndex)+1;
+  const setPhotoRatio=()=>{if(activePhoto.naturalHeight)activePhoto.style.setProperty('--photo-ratio',String(activePhoto.naturalWidth/activePhoto.naturalHeight));};
+  activePhoto.onload=setPhotoRatio;activePhoto.src=item.image;activePhoto.alt=item.alt;$('#photoAmbient').src=item.image;if(activePhoto.complete)setPhotoRatio();
+  $('#photoTitle').textContent=item.title;$('#photoCategoryCaption').textContent=$('#photoTabs button.selected')?.childNodes[0]?.textContent.trim()||'All photos';
+  $('#photoIndex').textContent=String(position).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$('#photoProgress').style.width=(position/list.length*100)+'%';
+  $('#photoThumbnails').innerHTML=list.map(entry=>`<button type="button" data-thumb="${entry.index}" class="${entry.index===photoIndex?'selected':''}" aria-pressed="${entry.index===photoIndex}" aria-label="View ${entry.title}"><img src="${entry.image}" alt=""></button>`).join('');
+  $$('[data-thumb]',$('#photoThumbnails')).forEach(button=>button.addEventListener('click',()=>{photoIndex=Number(button.dataset.thumb);paintPhotos();}));
+  $('[data-thumb="'+photoIndex+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function paintPhotoMode(){const isVideo=photoCategory==='videos';$('#photoBody').hidden=isVideo;$('#missingMedia').hidden=!isVideo;$('#photoAmbient').hidden=isVideo;
+  $$('#photoTabs button').forEach(button=>{let active=button.dataset.photoCategory===photoCategory;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));});if(!isVideo)paintPhotos();}
+function openPhotos(start=0){photoCategory='all';photoIndex=start;openDialog($('#galleryDialog'));paintPhotoMode();}
+function setMissingMedia(kind){const is3d=kind==='3d';$('#missingMedia h3').textContent=is3d?'Official property tour not supplied':'Official video tour not supplied';$('#missingMedia p').textContent=is3d?'Ask the operator for current media.':'Contact Accom to request the property’s current video media.'; const link=$('#officialTourLink');if(link)link.hidden=true;}
+function openMediaCategory(kind){setMissingMedia(kind);photoCategory='videos';photoIndex=0;openDialog($('#galleryDialog'));paintPhotoMode();}
+function changePhoto(step){const list=photosInCategory();let current=list.findIndex(p=>p.index===photoIndex);photoIndex=list[(current+step+list.length)%list.length].index;paintPhotos();}
+$$('[data-open-image]').forEach(button=>button.addEventListener('click',()=>openPhotos(Number(button.dataset.openImage))));
+$$('[data-open-gallery]').forEach(button=>button.addEventListener('click',()=>openPhotos(0)));
+$$('[data-gallery-category]').forEach(button=>button.addEventListener('click',()=>openMediaCategory(button.dataset.galleryCategory)));
+$$('[data-photo-category]').forEach(button=>button.addEventListener('click',()=>{photoCategory=button.dataset.photoCategory;if(photoCategory==='videos')setMissingMedia('videos');paintPhotoMode();}));
+$('#photoPrev').addEventListener('click',()=>changePhoto(-1));$('#photoNext').addEventListener('click',()=>changePhoto(1));
+let swipeStart=0;$('#photoActive').addEventListener('touchstart',e=>{swipeStart=e.changedTouches[0].clientX;},{passive:true});$('#photoActive').addEventListener('touchend',e=>{const difference=e.changedTouches[0].clientX-swipeStart;if(Math.abs(difference)>48)changePhoto(difference<0?1:-1);},{passive:true});
+try{saved=JSON.parse(localStorage.getItem('ae-similar-saved-v1')||'[]').includes(window.qaProperty.id);}catch{}
+function drawSaveState(){$$('.save-toggle').forEach(button=>{button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',saved?'Remove '+window.qaProperty.name+' from saved properties':'Save '+window.qaProperty.name);let span=$('span',button);if(span)span.textContent=saved?'Saved':'Save';});}
+$$('.save-toggle').forEach(button=>button.addEventListener('click',()=>{saved=!saved;try{const ids=new Set(JSON.parse(localStorage.getItem('ae-similar-saved-v1')||'[]'));saved?ids.add(window.qaProperty.id):ids.delete(window.qaProperty.id);localStorage.setItem('ae-similar-saved-v1',JSON.stringify([...ids]));}catch{}drawSaveState();notify(saved?'Saved for this browser':'Removed from saved properties');}));drawSaveState();
+
+function updateSelectedRoom(){
+ // Sticky rail is an advertised starting price, not a changing selection quote.
+ const advertised=rooms.filter(r=>(r.pricing.verified||r.pricing.illustrative)&&Number.isFinite(r.pricing.price))
+                       .sort((a,b)=>a.pricing.price-b.pricing.price)[0];
+ const selected=selectedRoom?rooms.find(r=>r.id===selectedRoom):advertised;
+ $('#railPrice').textContent=formatGBP(window.qaProperty.price);
+ $('#railPriceUnit').hidden=!Number.isFinite(window.qaProperty.price);
+ $('#mobilePrice').textContent=formatGBP(window.qaProperty.price)+'/wk';
+}
+let roomCardsBuilt=false;
+function roomSnapshot(room){
+ const price=room.pricing.verified||room.pricing.illustrative
+   ?`<strong>${formatGBP(room.pricing.price)}<small>/week</small></strong>`
+   :`<strong class="room-price-request">Price on request</strong>`;
+ return price;
+}
+function renderRoomCard(room){
+ const image=room.image
+  ?`<img loading="lazy" decoding="async" alt="Example image of a ${room.type==='studio'?'studio':'private en suite'}" src="${room.image}">`
+  :`<div class="room-photo-placeholder" role="img" aria-label="No room image supplied"><svg viewBox="0 0 24 24"><use href="#image"></use></svg><span>Image not supplied</span></div>`;
+ const moveIn=room.pricing.availableFrom||'Confirm with property';
+ return `<article class="room-card" data-room="${room.id}" aria-label="${room.name}">
+  <div class="room-primary">
+   <div class="room-media">${image}</div>
+   <div class="room-details">
+    <div class="room-title-line"><h3>${room.name}</h3></div>
+    <p class="room-description">${room.type==='studio'?'Your own space to study, cook and unwind.':'Your own bedroom and bathroom, with a shared kitchen.'}</p>
+    <div class="room-facts" aria-label="Room features">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${room.size}</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${room.bathroom}</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${room.kitchen}</span>
+    </div>
+    <div class="room-tenancy-row" aria-label="Tenancy information for ${room.name}">
+    <div class="room-tenancy-dates" aria-label="Tenancy dates">
+    <div class="room-term-fact"><span>Duration</span><strong>${room.pricing.weeks?room.pricing.weeks+' weeks':'To confirm'}</strong></div>
+    <div class="room-term-fact"><span>Move in</span><strong>${moveIn}</strong></div>
+    <div class="room-term-fact"><span>Move out</span><strong>${room.pricing.moveOut}</strong></div>
+    </div>
+    <div class="room-term-price"><span>Weekly rate</span>${roomSnapshot(room)}</div>
+    </div>
+    <div class="room-card-bottom">
+    <div class="room-primary-actions">
+      <button class="room-details-trigger" type="button" data-room-details="${room.id}" aria-haspopup="dialog" aria-controls="roomDetailsDialog">View details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      
+    </div>
+      <div class="room-bottom-booking"><button class="room-enquire" type="button" data-room-enquire="${room.id}">Enquire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    </div>
+   </div>
+  </div>
+ </article>`;
+}
+let detailRoomId=null, detailGallery=[], detailGalleryIndex=0;
+function paintRoomGallery(){
+ const el=$('#rdGallery');
+ if(!el||!detailGallery.length)return;
+ const order=detailGallery.map((_,i)=>(detailGalleryIndex+i)%detailGallery.length);
+ el.innerHTML=order.map((i,n)=>`<button type="button" data-rd-photo="${i}" class="rd-photo ${n===0?'rd-photo-main':''}" aria-label="Show ${detailGallery[i].title}" aria-pressed="${n===0}"><img src="${detailGallery[i].image}" alt="${detailGallery[i].alt}" decoding="async">${n===0?'<span class="rd-photo-count">'+(detailGalleryIndex+1)+' / '+detailGallery.length+'</span>':''}</button>`).join('');
+}
+function openRoomDetails(id){
+ const room=rooms.find(item=>item.id===id);
+ if(!room)return;
+ detailRoomId=id;detailGalleryIndex=0;
+ const category=room.type==='studio'?'studios':'bedrooms';
+ detailGallery=photos.filter(p=>p.category===category);if(!detailGallery.length)detailGallery=photos.slice();
+ if(room.image&&!detailGallery.some(p=>p.image===room.image))detailGallery.unshift({image:room.image,title:'Room concept image',alt:'Illustrative room interior'});
+ if(room.image){const primary=detailGallery.findIndex(p=>p.image===room.image);if(primary>0)detailGallery.unshift(...detailGallery.splice(primary,1));}
+ $('#roomDetailsTitle').textContent=room.name;
+ $('#roomDetailsType').textContent=window.qaProperty.name+' · '+(room.type==='studio'?'Studio':'En suite');
+ const studio=room.type==='studio';
+ const description=studio?'Your own space to study, cook and unwind, with a private kitchen and bathroom.':'Your own bedroom and bathroom, with a shared kitchen for everyday cooking and meeting other residents.';
+ const group=(title,items,note='')=>`<section class="rd-section"><h3>${title}</h3><div class="rd-feature-grid">${items.map(([label,value])=>`<div class="rd-feature"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>${note?`<p class="rd-note">${note}</p>`:''}</section>`;
+ const p=room.pricing;
+ $('#roomDetailsBody').innerHTML=`<section class="rd-section rd-intro"><div class="rd-gallery" id="rdGallery"></div><p class="rd-photo-note">Property gallery references, not verified for this room</p><div class="rd-intro-meta"><span class="rd-availability">Advertised move in · ${p.availableFrom}</span><strong>${formatGBP(p.price)}<small> /week</small></strong></div><p class="rd-description">${description}</p></section>
+ ${group('Room details',[['Room type',studio?'Studio':'En suite'],['Room size',room.size],['Bathroom',room.bathroom],['Kitchen',room.kitchen]])}
+ ${group('Bedroom',[['Sleeping space','Private bedroom'],['Furnishings','Confirm with property'],['Study space','Confirm with property']])}
+ ${group('Kitchen',[['Kitchen access',room.kitchen],['Appliances','Confirm with property']])}
+ ${group('Bathroom',[['Bathroom access',room.bathroom],['Fittings','Confirm with property']])}
+ <section class="rd-section rd-tenancy-section"><h3>Choose your tenancy</h3><div class="rd-tenancy-row"><div><span>Duration</span><strong>${p.weeks?p.weeks+' weeks':'To confirm'}</strong></div><div><span>Move in</span><strong>${p.availableFrom}</strong></div><div><span>Move out</span><strong>${p.moveOut}</strong></div><div class="rd-rate"><span>Weekly rent</span><strong>${formatGBP(p.price)}<small>/week</small></strong></div><button class="primary-button rd-book" type="button" data-rd-enquire>Enquire <svg aria-hidden="true"><use href="#arrow"></use></svg></button></div><div class="rd-total"><span>Full-term rent</span><strong>${p.price!=null&&p.weeks!=null?formatGBP(p.price*p.weeks):'To confirm'}</strong></div><p class="rd-note">Confirm availability and contract terms.</p><div class="rd-contact">Looking for different dates? <button type="button" data-rd-enquire>Contact us</button></div></section>`;
+ paintRoomGallery();openDialog($('#roomDetailsDialog'));$('#roomDetailsBody').scrollTop=0;
+}
+$('#roomDetailsBody').addEventListener('click',event=>{
+ const photo=event.target.closest('[data-rd-photo]');
+ if(photo){const index=Number(photo.dataset.rdPhoto);if(index===detailGalleryIndex)return;detailGalleryIndex=index;paintRoomGallery();$('#rdGallery [data-rd-photo="'+index+'"]')?.focus({preventScroll:true});return;}
+ const enquiry=event.target.closest('[data-rd-enquire]');
+ if(!enquiry||!detailRoomId)return;
+ const trigger=focusBeforeDialog;
+ selectedRoom=detailRoomId;updateSelectedRoom();redrawRooms();closeDialog(false);
+ if(trigger?.isConnected)trigger.focus({preventScroll:true});
+ openEnquiry();
+});
+function redrawRooms(){
+ const container=$('#roomList');
+ if(!container)return;
+ if(!roomCardsBuilt){
+  // Build the large embedded-image markup once. Filtering and comparing never recreate it.
+  container.innerHTML=rooms.map(renderRoomCard).join('')||'<p class="rd-note">Individual room details are not available in this research snapshot. Ask the provider.</p>';
+  roomCardsBuilt=true;
+  container.addEventListener('click',event=>{
+   const detail=event.target.closest('[data-room-details]');
+   if(detail){openRoomDetails(detail.dataset.roomDetails);return;}
+   const select=event.target.closest('[data-select]');
+   if(select){
+    selectedRoom=select.dataset.select;
+    updateSelectedRoom();redrawRooms();
+    notify(rooms.find(room=>room.id===selectedRoom).name+' selected');
+    return;
+   }
+   const enquire=event.target.closest('[data-room-enquire]');
+   if(enquire){
+    selectedRoom=enquire.dataset.roomEnquire;
+    updateSelectedRoom();redrawRooms();openEnquiry();
+    return;
+   }
+   const compare=event.target.closest('[data-compare]');
+   if(compare){
+    const id=compare.dataset.compare;
+    if(compared.has(id))compared.delete(id);
+    else if(compared.size>=2){notify('You can compare two rooms at once');return}
+    else compared.add(id);
+    updateCompareCount();redrawRooms();
+   }
+  });
+  container.addEventListener('toggle',()=>scheduleGeometryMeasure(),true);
+ }
+ for(const card of $$('.room-card',container)){
+  const room=rooms.find(item=>item.id===card.dataset.room);
+  const visible=filter==='all'||room.type===filter;
+  card.hidden=!visible;
+  card.classList.toggle('selected-room',selectedRoom===room.id);
+  const select=card.querySelector('[data-select]');
+  if(select){select.textContent=selectedRoom===room.id?'Selected':'Select room';select.setAttribute('aria-pressed',String(selectedRoom===room.id))}
+  const compare=card.querySelector('[data-compare]');
+  if(compare){const checked=compared.has(room.id);compare.setAttribute('aria-pressed',String(checked));compare.querySelector('span').textContent=checked?'Comparing':'Compare'}
+ }
+ if(typeof scheduleGeometryMeasure==='function')scheduleGeometryMeasure();
+}
+$$('[data-room-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.roomFilter;$$('[data-room-filter]').forEach(b=>{const chosen=b===button;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen));});redrawRooms();}));
+function updateCompareCount(){$$('.compare-count').forEach(counter=>{counter.textContent=compared.size;counter.hidden=compared.size===0;});const tray=$('#compareTray');tray.hidden=compared.size===0;$('#compareTrayLabel').textContent=`${compared.size} room${compared.size===1?'':'s'} selected`;}
+function openCompare(){const list=rooms.filter(room=>compared.has(room.id));const table=$('#comparisonTable');if(!list.length)table.innerHTML='<p class="compare-empty">Choose up to two rooms using the Compare buttons in the room list.</p>';else{
+ const fields=[['Room type',r=>r.type==='studio'?'Studio':'En suite'],['Approx. size',r=>r.size],['Bathroom',r=>r.bathroom],['Kitchen',r=>r.kitchen],['Sample weekly rate',r=>formatGBP(r.pricing.price)+'/week'],['Advertised move in',r=>r.pricing.availableFrom],['Sample move out',r=>r.pricing.moveOut],['Contract length',r=>r.pricing.weeks+' weeks'],['Sample full-term total',r=>formatGBP(r.pricing.price*r.pricing.weeks)]];
+ table.innerHTML=`<table class="comparison-table"><thead><tr><th>Compare</th>${list.map(r=>`<th>${r.name}</th>`).join('')}</tr></thead><tbody>${fields.map(([label,extract])=>`<tr><td>${label}</td>${list.map(r=>`<td>${extract(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}openDialog($('#compareDialog'));}
+$$('[data-compare-open]').forEach(button=>button.addEventListener('click',openCompare));$('#clearCompare').addEventListener('click',()=>{compared.clear();updateCompareCount();redrawRooms();notify('Comparison cleared');});updateCompareCount();updateSelectedRoom();redrawRooms();
+function goToRooms(event){event?.preventDefault();history.replaceState(null,'','#rooms');$('#rooms').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});scheduleGeometryMeasure();}
+$('#railRooms').addEventListener('click',goToRooms);$('[data-gallery-rooms]')?.addEventListener('click',goToRooms);
+function openEnquiry(event){
+  if(dialog)closeDialog(false);
+  const panel=$('#enquiryDialog');
+  const offer=event?.currentTarget?.dataset?.offer||'';
+  const booking=event?.currentTarget?.dataset?.booking||'';
+  const form=$('#enquiryForm');
+  const message=form.elements.namedItem('message');
+  const topic=form.elements.namedItem('topic');
+  const context=panel.querySelector('.modal-context');
+  if(context)context.textContent=booking?window.qaProperty.name+' · Booking enquiry':offer?window.qaProperty.name+' · '+offer:window.qaProperty.name+' · Accom by Emlen';
+  if(booking){
+    topic.value='Room availability';
+    if(!message.value.trim()||message.dataset.offerPrefill==='true'){
+      message.value='I would like to book '+booking+'. Please share the next steps and how ambassador introductions work after booking.';
+      message.dataset.offerPrefill='true';
+    }
+  }else if(offer){
+    topic.value='Other question';
+    if(!message.value.trim()||message.dataset.offerPrefill==='true'){
+      message.value='Please confirm eligibility, availability and terms for '+offer+'.';
+      message.dataset.offerPrefill='true';
+    }
+  }else if(message.dataset.offerPrefill==='true'){
+    message.value='';
+    delete message.dataset.offerPrefill;
+  }
+  $('#enquirySuccess').hidden=true;
+  form.hidden=false;
+  $('#enquiryError').hidden=true;
+  openDialog(panel);
+}
+$$('[data-enquire]').forEach(button=>button.addEventListener('click',openEnquiry));
+$('#enquiryForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget, name=form.elements.namedItem('name').value.trim(), email=form.elements.namedItem('email').value.trim(), consent=form.elements.namedItem('consent').checked;
+ let error=!name?'Enter your name.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'Enter a valid email address.':!consent?'Please acknowledge that this form is a demo.':'';
+ const display=$('#enquiryError');display.hidden=!error;if(error){display.textContent=error;return;}form.hidden=true;$('#enquirySuccess').hidden=false;$('#enquirySuccess button').focus();});
+$('#shareButton').addEventListener('click',async()=>{const url=window.location.href;try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);notify('Listing link copied');}}catch(error){if(error?.name!=='AbortError')notify('Copy this page address to share');}});
+// Lightweight index: geometry is cached on resize/content changes, not read on each scroll.
+function scheduleGeometryMeasure(){window.dispatchEvent(new Event('ae-section-geometry'));}
+// Avoid animating large section wrappers while scrolling: keep targeted
+// Overview and modal animations, but do not animate multi-image content lists.
+// Content category shortcuts: open the existing filtered, keyboard-accessible photo viewer.
+$$('[data-open-category]').forEach(button=>button.addEventListener('click',()=>{
+  const category=button.dataset.openCategory;
+  const start=photos.findIndex(photo=>photo.category===category);
+  if(start<0)return;
+  photoCategory=category;photoIndex=start;openDialog($('#galleryDialog'));paintPhotoMode();
+}));
+// Keyboard, focus trap and swipe for accessible full-screen media.
+document.addEventListener('keydown',event=>{if(!dialog)return;if(event.key==='Escape'){event.preventDefault();closeDialog();return;}if(dialog.id==='galleryDialog'&&photoCategory!=='videos'&&(event.key==='ArrowLeft'||event.key==='ArrowRight')){event.preventDefault();changePhoto(event.key==='ArrowLeft'?-1:1);}if(event.key==='Tab'){
+ const controls=$$('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href]',dialog).filter(el=>el.getClientRects().length>0);if(!controls.length)return;const first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ }});
+
+
+/* The longer rating ribbon is now anchored flush to the gallery edge in CSS. */
+
+
+/* Overview's copy and property facts appear one after the other, once in view.
+   With JavaScript disabled or reduced motion, all content remains readable. */
+const orderedOverview=document.querySelector('#overview.overview-editorial');
+if(orderedOverview){
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+   const overviewObserver=new IntersectionObserver(entries=>{
+     if(entries.some(entry=>entry.isIntersecting)){
+       orderedOverview.classList.add('sequence-visible');
+       overviewObserver.disconnect();
+     }
+   },{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+   overviewObserver.observe(orderedOverview);
+ }else orderedOverview.classList.add('sequence-visible');
+}
+
+
+
+
+</script>
+<script id="policyDrawerInteraction">
+(() => {
+ const panel=document.getElementById('policyDetailsDialog'), title=document.getElementById('policyDetailsTitle'), body=document.getElementById('policyDetailsBody');
+ if(!panel||!title||!body)return;
+ let previous=null,timer=null;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function close(){if(!panel.open)return;clearTimeout(timer);panel.classList.remove('is-visible');if(reduced())panel.close();else timer=setTimeout(()=>{if(panel.open)panel.close()},380);}
+ document.querySelectorAll('[data-policy-open]').forEach(button=>button.addEventListener('click',()=>{
+  if(panel.open)return;const template=document.getElementById('policy-'+button.dataset.policyOpen);if(!template)return;
+  clearTimeout(timer);previous=button;title.textContent=button.dataset.policyTitle||button.closest('.policy-item').querySelector('h3').textContent;body.replaceChildren(template.content.cloneNode(true));
+  panel.showModal();document.documentElement.classList.add('policy-details-open');body.scrollTop=0;
+  if(reduced())panel.classList.add('is-visible');else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(panel.open)panel.classList.add('is-visible')}));
+  panel.querySelector('.policy-dialog-close').focus({preventScroll:true});
+ }));
+ panel.querySelectorAll('[data-policy-close]').forEach(button=>button.addEventListener('click',close));
+ panel.addEventListener('cancel',event=>{event.preventDefault();close()});
+ panel.addEventListener('close',()=>{clearTimeout(timer);panel.classList.remove('is-visible');document.documentElement.classList.remove('policy-details-open');previous?.focus({preventScroll:true})});
+ panel.addEventListener('click',event=>{if(event.target!==panel)return;const r=panel.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close()});
+})();
+</script>
+<script id="amenitiesInteraction">
+(() => {
+const panel=document.getElementById('amenitiesDialog'),buttons=document.querySelectorAll('[data-amx-open]');
+if(!panel||!buttons.length)return;
+const titles={special:'Special Amenities',bills:'Bills Included',common:'Common Amenities'};
+const title=panel.querySelector('#amenitiesDialogTitle'),categories=panel.querySelectorAll('[data-amx-category]');
+const closes=panel.querySelectorAll('[data-amx-close]'),scrollArea=panel.querySelector('.about-detail-content');
+let previous=null,timer=null;
+const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
+function hide(){if(!panel.open)return;clear();panel.classList.remove('is-visible');if(reduced())panel.close();else timer=setTimeout(()=>{if(panel.open)panel.close()},440)}
+buttons.forEach(button=>button.addEventListener('click',()=>{if(panel.open)return;const key=button.dataset.amxOpen;if(!titles[key])return;clear();previous=button;title.textContent=titles[key];categories.forEach(category=>category.hidden=category.dataset.amxCategory!==key);panel.dataset.activeCategory=key;panel.showModal();panel.classList.remove('is-visible');document.documentElement.classList.add('amenities-details-open');if(scrollArea)scrollArea.scrollTop=0;if(reduced())panel.classList.add('is-visible');else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(panel.open)panel.classList.add('is-visible')}));closes[0]?.focus({preventScroll:true})}));
+closes.forEach(x=>x.addEventListener('click',hide));
+panel.addEventListener('cancel',e=>{e.preventDefault();hide()});
+panel.addEventListener('close',()=>{clear();panel.classList.remove('is-visible');document.documentElement.classList.remove('amenities-details-open');if(previous?.isConnected)previous.focus({preventScroll:true})});
+panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()});
+})();
+</script>
+<script id="aboutReadingInteraction">
+/* Independent property reading-sheet interaction: survives unrelated listing script errors. */
+(() => {
+  const panel = document.getElementById('aboutDetailsDialog');
+  const opener = document.getElementById('aboutViewMore');
+  if (!panel || !opener) return;
+  const scroller = panel.querySelector('.about-detail-content');
+  const closeControl = panel.querySelector('[data-about-close]');
+  let previousFocus = null;
+  let closeTimer = null;
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clearPendingClose = () => { if (closeTimer !== null) { window.clearTimeout(closeTimer); closeTimer = null; } };
+  const cleanUp = () => {
+    clearPendingClose();
+    panel.classList.remove('is-visible');
+    document.documentElement.classList.remove('about-details-open');
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+  };
+  function openDetails() {
+    if (panel.open) return;
+    clearPendingClose();
+    previousFocus = document.activeElement;
+    panel.showModal();
+    panel.classList.remove('is-visible');
+    if (scroller) scroller.scrollTop = 0;
+    document.documentElement.classList.add('about-details-open');
+    if (prefersReducedMotion()) panel.classList.add('is-visible');
+    else window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      if (panel.open) panel.classList.add('is-visible');
+    }));
+    closeControl?.focus({ preventScroll: true });
+  }
+  function closeDetails(immediate = false) {
+    if (!panel.open) return;
+    clearPendingClose();
+    panel.classList.remove('is-visible');
+    const finish = () => { if (panel.open) panel.close(); };
+    if (immediate || prefersReducedMotion()) finish();
+    else closeTimer = window.setTimeout(finish, 440);
+  }
+  opener.addEventListener('click', openDetails);
+  closeControl?.addEventListener('click', () => closeDetails());
+  panel.addEventListener('cancel', event => { event.preventDefault(); closeDetails(); });
+  panel.addEventListener('close', cleanUp);
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const bounds = panel.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) closeDetails();
+  });
+  panel.querySelectorAll('[data-about-jump]').forEach(link => {
+    link.addEventListener('click', event => {
+      const selector = link.getAttribute('href');
+      const target = selector ? document.querySelector(selector) : null;
+      if (!target) return;
+      event.preventDefault();
+      closeDetails(true);
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        history.replaceState(null, '', selector);
+      });
+    });
+  });
+})();
+</script>
+<script src="assets/about-pill-hover.js?v=20261124b" defer></script>
+<script src="assets/offers-ribbon.js?v=20261124b" defer></script>
+<script id="aeFaqViewAllInteraction">
+(() => {
+ const button=document.getElementById('aeFaqViewAll'),panel=document.getElementById('aeFaqDialog'),closeButton=document.getElementById('aeFaqClose');
+ if(!button||!panel||!closeButton||typeof panel.showModal!=='function')return;
+ const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let closing=false;
+ const close=()=>{
+  if(!panel.open||closing)return;
+  closing=true;
+  const finish=()=>{if(panel.open)panel.close();closing=false;};
+  if(reduced()||!panel.animate){finish();return;}
+  const animation=panel.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(105%)',opacity:.9}],{duration:260,easing:'cubic-bezier(.4,0,.8,.3)',fill:'forwards'});
+  animation.onfinish=()=>{finish();animation.cancel();};animation.oncancel=finish;
+ };
+ button.addEventListener('click',()=>{
+  if(panel.open)return;
+  panel.showModal();document.documentElement.classList.add('ae-faq-dialog-open');
+  panel.querySelector('.ae-faq-sheet-body').scrollTop=0;
+  closeButton.focus({preventScroll:true});
+  if(!reduced()&&panel.animate)panel.animate([{transform:'translateX(105%)',opacity:.9},{transform:'translateX(0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.85,.25,1)'});
+ });
+ closeButton.addEventListener('click',close);
+ panel.addEventListener('cancel',event=>{event.preventDefault();close();});
+ panel.addEventListener('click',event=>{if(event.target===panel){const rect=panel.getBoundingClientRect();if(event.clientY>rect.bottom||event.clientY<rect.top||event.clientX<rect.left||event.clientX>rect.right)close();}});
+ panel.addEventListener('close',()=>{document.documentElement.classList.remove('ae-faq-dialog-open');button.focus({preventScroll:true});});
+ button.hidden=false;
+})();
+</script>
+<script id="aeRailViewportSpacing">
+(() => {
+ const rail=document.querySelector('.cta-aside'),header=document.querySelector('.site-header'),nav=document.getElementById('scrollNav'),card=rail?.querySelector('.booking-card');if(!rail||!header||!card)return;
+ let frame=0;
+ const update=()=>{frame=0;
+  const gap=parseFloat(getComputedStyle(rail).getPropertyValue('--rail-edge-gap'))||16;
+  /* Measure the pinned header geometry, not its transient rectangle while a modal locks scrolling. */
+  const pinnedInset=parseFloat(getComputedStyle(header).top)||0;
+  const headerBottom=pinnedInset+header.getBoundingClientRect().height;
+  const top=Math.max(0,headerBottom)+gap;
+  rail.style.setProperty('--ae-rail-top',top+'px');
+  const available=Math.max(0,window.innerHeight-top-gap);
+  rail.style.setProperty('--ae-rail-available',available+'px');
+ };
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ update();window.addEventListener('resize',schedule,{passive:true});window.addEventListener('load',schedule);document.fonts?.ready.then(schedule);
+ if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);ro.observe(header);ro.observe(card);if(nav)ro.observe(nav)}
+ if(nav){new MutationObserver(schedule).observe(nav,{attributes:true,attributeFilter:['class']});nav.addEventListener('transitionend',schedule);}
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
+})();
+</script>
+<script id="aeExpandedAmenitiesHover">
+(() => {
+ if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+ document.querySelectorAll('#amenitiesDialog .amx-item').forEach(item=>{
+  const set=event=>{const r=item.getBoundingClientRect();if(!r.width||!r.height)return;const clamp=n=>Math.max(0,Math.min(100,n));item.style.setProperty('--amenity-fill-x',clamp((event.clientX-r.left)/r.width*100).toFixed(1)+'%');item.style.setProperty('--amenity-fill-y',clamp((event.clientY-r.top)/r.height*100).toFixed(1)+'%');};
+  item.addEventListener('pointerenter',set,{passive:true});item.addEventListener('pointerleave',set,{passive:true});
+ });
+})();
+</script>
+<script id="ae-section-nav-independent">
+(()=> {
+ const nav=document.getElementById('scrollNav'),track=document.getElementById('navTrack'),header=document.querySelector('.site-header'),intro=document.getElementById('property-identity'),root=document.documentElement;
+ if(!nav||!track||!header)return;
+ const links=[...track.querySelectorAll('a[href^="#"]')],items=links.map(a=>({a,el:document.getElementById(a.hash.slice(1))})).filter(x=>x.el);
+ if(!items.length)return;
+ let frame=0,active=null,shown=null,markers=[],introY=0,clearance=170,dirty=true;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function measure(){const y=window.scrollY, gap=innerWidth<=800?8:12, bottom=Math.max(0,header.getBoundingClientRect().bottom),top=bottom+gap;
+ root.style.setProperty('--ae-nav-actual-top',top+'px');
+ const column=document.querySelector('.content-column'),rail=document.querySelector('.cta-aside');
+ const split=!!(column&&rail&&rail.getBoundingClientRect().width>0&&getComputedStyle(rail).display!=='none');
+ nav.toggleAttribute('data-split-rail',split);
+ if(split){const r=column.getBoundingClientRect();nav.style.setProperty('--ae-nav-left',r.left+'px');nav.style.setProperty('--ae-nav-width',r.width+'px');}
+ clearance=top+(nav.offsetHeight||58)+20;root.style.setProperty('--ae-nav-actual-clearance',clearance+'px');
+ introY=intro?intro.getBoundingClientRect().top+y:items[0].el.getBoundingClientRect().top+y;
+ markers=items.map(item=>({...item,y:item.el.getBoundingClientRect().top+y})).sort((a,b)=>a.y-b.y);dirty=false;}
+ function tick(){frame=0;if(dirty)measure();const y=window.scrollY,visible=y+clearance>=introY;
+ if(shown!==visible){shown=visible;nav.classList.toggle('shown',visible);nav.inert=!visible;}
+ let current=markers[0];for(const m of markers){if(m.y>y+clearance+18)break;current=m;}
+ if(window.innerHeight+y>=document.documentElement.scrollHeight-8)current=markers[markers.length-1];
+ if(current&&active!==current.a){active=current.a;links.forEach(a=>{const yes=a===active;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});if(visible){const a=active.getBoundingClientRect(),t=track.getBoundingClientRect();if(a.left<t.left+8||a.right>t.right-8)track.scrollTo({left:Math.max(0,track.scrollLeft+a.left-t.left-(t.width-a.width)/2),behavior:reduced()?'auto':'smooth'})}}
+ }
+ function schedule(remeasure=false){if(remeasure)dirty=true;if(!frame)frame=requestAnimationFrame(tick)}
+ links.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const item=items.find(x=>x.a===a);if(!item)return;e.preventDefault();measure();history.replaceState(null,'',a.hash);window.scrollTo({top:Math.max(0,item.el.getBoundingClientRect().top+scrollY-clearance),behavior:reduced()?'auto':'smooth'});}));
+ window.addEventListener('scroll',()=>schedule(),{passive:true});window.addEventListener('resize',()=>schedule(true),{passive:true});window.addEventListener('load',()=>schedule(true));window.addEventListener('ae-section-geometry',()=>schedule(true));document.fonts?.ready.then(()=>schedule(true));
+ if('ResizeObserver'in window){const ro=new ResizeObserver(()=>schedule(true));ro.observe(header);const content=document.querySelector('.content-column');if(content)ro.observe(content);}
+ tick();
+})();
+</script>
+<script id="ae-liquid-section-motion">
+(()=>{
+ const nav=document.getElementById('scrollNav'),track=document.getElementById('navTrack'),thumb=track?.querySelector('.ae-nav-liquid-thumb');
+ if(!nav||!track||!thumb)return;
+ let pending=0,ready=false;
+ function place(){pending=0;if(!nav.classList.contains('shown'))return;const a=track.querySelector('a.active');if(!a||!a.offsetWidth)return;
+ const x=a.offsetLeft,w=a.offsetWidth;thumb.style.setProperty('--liquid-x',x+'px');thumb.style.setProperty('--liquid-width',w+'px');
+ if(!ready){ready=true;nav.classList.add('ae-liquid-ready');requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.add('ae-liquid-motion')))}
+ }
+ function schedule(){if(!pending)pending=requestAnimationFrame(place)}
+ new MutationObserver(schedule).observe(track,{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(schedule).observe(nav,{attributes:true,attributeFilter:['class']});
+ if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);ro.observe(track);track.querySelectorAll('a').forEach(a=>ro.observe(a))}
+ window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule();
+})();
+</script>
+<script src="assets/accom-glass-navigation.js?v=20261129-nav" defer></script>
+<script id="qa-native-gallery">
+/* WE gallery controller port: original Workspace by Emlen thumbnail/dock/transitions logic.
+ * Accom adapter uses existing student gallery image assets and preserves source references.
+ * Source: dev-ahmed01/WE public/assets/js/workspaces-1.04e742d747.js
+ */
+(()=>{
+'use strict';
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+const assets=typeof embeddedAssets!=='undefined'?embeddedAssets:{};
+const photo=(name)=>assets['assets/'+name]||'';
+const actual=window.qaPropertyPhotos||[];if(!actual.length)return;
+const gallery={'All Photos':actual.map(p=>[p.image,p.title]),'En suites':actual.filter(p=>p.category==='bedrooms').map(p=>[p.image,p.title]),'Studios':actual.filter(p=>p.category==='studios').map(p=>[p.image,p.title])};
+let galleryCategory='All Photos';
+{ /* ===== Section 2 — Photos: grid + categorized lightbox ===== */
+const reduceG=matchMedia('(prefers-reduced-motion: reduce)');
+const CATS=[['All Photos','All photos'],['En suites','En suites'],['Studios','Studios']].filter(([k])=>gallery[k]?.length);
+const SHORT=Object.fromEntries(CATS);
+const EASE='cubic-bezier(.22,1,.36,1)';
+let cat='All Photos',idx=0,isOpen=false,token=0,lastFocus=null,hideTimer=0,bgFlip=false,bgSrc='',previousOverflow='',previousPadding='';
+const root=$('#weGal'),grid=$('#weGalGrid'),lb=$('#lightbox'),gDock=$('#gDock'),lbDock=$('#lbDock');
+if(!root||!grid||!lb||!gDock||!lbDock)return;
+const img=$('#lbImg'),frame=$('#lbFrame'),stage=$('#lbStage'),thumbs=$('#lbThumbs');
+const bgs=[$('#lbBgA'),$('#lbBgB')];
+const pad=n=>String(n).padStart(2,'0');
+
+/* ---- category dock (one component, two places) ---- */
+const docks=[gDock,lbDock];
+docks.forEach(el=>{
+  el.innerHTML='<span class="we-dock__thumb" aria-hidden="true"></span>'+CATS.map(([k,l])=>`<button type="button" data-cat="${esc(k)}" aria-pressed="false"><span>${esc(l)}</span></button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;
+    const k=b.dataset.cat;
+    if(!gallery[k]?.length)return;
+    if(el===gDock){openLB(0,b,k);}else{setCat(k);}});
+});
+function syncDock(el,smooth){
+  const thumb=el.firstElementChild;
+  el.querySelectorAll('button').forEach(b=>{
+    const on=b.dataset.cat===(el===gDock?'All Photos':cat);b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('is-on',on);
+    if(on&&b.offsetWidth){
+      thumb.style.setProperty('--tx',b.offsetLeft+'px');thumb.style.setProperty('--tw',b.offsetWidth+'px');
+      if(el.scrollWidth>el.clientWidth+2)el.scrollTo({left:b.offsetLeft-(el.clientWidth-b.offsetWidth)/2,behavior:smooth&&!reduceG.matches?'smooth':'auto'});
+    }
+  });
+}
+const syncDocks=smooth=>docks.forEach(d=>syncDock(d,smooth));
+
+/* ---- grid ---- */
+grid.innerHTML=[0,1,2,3,4].map(i=>`<button type="button" class="we-tile" style="--i:${i}" data-i="${i}"><img decoding="async" alt=""></button>`).join('');
+const tiles=[...grid.children];
+function paintTile(t,i){
+  const list=gallery['All Photos'],p=list[i],im=t.firstElementChild;
+  if(!p){t.hidden=true;im.removeAttribute('src');t.removeAttribute('aria-label');return;}
+  t.hidden=false;im.src=p[0];im.alt='';
+  t.setAttribute('aria-label',`Open ${p[1]} in the gallery (${SHORT['All Photos']}, photo ${i+1} of ${list.length})`);
+}
+/* Keep the reference 1+4 layout stable. Categories select the lightbox
+   collection, never replace or collapse the five property preview tiles. */
+tiles.forEach((t,i)=>{paintTile(t,i);t.addEventListener('click',()=>openLB(i,t,'All Photos'));});
+function setCat(k){
+  if(!gallery[k]?.length||!isOpen)return;
+  if(k===cat)return;
+  cat=k;galleryCategory=k;idx=0;
+  syncDock(lbDock,true);buildThumbs();show(0,0,true);
+}
+
+/* reveal on scroll */
+if('IntersectionObserver' in window&&!reduceG.matches){
+  const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();root.classList.add('is-in');setTimeout(()=>root.classList.add('is-done'),1500);},{threshold:.12});
+  io.observe(root);
+}else root.classList.add('is-in','is-done');
+
+/* ---- lightbox ---- */
+function buildThumbs(){
+  thumbs.innerHTML=gallery[cat].map((p,i)=>`<button type="button" class="we-lb__thumb" data-i="${i}" aria-label="Photo ${i+1}: ${esc(p[1])}"><img src="${p[0]}" alt=""></button>`).join('');
+}
+thumbs.addEventListener('click',e=>{const b=e.target.closest('.we-lb__thumb');if(!b)return;const i=+b.dataset.i;if(i!==idx)show(i,i>idx?1:-1);});
+const CAP=2.4;
+function fit(src){
+  const w=src.naturalWidth,h=src.naturalHeight;if(!w||!h)return;
+  const s=Math.min(frame.clientWidth/w,frame.clientHeight/h,CAP);
+  img.style.width=Math.round(w*s)+'px';img.style.height=Math.round(h*s)+'px';
+}
+function setBg(src){
+  if(src===bgSrc)return;bgSrc=src;
+  const nxt=bgs[bgFlip?0:1],cur=bgs[bgFlip?1:0];bgFlip=!bgFlip;
+  nxt.src=src;nxt.classList.add('is-on');cur.classList.remove('is-on');
+}
+async function show(i,dir,instant){
+  const list=gallery[cat],n=list.length;idx=((i%n)+n)%n;
+  const [src,label]=list[idx],my=++token;
+  $('#lbKicker').textContent=SHORT[cat];$('#lbTitle').textContent=label;
+  $('#lbCount').textContent=pad(idx+1)+' / '+pad(n);$('#lbBar').style.transform=`scaleX(${(idx+1)/n})`;
+  [...thumbs.children].forEach((b,k)=>{b.classList.toggle('is-on',k===idx);if(k===idx)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  const on=thumbs.children[idx];
+  if(on)thumbs.scrollTo({left:on.offsetLeft-(thumbs.clientWidth-on.offsetWidth)/2,behavior:instant||reduceG.matches?'auto':'smooth'});
+  setBg(src);
+  const pre=new Image();pre.src=src;try{await pre.decode();}catch(e){}
+  if(my!==token)return;
+  const swap=()=>{img.src=src;img.alt=label;fit(pre);};
+  if(instant||reduceG.matches||!isOpen){swap();img.getAnimations().forEach(a=>a.cancel());}
+  else{
+    const cur=+getComputedStyle(img).opacity||1,old=img.getAnimations();
+    const out=img.animate([{opacity:cur},{opacity:0,transform:`translateX(${-dir*40}px) scale(.985)`}],{duration:150,easing:'ease-in',fill:'forwards'});
+    old.forEach(a=>a.cancel());
+    try{await out.finished;}catch(e){return;}
+    if(my!==token)return;
+    swap();
+    img.animate([{opacity:0,transform:`translateX(${dir*52}px) scale(.985)`},{opacity:1,transform:'none'}],{duration:420,easing:EASE});
+    out.cancel();
+  }
+  [idx+1,idx-1].forEach(k=>{const p=list[((k%n)+n)%n];const im=new Image();im.src=p[0];});
+}
+const step=d=>show(idx+d,d);
+
+function setBackdropInert(on){
+  [...document.body.children].forEach(c=>{
+    if(c===lb||c.tagName==='SCRIPT'||c.tagName==='STYLE')return;
+    if(on){if(!c.inert){c.inert=true;c.dataset.weInert='1';}}
+    else if(c.dataset.weInert){c.inert=false;delete c.dataset.weInert;}
+  });
+}
+function openLB(i,trigger,category='All Photos'){
+  if(isOpen||!gallery[category]?.length)return;
+  cat=category;galleryCategory=category;
+  clearTimeout(hideTimer);isOpen=true;lastFocus=trigger||document.activeElement;
+  const sbw=innerWidth-document.documentElement.clientWidth;
+  previousOverflow=document.documentElement.style.overflow;previousPadding=document.body.style.paddingRight;
+  document.documentElement.style.overflow='hidden';if(sbw>0)document.body.style.paddingRight=sbw+'px';
+  lb.hidden=false;lb.setAttribute('aria-hidden','false');
+  lbDock.classList.remove('is-ready');syncDock(lbDock);buildThumbs();idx=i;bgSrc='';
+  show(i,0,true);
+  void lb.offsetWidth;lb.classList.add('is-open');
+  requestAnimationFrame(()=>lbDock.classList.add('is-ready'));
+  setBackdropInert(true);
+  $('#lbClose').focus({preventScroll:true});
+}
+function closeLB(){
+  if(!isOpen)return;
+  isOpen=false;token++;lb.classList.remove('is-open');lb.setAttribute('aria-hidden','true');
+  setBackdropInert(false);
+  document.documentElement.style.overflow=previousOverflow;document.body.style.paddingRight=previousPadding;
+  if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});
+  hideTimer=setTimeout(()=>{if(!isOpen)lb.hidden=true;},reduceG.matches?0:340);
+}
+$('#lbClose').addEventListener('click',closeLB);
+$('#lbPrev').addEventListener('click',()=>step(-1));
+$('#lbNext').addEventListener('click',()=>step(1));
+stage.addEventListener('click',e=>{if(e.target===stage||e.target===frame)closeLB();});
+
+document.addEventListener('keydown',e=>{
+  if(!isOpen)return;
+  if(e.key==='Escape'){e.preventDefault();closeLB();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+  else if(e.key==='Home'){e.preventDefault();show(0,-1);}
+  else if(e.key==='End'){e.preventDefault();show(gallery[cat].length-1,1);}
+  else if(e.key==='Tab'){
+    const f=$$('button',lb).filter(b=>b.offsetParent!==null);if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    else if(!lb.contains(document.activeElement)){e.preventDefault();first.focus();}
+  }
+});
+
+/* swipe (touch / pen) */
+let sx=0,sy=0,sid=null;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('button'))return;sid=e.pointerId;sx=e.clientX;sy=e.clientY;});
+stage.addEventListener('pointerup',e=>{if(e.pointerId!==sid)return;sid=null;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1);});
+stage.addEventListener('pointercancel',()=>{sid=null;});
+
+/* layout */
+let rz=0;
+addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{if(isOpen&&img.naturalWidth)fit(img);syncDocks(false);});});
+syncDocks(false);requestAnimationFrame(()=>docks[0].classList.add('is-ready'));
+document.fonts&&document.fonts.ready.then(()=>syncDocks(false));
+}
+
+})();
+
+</script>
+</body></html>
