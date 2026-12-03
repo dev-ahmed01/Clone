@@ -1,0 +1,151 @@
+/* Accom by Emlen: homepage hero. A sunlit, real photograph of UK student halls, left almost
+   untouched (light grade only), with a centred headline and one rounded search pill. */
+.uk-hero{
+  --ink:#15243d;
+  --brand:#ed2024;
+  --action:#ed2024;
+  --action-hover:#d21a1e;
+  --gut:28px;
+  --px:0;--py:0;
+  --pano:url("uk-student-living.webp");
+  --pos:calc(50% + var(--px)*-1.5%) calc(42% + var(--py)*-2%);
+  --fs:clamp(2.3rem,calc((100vw - var(--gut)*2)/13),4rem);
+  position:relative;overflow:hidden;isolation:isolate;
+  min-height:max(660px,calc(100svh - 86px));
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(40px,5vw,72px) var(--gut) clamp(104px,12vw,196px);
+  background:#fff;color:#fff;
+}
+/* ---------- Picture, grade, light ---------- */
+.uk-hero__media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.uk-photo{position:absolute;inset:-2%;background:var(--pano) var(--pos)/cover no-repeat;filter:saturate(1.08) contrast(1.03)}
+/* light grade: just enough depth behind the type, the picture stays dominant */
+.uk-grade{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(52% 34% at 50% 40%,rgba(5,20,30,.60),rgba(6,22,34,0) 78%),
+    radial-gradient(40% 12% at 50% 61%,rgba(5,16,26,.46),rgba(5,16,26,0) 80%),
+    linear-gradient(180deg,rgba(8,24,40,.30) 0%,rgba(8,24,40,.06) 38%,rgba(8,24,40,0) 60%),
+    linear-gradient(0deg,rgba(8,24,40,.22) 0%,rgba(8,24,40,0) 30%)}
+.uk-grain{position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Real headline ---------- */
+.uk-hero__inner{position:relative;width:100%;max-width:860px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.uk-hero h1{margin:0;font-family:var(--title);font-weight:800;font-size:var(--fs);line-height:1;letter-spacing:-.035em;color:#fff;text-wrap:balance;text-shadow:0 2px 30px rgba(6,16,38,.5)}
+.uk-line{display:block;overflow:hidden;padding:.04em .06em .16em;margin-bottom:-.16em}
+.uk-line__in{display:block}
+/* "Accommodation": larger, solid white. */
+.uk-line:first-child{font-size:1.2em;filter:drop-shadow(0 2px 12px rgba(6,16,38,.28))}
+/* "Accommodation": permanent #ED2024 with a soft light sweep clipped to the glyphs.
+   The red is the bottom background layer; the highlight is a second layer that travels across it. */
+.uk-line:first-child .uk-line__in{display:inline-block;color:var(--brand);text-shadow:none}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .uk-line:first-child .uk-line__in{
+    background:linear-gradient(104deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 82%) -90% 0/46% 100% no-repeat,var(--brand);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+/* Second line: a rotating phrase. The disappearing mask lives on this static outer line, so it
+   never moves with the slide/fade transition and stays visible the whole time (real alpha, no grey fill). */
+.uk-line--soft{font-weight:500;letter-spacing:-.045em;text-shadow:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 44%,rgba(0,0,0,.8) 55%,rgba(0,0,0,.34) 67%,transparent 80%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 44%,rgba(0,0,0,.8) 55%,rgba(0,0,0,.34) 67%,transparent 80%)}
+/* fixed-height window, so nothing below it ever shifts */
+.uk-rotor{display:block;position:relative;height:1.08em;overflow:hidden}
+.uk-phrase{position:absolute;left:0;right:0;top:0;display:block;line-height:1.08;white-space:nowrap;
+  transform:translateY(100%);opacity:0;transition:transform .6s cubic-bezier(.65,0,.35,1),opacity .6s ease}
+.uk-phrase.is-active{transform:none;opacity:1}
+.uk-phrase.is-prev{transform:translateY(-100%);opacity:0}
+.uk-phrase.is-reset{transition:none}
+.uk-phrase em{font-style:normal;font-weight:800;color:#fff}
+.uk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Trust points ---------- */
+.uk-trust{list-style:none;margin:clamp(20px,1.8vw,24px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(24px,3.6vw,52px);color:#fff}
+.uk-trust li{display:inline-flex;align-items:center;gap:9px;font:600 clamp(13px,1.05vw,15px)/1.3 var(--body);letter-spacing:.005em;white-space:nowrap;text-shadow:0 1px 3px rgba(5,16,26,.6),0 2px 16px rgba(5,16,26,.55)}
+.uk-trust svg{flex:none;width:22px;height:22px;fill:rgba(255,255,255,.16);stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(5,16,26,.5))}
+
+/* ---------- One rounded search pill ---------- */
+.uk-search{
+  position:relative;display:flex;align-items:center;gap:6px;
+  width:min(680px,100%);margin:clamp(28px,2.2vw,32px) auto 0;text-align:left;
+  padding:8px 8px 8px 30px;border-radius:999px;
+  background:rgba(255,253,249,.94);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 30px 60px -26px rgba(10,25,60,.55),0 0 0 1px rgba(21,36,61,.06),0 2px 0 rgba(255,255,255,.6) inset;
+  color:var(--ink);transition:box-shadow .3s ease,background .3s;
+}
+.uk-search:focus-within{background:rgba(255,253,249,.96);box-shadow:0 38px 80px -30px rgba(4,12,30,.8),0 0 0 3px rgba(255,185,0,.55)}
+.uk-search__main{display:flex;flex:1;align-items:center;gap:12px;min-width:0;cursor:text}
+.uk-search__for{flex:none;font:600 15px/1 var(--body);letter-spacing:-.005em}
+.uk-search__field{position:relative;flex:1;min-width:0;height:48px;display:flex;align-items:center}
+.uk-search__field::before{content:"";position:absolute;left:-6px;top:50%;width:1px;height:22px;transform:translateY(-50%);background:rgba(21,36,61,.18)}
+.uk-search__input{width:100%;min-width:0;height:100%;padding:0 4px 0 8px;border:0;outline:0;background:transparent;color:var(--ink);font:500 16px/1 var(--body);text-overflow:ellipsis}
+.uk-search__input::-webkit-search-cancel-button{-webkit-appearance:none}
+.uk-search__hint{position:absolute;left:8px;right:4px;top:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;color:#4f5b6e;font:500 16px/1.3 var(--body);transition:opacity .25s}
+.uk-hint{display:inline-block;transition:opacity .3s ease,transform .3s ease}
+.uk-hint.is-out{opacity:0;transform:translateY(-8px)}
+.uk-hint.is-in{opacity:0;transform:translateY(8px);transition:none}
+.uk-search__field.has-value .uk-search__hint{opacity:0}
+
+.uk-filters{flex:none}
+.uk-filters summary{list-style:none;position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;color:var(--ink);transition:background .2s}
+.uk-filters summary::-webkit-details-marker{display:none}
+.uk-filters summary:hover,.uk-filters[open] summary{background:rgba(21,36,61,.08)}
+.uk-filters summary:focus-visible{outline:3px solid #fa8a8e;outline-offset:2px}
+.uk-filters svg,.uk-search__submit svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uk-filters__dot{position:absolute;right:11px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--action);box-shadow:0 0 0 2px #fffdf9}
+.uk-filters__panel{position:absolute;right:0;top:calc(100% + 12px);z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(380px,100%);padding:18px;border-radius:26px;
+  background:rgba(255,253,249,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 60px -28px rgba(4,12,30,.7);animation:uk-pop .22s ease both}
+.uk-filters__panel label{display:grid;gap:6px;font:600 12px/1.2 var(--body);letter-spacing:.04em;color:#4a5668}
+.uk-filters__panel select{width:100%;height:44px;padding:0 34px 0 14px;border:1px solid #ddd3c4;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315243d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/16px no-repeat;appearance:none;-webkit-appearance:none;color:var(--ink);font:500 15px var(--body);cursor:pointer}
+.uk-filters__panel select:focus-visible{outline:3px solid #fa8a8e;outline-offset:2px}
+@keyframes uk-pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+.uk-search__submit{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px 0 30px;border:0;border-radius:999px;background:var(--action);color:#fff;font:600 15px/1 var(--body);cursor:pointer;transition:background .2s,transform .2s}
+.uk-search__submit:hover{background:var(--action-hover)}
+.uk-search__submit:hover svg{transform:translateX(3px)}
+.uk-search__submit svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.uk-search__submit:active{transform:scale(.97)}
+.uk-search__submit:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--action)}
+
+/* ---------- Motion: opacity / transform only (plus a short one-off drift of the picture) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .uk-photo{animation:uk-settle 2.8s cubic-bezier(.2,.7,.2,1) both,uk-breathe 28s ease-in-out 2.8s infinite alternate}
+  .uk-hero__media{animation:uk-fadein 1s ease both}
+  .uk-line__in{animation:uk-line 1.25s cubic-bezier(.16,.8,.2,1) both}
+  .uk-line:first-child .uk-line__in{animation:uk-line 1.25s cubic-bezier(.16,.8,.2,1) .35s both,uk-shine 6s linear 2.4s infinite}
+  .uk-line:nth-child(2) .uk-line__in{animation-delay:.52s}
+    .uk-search{animation:uk-rise 1s cubic-bezier(.16,.8,.2,1) .95s both}
+  .uk-trust li{animation:uk-up .8s ease both}
+  .uk-trust li:nth-child(1){animation-delay:1.35s}
+  .uk-trust li:nth-child(2){animation-delay:1.5s}
+  .uk-trust li:nth-child(3){animation-delay:1.65s}
+}
+@keyframes uk-settle{from{transform:scale(1.1)}to{transform:scale(1.02)}}
+@keyframes uk-breathe{from{transform:scale(1.02)}to{transform:scale(1.06)}}
+@keyframes uk-fadein{from{opacity:0}to{opacity:1}}
+/* 1.4s sweep (23.3% of 6s), then rest: repeats every 6s */
+@keyframes uk-shine{0%{background-position:-90% 0;animation-timing-function:cubic-bezier(.45,.1,.3,1)}23.33%{background-position:190% 0}100%{background-position:190% 0}}
+@keyframes uk-line{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+@keyframes uk-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes uk-rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .uk-hero{--gut:16px;--fs:clamp(2.1rem,calc((100vw - var(--gut)*2)/9),3.4rem);min-height:max(620px,calc(100svh - 72px));--pos:calc(66% + var(--px)*-1.5%) 40%}
+}
+@media(max-width:560px){
+  .uk-trust{display:grid;justify-content:center;justify-items:start;gap:10px}
+  .uk-line:first-child{font-size:1.1em}
+  .uk-hero{padding-bottom:56px}
+  .uk-search{padding:6px 6px 6px 20px;gap:4px}
+  .uk-search__main{gap:7px}
+  .uk-search__for{font-size:14px}
+  .uk-search__input,.uk-search__hint{font-size:14.5px}
+  .uk-search__submit{width:52px;padding:0}
+  .uk-search__submit span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .uk-filters summary{width:42px;height:42px}
+  .uk-filters__dot{right:9px;top:9px}
+  .uk-filters__panel{grid-template-columns:1fr;left:0;right:0;width:auto}
+}

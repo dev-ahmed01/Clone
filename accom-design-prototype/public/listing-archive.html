@@ -578,5 +578,14 @@ if(guidanceCard&&!reduced.matches){
   document.addEventListener('visibilitychange',()=>guidanceCard.classList.toggle('is-paused',document.hidden));
 }
 
+/* Homepage handoff (hero search, city cards, quick filters): ?q=&type=&budget=&bills=&city=&university= prefill the existing filters. */
+{const params=new URLSearchParams(location.search),q=(params.get('q')||'').trim().slice(0,80),type=params.get('type')||'',budget=params.get('budget')||'';
+if(q)$('query').value=q;
+if(['En suite','Studio'].includes(type))$('type').value=type;
+if(['250','300','350','400'].includes(budget))$('budget').value=budget;
+if(params.get('bills')==='yes')$('bills').value='yes';
+if(params.get('city')==='Kingston')$('city').value='Kingston';
+{const uni=params.get('university')||'';if(uni&&[...document.querySelectorAll('[data-archive-choice=university] [role=option]')].some(o=>o.dataset.value===uni))$('university').value=uni}
+syncArchiveFilters()}
 render();
 </script><script src="/catalogue-bridge.js" defer></script></body></html>

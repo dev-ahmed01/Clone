@@ -1,0 +1,45 @@
+/* Accom homepage top: transparent glass navigation integrated into the hero photograph, a shorter hero so the
+   next section shows in the first screen, and the sticky light state after the hero. Homepage only. */
+:root{--hn-h:86px}
+.hn{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--hn-h);display:flex;align-items:center;
+  transition:height .32s cubic-bezier(.2,.7,.2,1),background-color .32s ease,box-shadow .32s ease,backdrop-filter .32s ease;
+  background:transparent}
+.hn__in{width:min(1324px,calc(100% - 56px));margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hn__logo{position:relative;display:block;flex:none;width:176px;aspect-ratio:752/114;transition:width .32s cubic-bezier(.2,.7,.2,1)}
+.hn__logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .32s ease}
+.hn__logo .c{opacity:0}
+.hn__nav{display:flex;align-items:center;gap:30px}
+.hn__link{position:relative;padding:10px 0;color:#fff;font:500 14px/1 Poppins,Arial,sans-serif;letter-spacing:.01em;text-shadow:0 1px 8px rgba(5,14,30,.5);transition:color .25s ease,opacity .25s ease}
+.hn__link::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.hn__link:hover::after,.hn__link:focus-visible::after{transform:scaleX(1)}
+.hn__link:focus-visible,.hn__logo:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:4px}
+.hn__logo:focus-visible{outline-color:#fff}
+
+/* sticky light state once the hero has scrolled away */
+.hn.is-scrolled{--hn-h:64px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 1px 0 rgba(16,29,51,.08),0 10px 30px rgba(16,29,51,.06)}
+.hn.is-scrolled{height:64px}
+.hn.is-scrolled .hn__logo{width:150px}
+.hn.is-scrolled .hn__logo .w{opacity:0}.hn.is-scrolled .hn__logo .c{opacity:1}
+.hn.is-scrolled .hn__link{color:#101d33;text-shadow:none}
+.hn.is-scrolled .hn__link:hover{color:#c4141d}
+.hn.is-scrolled .hn__logo:focus-visible{outline-color:#101d33}
+
+/* hero trust points: yellow badge symbols (shape, size and spacing unchanged) */
+.uk-trust svg{stroke:#ffb900;fill:rgba(255,185,0,.2)}
+
+/* shorter hero: the next section is visible in the first desktop screen */
+.uk-hero{min-height:clamp(540px,72svh,820px);padding-top:calc(var(--hn) + 8px);padding-bottom:clamp(48px,7svh,84px);--hn:86px}
+.uk-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0}
+
+@media(max-width:900px){.hn__nav{gap:24px}}
+@media(max-width:720px){
+  :root{--hn-h:72px}
+  .uk-hero{--hn:72px}
+  .hn__in{width:calc(100% - 32px)}
+  .hn__logo{width:136px}
+  .hn.is-scrolled .hn__logo{width:128px}
+  .hn__nav{gap:18px}
+  .hn__link{font-size:13px}
+  .hn.is-scrolled{--hn-h:64px}
+}
+@media(prefers-reduced-motion:reduce){.hn,.hn *{transition:none!important}}
