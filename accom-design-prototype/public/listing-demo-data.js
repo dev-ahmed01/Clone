@@ -429,7 +429,7 @@ window.LISTING_DEMO=[
         2
       ],
       "instalmentCount": 2,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 100,
       "guarantor": "No UK guarantor required",
       "internship": 500
@@ -441,7 +441,7 @@ window.LISTING_DEMO=[
     "totalRooms": 120,
     "availability": "Available",
     "payment": "Pay in 2 instalments. No UK guarantor required.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual",
       "Couples"
@@ -464,7 +464,7 @@ window.LISTING_DEMO=[
       "Adapted bathroom",
       "Wheelchair accessible"
     ],
-    "description": "Arbury Court brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, studio, non en suite options, with spaces for studying, relaxing and spending time with friends. Flexible room options and separate utility plans are available in this sample listing.",
+    "description": "Arbury Court brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, studio, non en suite options, with spaces for studying, relaxing and spending time with friends. Flexible room options and separate utility plans are available.",
     "local": true,
     "url": "property-listing.html?id=arbury",
     "near": "Kingston University · approx. 6 min walk",
@@ -899,7 +899,7 @@ window.LISTING_DEMO=[
         3
       ],
       "instalmentCount": 3,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 150,
       "guarantor": "International guarantor accepted",
       "internship": 500
@@ -911,7 +911,7 @@ window.LISTING_DEMO=[
     "totalRooms": 139,
     "availability": "Available",
     "payment": "Pay in 3 instalments. International guarantor accepted.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual",
       "Group bookings"
@@ -928,7 +928,7 @@ window.LISTING_DEMO=[
       "Guests permitted"
     ],
     "accessibility": [],
-    "description": "Bright House brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, non en suite, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the sample weekly rent.",
+    "description": "Bright House brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, non en suite, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the weekly rent.",
     "local": true,
     "url": "property-listing.html?id=bright",
     "near": "Kingston University · approx. 8 min walk",
@@ -1365,7 +1365,7 @@ window.LISTING_DEMO=[
         4
       ],
       "instalmentCount": 4,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 200,
       "guarantor": "UK guarantor required",
       "internship": 500
@@ -1377,7 +1377,7 @@ window.LISTING_DEMO=[
     "totalRooms": 158,
     "availability": "Available",
     "payment": "Pay in 4 instalments. UK guarantor required.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual"
     ],
@@ -1395,7 +1395,7 @@ window.LISTING_DEMO=[
     "accessibility": [
       "Step-free access"
     ],
-    "description": "Quebec House brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat, en suite options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the sample weekly rent.",
+    "description": "Quebec House brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat, en suite options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the weekly rent.",
     "local": true,
     "url": "property-listing.html?id=quebec",
     "near": "Kingston University · approx. 10 min walk",
@@ -1835,7 +1835,7 @@ window.LISTING_DEMO=[
         5
       ],
       "instalmentCount": 5,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 250,
       "guarantor": "No UK guarantor required",
       "internship": 500
@@ -1847,7 +1847,7 @@ window.LISTING_DEMO=[
     "totalRooms": 177,
     "availability": "Available",
     "payment": "Pay in 5 instalments. No UK guarantor required.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual",
       "Couples"
@@ -1870,7 +1870,7 @@ window.LISTING_DEMO=[
       "Adapted bathroom",
       "Wheelchair accessible"
     ],
-    "description": "AXO Kingston brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the sample weekly rent.",
+    "description": "AXO Kingston brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the weekly rent.",
     "local": true,
     "url": "property-listing.html?id=axo",
     "near": "Kingston University · approx. 12 min walk",
@@ -2306,7 +2306,7 @@ window.LISTING_DEMO=[
         6
       ],
       "instalmentCount": 6,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 300,
       "guarantor": "International guarantor accepted",
       "internship": 500
@@ -2318,7 +2318,7 @@ window.LISTING_DEMO=[
     "totalRooms": 196,
     "availability": "Available",
     "payment": "Pay in 6 instalments. International guarantor accepted.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual",
       "Group bookings"
@@ -2337,7 +2337,7 @@ window.LISTING_DEMO=[
     "accessibility": [
       "Step-free access"
     ],
-    "description": "Davidson House brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, studio, non en suite options, with spaces for studying, relaxing and spending time with friends. Flexible room options and separate utility plans are available in this sample listing.",
+    "description": "Davidson House brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, studio, non en suite options, with spaces for studying, relaxing and spending time with friends. Flexible room options and separate utility plans are available.",
     "local": true,
     "url": "property-listing.html?id=davidson",
     "near": "Kingston University · approx. 14 min walk",
@@ -2776,7 +2776,7 @@ window.LISTING_DEMO=[
         2
       ],
       "instalmentCount": 2,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 100,
       "guarantor": "UK guarantor required",
       "internship": 500
@@ -2788,7 +2788,7 @@ window.LISTING_DEMO=[
     "totalRooms": 215,
     "availability": "Available",
     "payment": "Pay in 2 instalments. UK guarantor required.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual"
     ],
@@ -2804,7 +2804,7 @@ window.LISTING_DEMO=[
       "Guests permitted"
     ],
     "accessibility": [],
-    "description": "Tribu Kingston brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat, en suite options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the sample weekly rent.",
+    "description": "Tribu Kingston brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat, en suite options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the weekly rent.",
     "local": true,
     "url": "property-listing.html?id=tribu",
     "near": "Kingston University · approx. 16 min walk",
@@ -3243,7 +3243,7 @@ window.LISTING_DEMO=[
         3
       ],
       "instalmentCount": 3,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 150,
       "guarantor": "No UK guarantor required",
       "internship": 500
@@ -3255,7 +3255,7 @@ window.LISTING_DEMO=[
     "totalRooms": 234,
     "availability": "Available",
     "payment": "Pay in 3 instalments. No UK guarantor required.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual",
       "Couples"
@@ -3278,7 +3278,7 @@ window.LISTING_DEMO=[
       "Adapted bathroom",
       "Wheelchair accessible"
     ],
-    "description": "The Rex brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the sample weekly rent.",
+    "description": "The Rex brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the weekly rent.",
     "local": true,
     "url": "property-listing.html?id=rex",
     "near": "Kingston University · approx. 18 min walk",
@@ -3718,7 +3718,7 @@ window.LISTING_DEMO=[
         4
       ],
       "instalmentCount": 4,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 200,
       "guarantor": "International guarantor accepted",
       "internship": 500
@@ -3730,7 +3730,7 @@ window.LISTING_DEMO=[
     "totalRooms": 253,
     "availability": "Available",
     "payment": "Pay in 4 instalments. International guarantor accepted.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual",
       "Group bookings"
@@ -3747,7 +3747,7 @@ window.LISTING_DEMO=[
       "Guests permitted"
     ],
     "accessibility": [],
-    "description": "ViBe Student Living brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, non en suite, studio options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the sample weekly rent.",
+    "description": "ViBe Student Living brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from en suite, non en suite, studio options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the weekly rent.",
     "local": true,
     "url": "property-listing.html?id=vibe",
     "near": "Kingston University · approx. 20 min walk",
@@ -4181,7 +4181,7 @@ window.LISTING_DEMO=[
         5
       ],
       "instalmentCount": 5,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 250,
       "guarantor": "UK guarantor required",
       "internship": 500
@@ -4193,7 +4193,7 @@ window.LISTING_DEMO=[
     "totalRooms": 272,
     "availability": "Available",
     "payment": "Pay in 5 instalments. UK guarantor required.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual"
     ],
@@ -4211,7 +4211,7 @@ window.LISTING_DEMO=[
     "accessibility": [
       "Step-free access"
     ],
-    "description": "One Penrhyn Road brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat, non en suite options, with spaces for studying, relaxing and spending time with friends. Flexible room options and separate utility plans are available in this sample listing.",
+    "description": "One Penrhyn Road brings together comfortable student rooms, practical facilities and easy access to Kingston University. Choose from studio, flat, non en suite options, with spaces for studying, relaxing and spending time with friends. Flexible room options and separate utility plans are available.",
     "local": true,
     "url": "property-listing.html?id=penrhyn",
     "near": "Kingston University · approx. 22 min walk",
@@ -4651,7 +4651,7 @@ window.LISTING_DEMO=[
         6
       ],
       "instalmentCount": 6,
-      "instalmentNote": "Sample instalment plan",
+      "instalmentNote": "Instalment plan",
       "deposit": 300,
       "guarantor": "No UK guarantor required",
       "internship": 500
@@ -4663,7 +4663,7 @@ window.LISTING_DEMO=[
     "totalRooms": 291,
     "availability": "Available",
     "payment": "Pay in 6 instalments. No UK guarantor required.",
-    "policy": "Cancellation requests must be submitted in writing. The demonstration agreement includes a 14-day cooling-off period.",
+    "policy": "Cancellation requests must be submitted in writing. The agreement includes a 14-day cooling-off period.",
     "occupancy": [
       "Individual",
       "Couples"
@@ -4686,7 +4686,7 @@ window.LISTING_DEMO=[
       "Adapted bathroom",
       "Wheelchair accessible"
     ],
-    "description": "Melrose brings together comfortable student rooms, practical facilities and easy access to University of Roehampton. Choose from non en suite, en suite, studio, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the sample weekly rent.",
+    "description": "Melrose brings together comfortable student rooms, practical facilities and easy access to University of Roehampton. Choose from non en suite, en suite, studio, flat options, with spaces for studying, relaxing and spending time with friends. Utility bills are included in the weekly rent.",
     "local": true,
     "url": "property-listing.html?id=melrose",
     "near": "University of Roehampton · approx. 24 min walk",
