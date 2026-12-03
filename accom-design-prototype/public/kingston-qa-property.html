@@ -3275,13 +3275,13 @@ html body .site-container .content-column > #similar-properties.section{margin-b
 </svg>
 <header class="site-header ae-glass-header" id="top"><div class="header-inner">
 <a class="logo" href="/" aria-label="Accom by Emlen home"><span class="logo-mark"><i></i></span><span class="logo-name">accom<small>BY EMLEN</small></span></a>
-<nav aria-label="Top navigation" class="header-links" id="aeHeaderLinks"><a class="ae-site-home" href="/">Home</a><a class="ae-site-listings" href="kingston-qa-archive.html">Listings</a><a href="#rooms">Explore rooms</a><a href="#amenities">Amenities</a><a href="#location">Location</a></nav>
-<div class="header-actions"><a class="header-contact" href="kingston-qa-archive.html">QA archive</a><button type="button" class="ae-header-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="aeHeaderLinks"><span></span><span></span><span></span></button></div>
+<nav aria-label="Top navigation" class="header-links" id="aeHeaderLinks"><a class="ae-site-home" href="/">Home</a><a class="ae-site-listings" href="listing-archive.html">Listings</a><a href="#rooms">Explore rooms</a><a href="#amenities">Amenities</a><a href="#location">Location</a></nav>
+<div class="header-actions"><a class="header-contact" href="listing-archive.html">QA archive</a><button type="button" class="ae-header-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="aeHeaderLinks"><span></span><span></span><span></span></button></div>
 </div></header><div class="qa-notice">INTERNAL QA · not bookable · real property facts and synthetic test scenarios are separate</div><main class="site-container" id="qa-root"><p>Loading QA property…</p></main><script src="kingston-qa-data.js"></script><script>
 (function(){
 const e=v=>String(v??"Not confirmed").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const p=window.KINGSTON_QA.find(x=>x.id===new URLSearchParams(location.search).get("id")),root=document.getElementById("qa-root");
-if(!p){root.innerHTML='<h1>Property not found</h1><a href="kingston-qa-archive.html">Return to QA archive</a>';return}
+if(!p){root.innerHTML='<h1>Property not found</h1><a href="listing-archive.html">Return to QA archive</a>';return}
 document.title=p.name+" · accom by Emlen · QA";
 const chips=xs=>(xs||[]).map(x=>'<span class="qa-pill">'+e(x)+'</span>').join("")||'<p>Not confirmed</p>';
 const sec=(id,title,body)=>'<section class="section qa-section" id="'+id+'"><h2>'+title+'</h2>'+body+'</section>';
@@ -3292,7 +3292,7 @@ const picture='<img src="'+e(p.images[0])+'" alt="QA placeholder, not a photogra
 const roomCards=p.rooms.map(r=>'<article class="qa-room">'+picture+'<div><h3>'+e(r.name)+'</h3><p>'+e(r.type)+' · '+e(r.bathroom)+' bathroom · '+e(r.kitchen)+' kitchen</p><p>Advertised start: '+text(r.moveIn)+'</p><p>Move-out / tenancy weeks: not confirmed</p></div><div class="qa-price">'+money(r.price)+'</div></article>').join("");
 const links=[["overview","Overview"],["offers","Offers"],["amenities","Amenities"],["location","Location"],["rooms","Room Types"],["payments","Payment & Fees"],["rules","House Rules"],["faqs","FAQs"],["reviews","Reviews"],["qa","Test scenario"]];
 const map="https://maps.google.com/maps?q="+encodeURIComponent(p.name+", "+p.address+", UK")+"&z=15&output=embed";
-root.innerHTML='<p class="qa-meta"><a href="kingston-qa-archive.html">Listings</a> / '+e(p.name)+'</p><div class="qa-gallery">'+picture.repeat(5)+'</div><nav class="qa-nav" aria-label="Property sections">'+links.map(([id,n])=>'<a href="#'+id+'">'+n+'</a>').join("")+'</nav><div class="qa-layout"><div class="content-column">'+
+root.innerHTML='<p class="qa-meta"><a href="listing-archive.html">Listings</a> / '+e(p.name)+'</p><div class="qa-gallery">'+picture.repeat(5)+'</div><nav class="qa-nav" aria-label="Property sections">'+links.map(([id,n])=>'<a href="#'+id+'">'+n+'</a>').join("")+'</nav><div class="qa-layout"><div class="content-column">'+
 sec("overview",e(p.name),'<p>'+e(p.address)+', United Kingdom</p><p>'+e(p.name)+' offers '+e(p.types.join(" and "))+' student accommodation in '+e(p.city)+'. The research snapshot lists the following facilities.</p>'+chips(p.features.slice(0,6))+'<p class="qa-meta">Built: '+text(p.built)+' · Highest floor: '+text(p.floors)+' · Total rooms: not confirmed</p>')+
 sec("offers","Offers",'<p>No Accom or property cashback has been verified for this QA listing. Amber offers are not Accom offers.</p>')+
 sec("amenities","Amenities that make a difference.",'<h3>Property facilities</h3>'+chips(p.features)+'<h3>Bills included (source)</h3>'+chips(p.billItems))+
@@ -3303,7 +3303,7 @@ sec("rules","House rules",details("Property policies",p.policy||"Not confirmed; 
 sec("faqs","FAQs",details("Are bills included?",p.billItems?p.billItems.join(", "):"Not confirmed.")+details("What room types are listed?",p.types.join(", "))+details("Can I book from this preview?","No. Internal QA only."))+
 sec("reviews","Reviews",p.rating===null?'<p>No rating confirmed.</p>':'<p>Amber rating: '+e(p.rating)+'/5 · '+text(p.reviewCount)+' reviews</p><p class="qa-meta">No individual review text reproduced.</p>')+
 sec("qa","Synthetic filter test scenario",'<p>These values exist solely to exercise archive filters; they are not property claims.</p><dl>'+Object.entries(p.qa).map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(Array.isArray(v)?v.join(", "):v)+'</dd>').join("")+'</dl><p>Source checked: '+e(p.checked)+'</p><a href="'+e(p.source)+'" target="_blank" rel="noopener">Original Amber listing</a>')+
-'</div><aside class="qa-rail"><h2>'+e(p.name)+'</h2><p class="qa-price">From '+money(p.price)+'</p><p class="qa-meta">Dated advertised price; not a booking quote</p><a class="qa-button" href="#rooms">Explore rooms</a><a href="kingston-qa-archive.html">Back to QA archive</a><p>'+e(p.university)+'</p></aside></div><footer class="qa-footer"><a href="kingston-qa-archive.html">Listings</a> · Internal QA · <a href="'+e(p.source)+'" target="_blank" rel="noopener">Source</a></footer>';
+'</div><aside class="qa-rail"><h2>'+e(p.name)+'</h2><p class="qa-price">From '+money(p.price)+'</p><p class="qa-meta">Dated advertised price; not a booking quote</p><a class="qa-button" href="#rooms">Explore rooms</a><a href="listing-archive.html">Back to QA archive</a><p>'+e(p.university)+'</p></aside></div><footer class="qa-footer"><a href="listing-archive.html">Listings</a> · Internal QA · <a href="'+e(p.source)+'" target="_blank" rel="noopener">Source</a></footer>';
 const toggle=document.querySelector('.ae-header-toggle');if(toggle)toggle.onclick=()=>{const n=document.getElementById('aeHeaderLinks');const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));n.style.display=open?'flex':''};
 })();
 </script></body></html>
