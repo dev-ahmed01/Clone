@@ -1326,7 +1326,7 @@ dialog:is(#aboutDetailsDialog,#amenitiesDialog)::backdrop{background:rgba(8,20,3
  dialog:is(#aboutDetailsDialog,#amenitiesDialog).is-visible .about-detail-hero,dialog:is(#aboutDetailsDialog,#amenitiesDialog).is-visible .about-detail-section{animation:none!important}
 }
 
-/* Page 2 QA: keep cards compact and stop old #about sticky-heading rules. */
+/* Page 2: keep cards compact and stop old #about sticky-heading rules. */
 #overview.overview-editorial{padding:38px 40px 36px;gap:25px}
 #overview .overview-facts.residence-grid{grid-auto-rows:minmax(120px,auto);gap:14px}
 #overview .overview-fact.residence-card{
@@ -3845,7 +3845,7 @@ const pill=x=>'<li class="about-feature-pill"><svg viewBox="0 0 24 24" aria-hidd
 put('.about-feature-pills',[p.types.join(' & '),...(p.billItems?.length?['Included bills']:[]),...p.features].slice(0,6).map(pill).join(''));
 set('#aboutDetailTitle','About '+p.name+'.');set('#aboutDetailLead',description);
 const details=(title,copy)=>'<section class="about-detail-section"><h3>'+e(title)+'</h3><p>'+e(copy)+'</p></section>';
-put('.about-detail-reading',details('A place to call home',description)+details('Room types',p.types.join(', '))+details('Facilities',p.features.join(', '))+details('Bills and everyday essentials',p.billItems?.join(', ')||'Confirm inclusions with the provider.')+details('Location',address+' · '+p.university)+details('Before you decide','Check current rent, tenancy dates, availability and contractual terms with the operator.'));
+put('.about-detail-reading',details('A place to call home',description)+details('Room types',p.types.join(', '))+details('Facilities',p.features.join(', '))+details('Bills and everyday essentials',p.billItems?.join(', ')||'Confirm inclusions with the provider.')+details('Property facts','Built '+p.built+' · '+p.floors+' floors · '+p.totalRooms+' rooms')+details('Location',address+' · '+p.university)+details('Before you decide','Check current rent, tenancy dates, availability and contractual terms with the operator.'));
 const aboutLink=$('.about-detail-secondary');if(aboutLink){aboutLink.href=p.source;aboutLink.textContent='View source listing ↗'}
 
 const offers=[['Accom cashback','Book any room and receive <strong>Cashback of up to £'+p.booking.cashback+'</strong>*'],['Property cashback','Book any room and receive <strong>Property cashback of up to £'+p.booking.propertyCashback+'</strong>*'],['Group discount','Book with friends and get an additional <strong>Group Discount of £'+p.booking.groupDiscount+'</strong>*'],['Student internship','Explore student internship opportunities of up to <strong>£'+p.booking.internship+'/month</strong>*']];
@@ -3860,7 +3860,12 @@ const symbol=l=>l.category.includes('Universit')?'graduation':'pin';
 put('.ae-location-landmark-list',p.landmarks.map(l=>'<a class="ae-location-landmark" href="'+e(route(l))+'" target="_blank" rel="noopener noreferrer"><span class="ae-location-landmark-icon"><svg><use href="#'+symbol(l)+'"></use></svg></span><div class="ae-location-landmark-text"><strong>'+e(l.name)+'</strong></div><span class="ae-location-time"><strong>'+l.minutes+'</strong><small>min walk</small></span></a>').join(''));
 set('.ae-landmarks-map-head strong',p.name);const fallback=$('#aeLandmarksFallback');if(fallback){fallback.dataset.src=map;fallback.src=map;fallback.title='Map of '+p.name;fallback.style.display='block'}rm('#aeLandmarksMap');
 put('#aeLandmarksList',[...new Set(p.landmarks.map(l=>l.category))].map(cat=>'<section class="ae-landmark-category"><h3>'+e(cat)+'</h3>'+p.landmarks.filter(l=>l.category===cat).map((l,i)=>'<div class="ae-landmark-entry"><span class="ae-landmark-number">'+(i+1)+'</span><span><strong>'+e(l.name)+'</strong><small> · '+l.minutes+' min walk</small></span><a href="'+e(route(l))+'" target="_blank" rel="noopener">Directions</a></div>').join('')+'</section>').join(''));
-rm('#ambassadors');rm('#similar-properties');set('.rooms-heading p','Explore the available room categories and tenancy options to find the right space for you.');
+rm('#ambassadors');
+const other=window.LISTING_DEMO.filter(x=>x.id!==p.id);
+const similarCard=x=>{const imgs=x.gallery.slice(0,2).map(g=>g.url||window.LISTING_DEMO_MEDIA[g.key]);return '<article class="ae-sim-card" data-property="'+e(x.id)+'"><a class="ae-sim-media" href="'+e(x.url)+'" aria-label="Explore '+e(x.name)+'"><img class="ae-sim-photo ae-sim-photo-primary" src="'+e(imgs[0])+'" loading="lazy" decoding="async" alt="Illustrative accommodation image"><img class="ae-sim-photo ae-sim-photo-secondary" src="'+e(imgs[1])+'" loading="lazy" decoding="async" alt="" aria-hidden="true"><span class="ae-sim-image-dots" aria-hidden="true"><i></i><i></i></span></a><button type="button" class="ae-sim-save" aria-label="Save '+e(x.name)+'" aria-pressed="false" data-save-property="'+e(x.id)+'"><svg viewBox="0 0 24 24"><use href="#heart"></use></svg></button><a class="ae-sim-info" href="'+e(x.url)+'"><h3>'+e(x.name)+'</h3><span class="ae-sim-location">'+e(x.city)+'</span><div class="ae-sim-bottom"><div class="ae-sim-rate"><small>From</small> <strong>£'+x.price+'</strong><span>/week</span></div><span class="ae-sim-arrow" aria-hidden="true"><svg><use href="#arrow"></use></svg></span></div></a></article>'};
+put('#aeSimRow-rent',other.slice().sort((a,b)=>Math.abs(a.price-p.price)-Math.abs(b.price-p.price)).slice(0,4).map(similarCard).join(''));
+put('#aeSimRow-nearby',other.slice().sort((a,b)=>Number(b.city===p.city)-Number(a.city===p.city)).slice(0,4).map(similarCard).join(''));
+set('.rooms-heading p','Explore the available room categories and tenancy options to find the right space for you.');
 const labels={'En suite':['ensuite','En suites'],'Studio':['studio','Studios'],'Non en suite':['shared','Non Ensuite'],'Flat':['apartment','Flats']};put('.room-filter','<button type="button" class="selected" data-room-filter="all" aria-pressed="true">All rooms</button>'+p.types.map(type=>'<button type="button" data-room-filter="'+labels[type][0]+'" aria-pressed="false">'+labels[type][1]+'</button>').join(''));
 const policy=(id,title,summary,full)=>{const row=$('[data-policy-open="'+id+'"]')?.closest('.policy-item');if(!row)return;row.querySelector('h3').textContent=title;row.querySelector('p').textContent=summary;row.querySelector('button').setAttribute('aria-label','View more about '+title);const template=$('#policy-'+id);if(template)template.innerHTML='<p>'+e(full||summary)+'</p>';};
 policy('payments-1','Rent instalments',p.payment||'Confirm payment options with the property.');
@@ -4028,7 +4033,7 @@ function openRoomDetails(id){
  const group=(title,items,note='')=>`<section class="rd-section"><h3>${title}</h3><div class="rd-feature-grid">${items.map(([label,value])=>`<div class="rd-feature"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>${note?`<p class="rd-note">${note}</p>`:''}</section>`;
  const p=room.pricing;
  $('#roomDetailsBody').innerHTML=`<section class="rd-section rd-intro"><div class="rd-gallery" id="rdGallery"></div><p class="rd-photo-note">Illustrative room imagery</p><div class="rd-intro-meta"><span class="rd-availability">Advertised move in · ${p.availableFrom}</span><strong>${formatGBP(p.price)}<small> /week</small></strong></div><p class="rd-description">${description}</p></section>
- ${group('Room details',[['Room type',room.typeLabel],['Room size',room.size],['Bathroom',room.bathroom],['Kitchen',room.kitchen]])}
+ ${group('Room details',[['Room type',room.typeLabel],['Room size',room.size],['Bathroom',room.bathroom],['Kitchen',room.kitchen],['Max occupancy',room.profile.max_occupancy],['Floor',room.profile.floor],...(room.type==='apartment'?[['Bedrooms',room.profile.bedroom_count],['Apartment size',room.profile.apartment_size+' m²'],['Booking type',room.profile.booking_type]]:room.profile.cluster_size?[['Residents sharing flat',room.profile.cluster_size]]:[])])}
  ${group('Bedroom & storage',[['Bed type',room.profile.bed],['Occupancy',room.profile.occupancy],['Floor',room.profile.floor],['Storage',room.profile.bedroom_features.join(', ')]])}
  ${group('Study & productivity',room.profile.study_features.map(x=>[x,'Included']))}
  ${group('Living & dining',[['Living area access',room.profile.living_access],...room.profile.living_features.map(x=>[x,'Included'])])}
@@ -4598,4 +4603,30 @@ document.fonts&&document.fonts.ready.then(()=>syncDocks(false));
 })();
 </script>
 <script id="ae-ticket-toggle">(()=>{const b=document.getElementById('aeOffersMore'),row=document.getElementById('aeExtraOffer');if(!b||!row)return;b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));row.hidden=!open;b.querySelector('span').textContent=open?'View fewer offers':'View more offers';window.dispatchEvent(new Event('ae-section-geometry'));});})();</script>
+<script id="aeSimilarPropertiesInteraction">
+(() => {
+ const root=document.getElementById('similar-properties');if(!root)return;
+ const groups=Array.from(root.querySelectorAll('.ae-sim-group')),saves=Array.from(root.querySelectorAll('[data-save-property]'));
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let saved=new Set();
+ try{saved=new Set(JSON.parse(localStorage.getItem('ae-similar-saved-v1')||'[]'));}catch{}
+ const updates=[];
+ groups.forEach(group=>{
+  const row=group.querySelector('.ae-sim-row'),left=group.querySelector('.ae-sim-nav-left'),right=group.querySelector('.ae-sim-nav-right');
+  const sync=()=>{const end=Math.max(0,row.scrollWidth-row.clientWidth);left.disabled=row.scrollLeft<=2;right.disabled=row.scrollLeft>=end-2;};
+  updates.push(sync);
+  row.addEventListener('scroll',sync,{passive:true});
+  [left,right].forEach(button=>button.addEventListener('click',()=>{const card=row.querySelector('.ae-sim-card'),step=card.getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap||0);row.scrollBy({left:Number(button.dataset.simScroll)*step,behavior:reduced.matches?'instant':'smooth'});}));
+  if(window.ResizeObserver)new ResizeObserver(sync).observe(row);
+  requestAnimationFrame(sync);
+ });
+ const syncArrows=()=>updates.forEach(update=>update());
+ const syncSaved=()=>saves.forEach(button=>{const on=saved.has(button.dataset.saveProperty);button.setAttribute('aria-pressed',String(on));const name=button.closest('.ae-sim-card').querySelector('h3').textContent;button.setAttribute('aria-label',(on?'Remove saved ':'Save ')+name);});
+ saves.forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.saveProperty;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('ae-similar-saved-v1',JSON.stringify([...saved]));}catch{}syncSaved();}));
+ root.querySelectorAll('.ae-sim-photo-secondary').forEach(img=>{const fallback=()=>img.closest('.ae-sim-media').classList.add('ae-sim-no-preview');img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});
+ root.querySelectorAll('.ae-sim-photo-primary').forEach(img=>{const fallback=()=>img.closest('.ae-sim-media').classList.add('ae-sim-primary-missing');img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback();});
+ if(window.ResizeObserver)new ResizeObserver(syncArrows).observe(root);else window.addEventListener('resize',syncArrows,{passive:true});
+ syncSaved();syncArrows();
+})();
+</script>
 </body></html>
