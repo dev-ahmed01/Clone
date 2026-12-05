@@ -49,10 +49,10 @@ test('payments precede rules and removed landmark categories have no pins',async
  assert.deepEqual([...page.matchAll(/<span class="ae-landmark-number">(\d+)<\/span>/g)].map(m=>Number(m[1])),[1,2,3,4,5,6,7,8]);
 });
 
-test('home hero search hands its filters to the archive',async()=>{
+test('minimal home hero search hands plain-language filters to the archive',async()=>{
  const [home,archive,css]=await Promise.all(['index.html','listing-archive.html','assets/accom-home-hero.css'].map(read));
  assert.match(home,/<form class="uk-search" role="search" action="listing-archive\.html" method="get"/);
- for(const name of ['q','type','budget']) assert.match(home,new RegExp(`name="${name}"`));
+ for(const name of ['q','type','bills']) assert.match(home,new RegExp(`name="${name}"`));
  assert.match(home,/<h1 id="home-title"><span class="uk-line"><span class="uk-line__in">Accommodation<\/span><\/span> <span class="uk-line uk-line--soft" aria-hidden="true">/);
  for(const phrase of ['made <em>easy</em>','for <em>you</em>','made <em>simple</em>']) assert.ok(home.includes('<span class="uk-phrase'+(phrase.startsWith('made <em>easy')?' is-active':'')+'">'+phrase+'</span>'));
  assert.ok(home.includes('<span class="uk-sr">made easy</span>'));
@@ -60,7 +60,15 @@ test('home hero search hands its filters to the archive',async()=>{
  assert.match(css,/--brand:#ed2024/i);
  assert.doesNotMatch(css,/ffb900/i);
  assert.match(home,/class="uk-photo"/);
- assert.match(home,/name="type"[^]*name="budget"[^]*name="bills"/);
+ const search=home.slice(home.indexOf('<form class="uk-search"'),home.indexOf('</form>',home.indexOf('<form class="uk-search"')));
+ assert.doesNotMatch(search,/uk-filters|name="budget"|<select/);
+ assert.match(search,/<button class="uk-search__submit" type="submit" aria-label="Search homes"/);
+ assert.match(search,/<span class="uk-search__for">Search for<\/span>/);
+ assert.match(search,/type="hidden" name="type" value="" disabled/);
+ assert.doesNotMatch(css,/uk-search__field::before|\.uk-filters/);
+ const js=await read('assets/accom-home-hero.js');
+ assert.doesNotMatch(js,/form\.elements\.budget|uk-filters/);
+ assert.match(js,/type\.disabled = !type\.value/);
  assert.match(home,/assets\/accom-home-hero\.css/);
  assert.match(archive,/new URLSearchParams\(location\.search\)/);
  assert.match(css,/prefers-reduced-motion:no-preference/);
