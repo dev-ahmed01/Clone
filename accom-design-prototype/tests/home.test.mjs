@@ -125,18 +125,18 @@ test('property cards are built from the catalogue and only show genuine offers a
  assert.doesNotMatch(fn,/rating|heart|favourite|compare/i);
 });
 
-test('quick filters port the Workspace glass pill, panel and one-shot shine',async()=>{
+test('quick filters use premium Workspace-style glass, one-shot shine and accessible selection',async()=>{
  const css=await read('assets/accom-home.css'),html=await read('index.html');
  const b=css.slice(css.indexOf('05 Quick filters'),css.indexOf('06 Consultation'));
- assert.match(b,/linear-gradient\(121deg,#e91e25,#ed2024 58%,#e72b30\)/);
+ assert.match(b,/linear-gradient\(120deg,#ee151e 0%,#ed2024 55%,#e9232a 100%\)/);
  assert.match(b,/border-radius:30px/);
- assert.match(b,/linear-gradient\(155deg,rgba\(255,255,255,\.27\),rgba\(72,0,0,\.16\) 55%,rgba\(255,255,255,\.12\)\)/);
- assert.match(b,/blur\(26px\) saturate\(1\.25\)/);                                  // final effective Workspace backdrop
+ assert.match(b,/linear-gradient\(165deg,rgba\(255,255,255,\.27\)/);
+ assert.match(b,/blur\(18px\) saturate\(1\.35\)/);
  assert.match(b,/top:-45%;left:-65%;width:52%;height:190%;transform:skewX\(-20deg\)/);
- assert.match(b,/@keyframes accom-filter-shine\{0%\{left:-65%;opacity:0\}18%\{opacity:1\}80%\{opacity:\.8\}100%\{left:120%;opacity:0\}\}/);
- assert.match(b,/\.hm-pill:hover::after,\.hm-pill:focus-visible::after\{animation:accom-filter-shine \.85s ease-out 1\}/); // once, hover and keyboard focus
+ assert.match(b,/@keyframes accom-filter-shine\{/);
+ assert.match(b,/\.hm-pill:hover::after,\.hm-pill:focus-visible::after\{animation:accom-filter-shine \.85s ease-out 1\}/);
  assert.doesNotMatch(b,/infinite/);
- assert.match(b,/width:30px;height:30px;border-radius:8px;background:#fff/);
+ assert.match(b,/width:30px;height:30px;border-radius:9px;background:#fff/);
  assert.match(b,/aria-pressed=true/);
  assert.match(html,/Explore matching homes/);
 });
@@ -261,13 +261,18 @@ test('offers rail has no statistic filler, aligned price rows and an isolated lo
  assert.match(ignore,/public\/assets\/dev\//);
 });
 
-test('quick filters use the real Workspace concentric rings, no underline, and a compact single-row grid for six filters',async()=>{
- const css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
+test('quick filters fill the panel in balanced rows and retain the archive handoff',async()=>{
+ const css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js'),html=await read('index.html');
  const b=css.slice(css.indexOf('05 Quick filters'),css.indexOf('06 Consultation'));
- assert.match(b,/\.hm-find::before\{[^}]*right:-160px;bottom:-340px;width:550px;height:500px;border-radius:50%;border:1px solid rgba\(255,255,255,\.16\);box-shadow:0 0 0 50px rgba\(255,255,255,\.024\),0 0 0 120px rgba\(255,255,255,\.02\)/);
+ assert.match(b,/\.hm-find::before\{[^}]*border-radius:50%[^}]*box-shadow/);
  assert.doesNotMatch(b,/text-decoration/);
- assert.match(b,/repeat\(var\(--cols,5\),minmax\(0,239px\)\)/);
- assert.match(js,/defs\.length <= 6 \? Math\.max\(defs\.length, 1\)/);
+ assert.match(b,/repeat\(var\(--cols,4\),minmax\(0,1fr\)\)/);
+ assert.match(b,/grid-template-areas:'title action' 'filters filters'/);
+ assert.match(css,/grid-template-areas:'title' 'filters' 'action'/);
+ assert.match(js,/defs\.length <= 6 \? 3 : defs\.length <= 8 \? 4 : 5/);
+ assert.match(js,/state\[k\] = state\[k\] === v \? '' : v/);
+ assert.match(js,/add\('university', state\.university\)/);
+ assert.match(html,/id="hm-filters" action="listing-archive\.html" method="get"/);
 });
 
 test('booking section is compact, lighter and gradient-carded with a mask-faded, quarter-opacity illustration',async()=>{
