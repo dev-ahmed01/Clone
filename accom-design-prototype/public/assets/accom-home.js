@@ -118,8 +118,8 @@
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name + (p.local ? ' room example' : ' accommodation photo')) + '" loading="lazy" decoding="async">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : (p.isDemo ? '<span class="pcard__offer pcard__offer--neutral">Sample listing</span>' : '')) +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>' + (p.isDemo ? 'Sample rent' : 'From') + '</small><b>£' + esc(price) + '<i>/week</i></b>') +
-        '</div><span class="pcard__arrow" aria-hidden="true">' + CHEV + '</span></div></div>' +
+        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>' + (p.isDemo ? 'Sample rent' : 'Starting from') + '</small><b>£' + esc(price) + '<i>/week</i></b>') +
+        '</div></div></div>' +
         '<h3 class="pcard__name">' + esc(p.name) + '</h3>' +
         '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p>' +
         '</a></article>';
