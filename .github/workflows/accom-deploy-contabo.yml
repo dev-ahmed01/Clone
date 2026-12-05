@@ -133,6 +133,16 @@ jobs:
               const space=width>700?'45px':'28px';
               assert.ok(report.sections.every(s=>s.bottom===space&& (s.id==='difference'||s.top===space)),'consistent section rhythm');
               assert.equal(report.overflow,false,'no page-wide horizontal overflow');
+              const rhythm=await page.evaluate(()=>{
+                const wrappers=[...document.querySelectorAll('#home-sections > .hm-sec:not([hidden]):not(.hm-dif) > .hm-w')].map(e=>({id:e.parentElement.id,top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom}));
+                return {gaps:wrappers.slice(1).map((e,i)=>({between:wrappers[i].id+' / '+e.id,px:Math.round(e.top-wrappers[i].bottom)})),scrollbar:getComputedStyle(document.querySelector('#hm-props')).scrollbarWidth,formAlign:getComputedStyle(document.querySelector('#enquiry .hm-shell')).justifyContent};
+              });
+              console.log(width,JSON.stringify(rhythm));
+              assert.equal(rhythm.scrollbar,'none');
+              assert.equal(rhythm.formAlign,'flex-start');
+              assert.ok(rhythm.gaps.length>=4);
+              assert.ok(rhythm.gaps.every(g=>Math.abs(g.px-Number.parseInt(space)*2)<=2),'actual wrapper gaps share the same rhythm');
+              assert.equal(await page.locator('#hm-rate-note').count(),0);
               // Exercise empty submission only: no real enquiry is sent.
               const reviews=page.locator('#enquiry #reviews');
               assert.equal(await reviews.count(),1);

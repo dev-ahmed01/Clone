@@ -145,10 +145,10 @@ test('quick filters use premium Workspace-style glass, one-shot shine and access
 test('consultation ticket reproduces the Workspace two-layer construction with Accom copy',async()=>{
  const css=await read('assets/accom-home.css'),html=await read('index.html');
  const b=css.slice(css.indexOf('06 Consultation'),css.indexOf('07 How to book'));
- assert.match(b,/minmax\(0,1fr\) minmax\(0,\.95fr\);gap:44px/);
+ assert.match(b,/minmax\(0,1fr\) minmax\(0,1fr\);gap:var\(--hm-split-gap\)/);
  assert.match(b,/aspect-ratio:510\/280/);
- assert.match(b,/rotate\(4deg\) translate\(8px,8px\)/);
- assert.match(b,/rotate\(-1\.6deg\)/);
+ assert.match(b,/rotate\(2\.5deg\) translate\(5px,5px\)/);
+ assert.match(b,/rotate\(-1\.2deg\)/);
  assert.match(b,/linear-gradient\(150deg,#ffd04d,#ffb900 55%,#f5a800\)/);
  assert.match(b,/--stub:70px/);
  assert.match(b,/accom-consult-sheen 6s ease-in-out 1\.8s infinite/);
@@ -389,12 +389,21 @@ test('enquiry defaults to India, mirrors original dropdown choices and validates
  assert.match(html,/class="hm-err" aria-live="polite"/);
 });
 
-test('homepage footer matches property-page wordmark layout and pricing caveat is consolidated',async()=>{
+test('homepage footer matches property-page wordmark layout and indicative rate stays with the price',async()=>{
  const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
  assert.match(html,/<footer class="hm-footer page-footer-shell">/);
  assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
- assert.match(html,/Indicative rates for illustrative listings/);
- assert.match(js,/ranked\.some\(p => p.isDemo && weekly\(p\) != null\)/);
+ assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
+ assert.match(js,/p\.isDemo \? 'Indicative rate' : 'Starting from'/);
  assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
+});
+
+test('homepage uses clean section wrappers, hidden rail scrollbar and aligned enquiry columns',async()=>{
+ const css=await read('assets/accom-home.css');
+ assert.match(css,/#offers \.prail\{scrollbar-width:none;padding:2px;margin:-2px\}/);
+ assert.match(css,/#offers \.prail::-webkit-scrollbar\{display:none\}/);
+ assert.match(css,/#home-sections>\.hm-sec>\.hm-w\{margin-block:0\}/);
+ assert.match(css,/#enquiry \.hm-shell\{justify-content:flex-start/);
+ assert.match(css,/\.hm-why\{grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:var\(--hm-split-gap\);align-items:start/);
 });

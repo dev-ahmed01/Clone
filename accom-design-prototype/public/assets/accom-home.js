@@ -118,14 +118,13 @@
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : '') +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week' + (p.isDemo ? '<sup aria-label="Indicative rate">*</sup>' : '') + '</i></b>') +
+        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>' + (p.isDemo ? 'Indicative rate' : 'Starting from') + '</small><b>£' + esc(price) + '<i>/week</i></b>') +
         '</div></div></div>' +
         '<h3 class="pcard__name">' + esc(p.name) + '</h3>' +
         '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p>' +
         '</a></article>';
     });
     host.innerHTML = cards.join('');
-    document.getElementById('hm-rate-note').hidden = !ranked.some(p => p.isDemo && weekly(p) != null);
     // A remote image may be removed or refuse embedding. Never substitute an unrelated room.
     host.querySelectorAll('.pcard__img img').forEach((img) => {
       const unavailable = () => {
