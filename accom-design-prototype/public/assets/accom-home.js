@@ -166,7 +166,7 @@
     const defs = pillDefs();
     host.innerHTML = defs.map((d) => '<button type="button" class="hm-pill" data-k="' + d.key + '" data-v="' + esc(d.value) + '" aria-pressed="false">' +
       '<span>' + esc(d.label) + '</span><span class="hm-pill__chip" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>').join('');
-    host.style.setProperty('--cols', String(defs.length <= 6 ? Math.max(defs.length, 1) : defs.length <= 8 ? 4 : 5));
+    host.style.setProperty('--cols', String(defs.length <= 4 ? Math.max(defs.length, 1) : defs.length <= 6 ? 3 : defs.length <= 8 ? 4 : 5));
     host.querySelectorAll('.hm-pill').forEach((btn) => btn.addEventListener('click', () => {
       const k = btn.dataset.k, v = btn.dataset.v;
       if (k === 'bills') state.bills = !state.bills;
