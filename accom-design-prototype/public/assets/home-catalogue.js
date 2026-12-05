@@ -327,10 +327,13 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "No UK guarantor required",
    "internship": 500
   },
-  "image": "assets/ensuite.webp",
+  "image": "https://fde-apartostudent-ayefgmadgjajg0hc.a03.azurefd.net/media/35tkru1v/bronze-ensuite.jpg?format=webp&width=1440",
   "url": "property-listing.html?id=arbury",
   "local": true,
-  "isDemo": true
+  "isDemo": true,
+  "photoSource": "https://apartostudent.com/locations/kingston-london/arbury-court/bronze-ensuite",
+  "photoCredit": "aparto",
+  "photoAlt": "Arbury Court Bronze Ensuite room published by aparto"
  },
  {
   "id": "bright",
@@ -373,10 +376,13 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "International guarantor accepted",
    "internship": 500
   },
-  "image": "assets/ensuite.webp",
+  "image": "https://www.hallbookers.co.uk/cache/upload/properties/1174/07_1_-1000x562.jpg",
   "url": "property-listing.html?id=bright",
   "local": true,
-  "isDemo": true
+  "isDemo": true,
+  "photoSource": "https://www.hallbookers.co.uk/halls/1174/Bright-House-Kingston.html",
+  "photoCredit": "Hallbookers",
+  "photoAlt": "Bright House room photograph published by Hallbookers"
  },
  {
   "id": "tribu",
@@ -423,10 +429,13 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "UK guarantor required",
    "internship": 500
   },
-  "image": "assets/studio.webp",
+  "image": "https://public.sturents.com/photos/9024481.jpg",
   "url": "property-listing.html?id=tribu",
   "local": true,
-  "isDemo": true
+  "isDemo": true,
+  "photoSource": "https://www.accommodationforstudents.com/student-hall/3926-tribu-kingston",
+  "photoCredit": "Accommodation for Students / StuRents",
+  "photoAlt": "Tribu Kingston studio photograph published on Accommodation for Students"
  },
  {
   "id": "rex",
@@ -473,10 +482,13 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "No UK guarantor required",
    "internship": 500
   },
-  "image": "assets/studio.webp",
+  "image": "https://www.amroliving.com/wp-content/uploads/Comfort-Type-B-The-Rex-In-Kingston-Upon-Thames-London-Coliving-Studio-Apartment-Oct-25-scaled.jpg.webp",
   "url": "property-listing.html?id=rex",
   "local": true,
-  "isDemo": true
+  "isDemo": true,
+  "photoSource": "https://www.amroliving.com/development/the-rex-kingston/",
+  "photoCredit": "Amro Living",
+  "photoAlt": "The Rex Kingston Comfort studio photograph published by Amro Living"
  },
  {
   "id": "melrose",
@@ -524,9 +536,12 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "No UK guarantor required",
    "internship": 500
   },
-  "image": "assets/ensuite.webp",
+  "image": "https://www.roehampton.ac.uk/globalassets/images/accommodation/halls-of-residence/whitelands/whitelands-bedroom-02.jpg?quality=100&width=690",
   "url": "property-listing.html?id=melrose",
   "local": true,
-  "isDemo": true
+  "isDemo": true,
+  "photoSource": "https://www.roehampton.ac.uk/student-life/accommodation/find-a-room/melrose/",
+  "photoCredit": "University of Roehampton",
+  "photoAlt": "Whitelands bedroom example published on the university's Melrose room page"
  }
 ];
