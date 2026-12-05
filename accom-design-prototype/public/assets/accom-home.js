@@ -222,7 +222,8 @@
   }));
 
   // Cities Accom lists on accombyemlen.com plus every city in this catalogue. Listing a city does not mean homes are available there today.
-  const FORM_CITIES = ['Birmingham', 'Cardiff', 'Coventry', 'Edinburgh', 'Glasgow', 'Kingston', 'Leeds', 'Leicester', 'London', 'Nottingham', 'Sheffield'];
+  // Original public accombyemlen.com enquiry dropdown, with duplicate Bangor removed.
+  const FORM_CITIES = ["Aberdeen","Armagh","Bangor","Bath","Belfast","Birmingham","Bradford","Brighton & Hove","Bristol","Cambridge","Canterbury","Cardiff","Carlisle","Chelmsford","Chester","Chichester","Colchester","Coventry","Derby","Doncaster","Dundee","Dunfermline","Durham","Edinburgh","Ely","Exeter","Glasgow","Gloucester","Hereford","Inverness","Kingston-upon-Hull","Lancaster","Leeds","Leicester","Lichfield","Lincoln","Lisburn","Liverpool","London","Londonderry","Manchester","Milton Keynes","Newcastle-upon-Tyne","Newport","Newry","Northern Ireland","Norwich","Nottingham","Oxford","Perth","Peterborough","Plymouth","Portsmouth","Preston","Ripon","Salford","Salisbury","Scotland","Sheffield","Southampton","Southend-on-Sea","St Albans","St Asaph","St Davids","Stirling","Stoke on Trent","Sunderland","Swansea","Truro","Wakefield","Wales","Wells","Westminster","Winchester","Wolverhampton","Worcester","Wrexham","York"];
   const cityList = [...new Set(FORM_CITIES.concat(catalogue.map(cityOf)))].sort((a, b) => a.localeCompare(b));
   document.getElementById('f-city').insertAdjacentHTML('beforeend', cityList.map((c) => '<option>' + esc(c) + '</option>').join(''));
   document.getElementById('f-month').insertAdjacentHTML('beforeend', ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((m) => '<option>' + m + '</option>').join(''));
@@ -232,8 +233,8 @@
   const flag = (iso) => String.fromCodePoint(...[...iso].map((ch) => 0x1f1a5 + ch.charCodeAt(0)));
   const countries = Array.isArray(window.ACCOM_COUNTRY_CODES) && window.ACCOM_COUNTRY_CODES.length ? window.ACCOM_COUNTRY_CODES : [{ iso: 'GB', name: 'United Kingdom', code: '44' }, { iso: 'IN', name: 'India', code: '91' }];
   cc.innerHTML = countries.map((c) => '<option value="' + c.iso + '" data-code="' + c.code + '">' + flag(c.iso) + ' ' + esc(c.name) + ' (+' + c.code + ')</option>').join('');
-  const region = (String(navigator.language || '').split('-')[1] || '').toUpperCase();
-  cc.value = countries.some((c) => c.iso === region) ? region : (countries.some((c) => c.iso === 'IN') ? 'IN' : countries[0].iso);   // original form defaulted to India +91
+  const defaultCountry = countries.some((c) => c.iso === 'IN') ? 'IN' : countries[0].iso;
+  cc.value = defaultCountry; // India +91 regardless of browser locale
   const dial = () => cc.selectedOptions[0] ? '+' + cc.selectedOptions[0].dataset.code : '';
   const syncCc = () => { ccShow.textContent = flag(cc.value) + ' ' + dial(); };
   cc.addEventListener('change', syncCc); syncCc();
@@ -241,12 +242,12 @@
   const rules = {
     firstName: (v) => (v.trim().length >= 1 ? '' : 'Enter your first name.'),
     lastName: (v) => (v.trim().length >= 1 ? '' : 'Enter your last name.'),
-    phone: (v) => { const d = v.replace(/[\s().-]/g, ''); return /^\d{6,14}$/.test(d) ? '' : 'Enter your mobile number without the country code.'; },
+    phone: (v) => { const d = v.replace(/[\s().-]/g, ''); return /^\d{6,14}$/.test(d) ? '' : 'Enter a valid mobile number.'; },
     email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address.'),
-    city: (v) => (v ? '' : 'Choose the city you are going to.'),
-    occupyingIn: (v) => (v ? '' : 'Choose the month you are moving in.'),
-    connectIn: (v) => (v ? '' : 'Choose when we can reach you.'),
-    source: (v) => (v ? '' : 'Tell us how you heard about us.')
+    city: (v) => (v ? '' : 'Choose a city.'),
+    occupyingIn: (v) => (v ? '' : 'Choose a move-in month.'),
+    connectIn: (v) => (v ? '' : 'Choose a contact time.'),
+    source: (v) => (v ? '' : 'Choose a referral source.')
   };
   function setErr(name, msg) {
     const el = form.elements[name], note = document.getElementById('e-' + name);
@@ -254,7 +255,17 @@
     note.textContent = msg; note.hidden = !msg;
     if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
   }
-  Object.keys(rules).forEach((n) => { const ev = form.elements[n].tagName === 'SELECT' ? 'change' : 'blur'; form.elements[n].addEventListener(ev, () => setErr(n, rules[n](form.elements[n].value))); });
+  // No premature errors on blur or tab. After a submit attempt, correct each field in place.
+  let attempted = false;
+  Object.keys(rules).forEach((n) => {
+    const el = form.elements[n];
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+      if (attempted) setErr(n, rules[n](el.value));
+    });
+  });
+  form.elements.consent.addEventListener('change', () => {
+    if (attempted) setErr('consent', form.elements.consent.checked ? '' : 'Please accept the terms.');
+  });
 
   // Mapped to the enquiry system's conventional shape: `name` is first + last, `phone` is E.164, and every original field is kept.
   function buildPayload() {
@@ -268,13 +279,14 @@
   }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    attempted = true;
     const errs = Object.fromEntries(Object.keys(rules).map((n) => [n, rules[n](form.elements[n].value)]));
-    errs.consent = form.elements.consent.checked ? '' : 'Please tick the box so we know we may contact you.';
+    errs.consent = form.elements.consent.checked ? '' : 'Please accept the terms.';
     Object.entries(errs).forEach(([k, m]) => setErr(k, m));
     const first = Object.keys(errs).find((k) => errs[k]);
     const banner = document.getElementById('hm-form-error');
     banner.hidden = true;
-    if (first) { form.elements[first].focus(); return; }
+    if (first) { form.elements[first].focus({ preventScroll: true }); return; }
 
     const data = buildPayload();
     const endpoint = typeof window.AE_ENQUIRY_ENDPOINT === 'string' && /^https:\/\//.test(window.AE_ENQUIRY_ENDPOINT) ? window.AE_ENQUIRY_ENDPOINT : '';
@@ -289,7 +301,7 @@
       const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit' });
       if (!res.ok) throw new Error('bad status');
       showDone('Thanks, we have your enquiry.', 'We will reply to ' + data.email + '. You can keep exploring homes in the meantime.');
-      form.reset(); cc.value = region && countries.some((c) => c.iso === region) ? region : 'IN'; syncCc();
+      form.reset(); attempted = false; cc.value = defaultCountry; syncCc();
     } catch {
       banner.textContent = 'Sorry, we could not send your enquiry. Please try again in a moment.'; banner.hidden = false;
     } finally {
