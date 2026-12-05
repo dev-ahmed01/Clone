@@ -121,7 +121,7 @@ test('property cards are built from the catalogue and only show genuine offers a
  assert.match(fn,/p\.isDemo/);assert.match(fn,/Sample rent/);assert.match(fn,/pcard__glass/);
  assert.doesNotMatch(fn,/instalmentNote|pcard__hl|View property/); // clean price-only photo overlay
  assert.doesNotMatch(fn,/in [0-9] instalments|3 instalments|4 instalments/i);
- for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','From']) assert.ok(fn.includes(field),field);
+ for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','Starting from']) assert.ok(fn.includes(field),field);
  assert.doesNotMatch(fn,/rating|heart|favourite|compare/i);
 });
 
@@ -299,4 +299,24 @@ test('every homepage property is a single clickable card with price in the image
  assert.match(fn,/Price on request/);assert.match(fn,/Sample rent/);
  assert.doesNotMatch(fn,/pcard__hl|pcard__foot|View property|pcard__inst/);
  assert.match(css,/\.pcard__link:focus-visible/);
+});
+
+test('property card price is a compact content-width liquid-glass chip with no arrow, no footer and honest labels',async()=>{
+ const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
+ // markup: label + price + unit only; no arrow button anywhere
+ assert.doesNotMatch(fn,/pcard__arrow/);assert.doesNotMatch(css,/pcard__arrow/);
+ assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week<\/i>/);
+ assert.match(fn,/Sample listing/);assert.match(fn,/offers\[0\]\.replace/); // only genuine offers; sample properties are labelled
+ // the glass hugs its content (no full-width left/right stretch) and is anchored bottom-left
+ const glass=css.match(/\.pcard__glass\{[^}]*\}/g).join('');
+ assert.match(glass,/width:fit-content/);assert.match(glass,/left:12px/);assert.match(glass,/bottom:12px/);
+ assert.doesNotMatch(glass,/right:10px/);assert.match(glass,/backdrop-filter:blur\(18px\) saturate\(1\.8\)/);
+ // typography hierarchy: Bricolage price, Poppins label and unit
+ assert.match(css,/\.pcard__price b\{[^}]*var\(--hm-head\)/);assert.match(css,/\.pcard__price small\{[^}]*var\(--hm-body\)/);
+ // badge: small blurred glass with navy text; hover feedback on the name and photo; motion and backdrop-filter fallbacks
+ assert.match(css,/\.pcard__offer\{[^}]*color:#0f1c33[^}]*backdrop-filter/);
+ assert.match(css,/\.pcard__link:hover \.pcard__name/);assert.match(css,/\.pcard__link:hover \.pcard__img img[^{]*\{transform:scale\(1\.035\)\}/);
+ assert.match(css,/@supports not \(\(-webkit-backdrop-filter:blur\(1px\)\) or \(backdrop-filter:blur\(1px\)\)\)/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.pcard__img img,\.pcard__glass::after/);
 });
