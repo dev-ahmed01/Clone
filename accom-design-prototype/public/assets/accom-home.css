@@ -552,3 +552,19 @@ main{padding-bottom:0}
 #offers .pcard__glass{right:auto;width:fit-content;max-width:calc(100% - 24px)}
 #offers .pcard__price{display:flex;flex-direction:column;align-items:flex-start}
 #offers .pcard__addr span{min-width:0;overflow-wrap:break-word}
+
+/* Stable enquiry form: explicit dropdown chevrons, one phone border, reserved inline feedback. */
+#enquiry .hm-form--simple{row-gap:4px;column-gap:12px}
+#enquiry .hm-form--simple .hm-fld>.hm-err{display:block!important;min-height:26px;line-height:13px;margin:2px 1px 0;font-size:11px;overflow-wrap:anywhere}
+#enquiry .hm-form--simple .hm-fld>.hm-err[hidden]{visibility:hidden}
+#enquiry .hm-form--simple .hm-consents>.hm-err{margin:0;min-height:14px;line-height:14px}
+#enquiry .hm-form--simple .hm-consents{gap:5px;margin-top:0}
+#enquiry .hm-form--simple .hm-fld select.hm-form-select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23596273' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+#enquiry .hm-form--simple .hm-fld .hm-phone{height:46px;border:1px solid #dedbd8;box-shadow:none}
+#enquiry .hm-form--simple .hm-fld .hm-phone input[type=tel]{flex:1;min-width:0;width:0;height:44px;margin:0;padding:0 9px;border:0!important;background:transparent;box-shadow:none!important;outline:0!important;border-radius:0}
+#enquiry .hm-form--simple .hm-fld .hm-cc select{position:absolute;inset:0;height:100%;width:100%;opacity:0;border:0!important;outline:0!important;box-shadow:none!important}
+#enquiry .hm-form--simple .hm-phone:focus-within{outline:0;border-color:var(--hm-red);box-shadow:0 0 0 2px rgba(237,32,36,.14)}
+#enquiry .hm-form--simple .hm-cc:focus-within{background:transparent}
+#enquiry .hm-form--simple .hm-phone:has(input[aria-invalid=true]){border-color:var(--hm-action)}
+#enquiry .hm-form--simple .hm-fld :is(input:not([type=checkbox]),select):focus-visible{outline:0;border-color:var(--hm-red);box-shadow:0 0 0 2px rgba(237,32,36,.14)}
+@media(max-width:600px){#enquiry .hm-form--simple{row-gap:4px}}

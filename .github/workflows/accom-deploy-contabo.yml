@@ -133,6 +133,29 @@ jobs:
               const space=width>700?'45px':'28px';
               assert.ok(report.sections.every(s=>s.bottom===space&& (s.id==='difference'||s.top===space)),'consistent section rhythm');
               assert.equal(report.overflow,false,'no page-wide horizontal overflow');
+              // Exercise empty submission only: no real enquiry is sent.
+              const form=page.locator('#hm-enquiry');
+              await form.scrollIntoViewIfNeeded();
+              assert.equal(await form.locator('#f-cc').inputValue(),'IN');
+              assert.equal(await form.locator('#f-cc option:checked').getAttribute('data-code'),'91');
+              assert.ok(await form.locator('#f-city option').count()>=79);
+              assert.equal(await form.locator('#f-month option').count(),13);
+              assert.equal(await form.locator('#f-connect option').count(),5);
+              assert.equal(await form.locator('#f-source option').count(),5);
+              for(const id of ['f-city','f-month','f-connect','f-source']){
+                assert.notEqual(await form.locator('#'+id).evaluate(e=>getComputedStyle(e).backgroundImage),'none');
+              }
+              const box=async()=>form.evaluate(el=>[...el.querySelectorAll('.hm-fld,.hm-submit')].map(e=>{const r=e.getBoundingClientRect(),f=el.getBoundingClientRect();return [Math.round(r.top-f.top),Math.round(r.height)];}));
+              const before=await box();
+              await form.locator('#f-first').focus();
+              await form.locator('#f-last').focus();
+              assert.equal(await form.locator('[aria-invalid=true]').count(),0,'untouched empty fields must not show errors');
+              await form.locator('#hm-submit').click();
+              assert.equal(await form.locator('[aria-invalid=true]').count(),9);
+              assert.deepEqual(await box(),before,'invalid submission must not shift field positions');
+              await form.locator('#f-first').fill('Test');
+              assert.equal(await form.locator('#f-first').getAttribute('aria-invalid'),null);
+              console.log(width,'enquiry default, dropdowns and stable validation verified');
               await page.locator('#offers').scrollIntoViewIfNeeded();
               await page.screenshot({path:'homepage-cards-'+width+'.png'});
               await page.close();
