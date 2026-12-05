@@ -7,20 +7,21 @@
   --hm-shadow:0 10px 28px rgba(16,29,51,.067),0 2px 6px rgba(16,29,51,.024);
   --hm-glass:linear-gradient(115deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.34) 38%,rgba(255,255,255,.42) 62%,rgba(255,255,255,.64) 100%);
   --hm-head:'Bricolage Grotesque',Arial,sans-serif;--hm-body:Poppins,Arial,sans-serif;
+  --hm-section-space:45px;--hm-section-title:36px;--hm-title-gap:32px;--hm-card-title:21px;--hm-body-size:14px;--hm-button-size:13px;
   color:var(--hm-ink);font-family:var(--hm-body)}
 main{padding-bottom:0}
 .hm *,.hm *::before,.hm *::after{box-sizing:border-box}
 .hm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hm-w{width:var(--hm-w);margin-inline:auto}
-.hm-sec{padding:45px 0;scroll-margin-top:68px}
-.hm h2{margin:0;font:700 36px/1.16 var(--hm-head);letter-spacing:-.025em;color:var(--hm-ink);text-wrap:balance}
+.hm-sec{padding:var(--hm-section-space) 0;scroll-margin-top:80px}
+.hm h2{margin:0;font:700 var(--hm-section-title)/1.16 var(--hm-head);letter-spacing:-.025em;color:var(--hm-ink);text-wrap:balance}
 .hm h3{font-family:var(--hm-head)}
 .hm [hidden]{display:none!important}
 .hm-red{color:var(--hm-red)}
 .hm-lead{margin:12px 0 0;font:400 14px/1.65 var(--hm-body);color:var(--hm-ink);max-width:560px}
 .hm-sub{margin:10px 0 0;font:500 16px/1.5 var(--hm-body);color:var(--hm-ink)}
 .hm-note{margin:16px 0 0;font:400 12px/1.6 var(--hm-body);color:var(--hm-muted);max-width:760px}
-.hm-head{margin-bottom:32px}
+.hm-head{margin-bottom:var(--hm-title-gap)}
 #cities .hm-lead{max-width:680px}
 .hm-head--row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .hm a:focus-visible,.hm button:focus-visible,.hm [tabindex]:focus-visible,.hm-footer a:focus-visible{outline:3px solid var(--hm-ink);outline-offset:3px}
@@ -47,7 +48,7 @@ main{padding-bottom:0}
 /* ---------- 02 The Accom difference: five cards starting exactly at the hero's bottom edge, static grid ---------- */
 :root{--dif-ovl:85px}
 .hm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.hm-sec.hm-dif{position:relative;z-index:3;margin-top:-22px;padding:0 0 45px}
+.hm-sec.hm-dif{position:relative;z-index:3;margin-top:-22px;padding:0 0 var(--hm-section-space)}
 .dif{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:stretch}
 .dif__card{position:relative;min-width:0;display:flex;flex-direction:column;padding:20px;border:1px solid rgba(16,29,51,.06);border-radius:20px;
   background:linear-gradient(180deg,#ed2024 0,#ed2024 calc(var(--dif-ovl) - 6px),#f3787a calc(var(--dif-ovl) + 16px),#f9c1c2 calc(var(--dif-ovl) + 58px),#fde4e3 calc(var(--dif-ovl) + 106px),#fff4f3 calc(var(--dif-ovl) + 151px),#fff calc(var(--dif-ovl) + 200px));
@@ -133,7 +134,7 @@ main{padding-bottom:0}
 .prail__tools{display:flex;align-items:center;gap:14px;flex:none}
 
 /* ---------- Footer (Workspace .we-universal-footer) ---------- */
-.hm-footer{margin-top:45px;padding:48px 0 24px;border-top:1px solid #e6e6e6;background:#fff;color:var(--hm-ink)}
+.hm-footer{margin-top:var(--hm-section-space);padding:48px 0 24px;border-top:1px solid #e6e6e6;background:#fff;color:var(--hm-ink)}
 .hm-footer__grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
 .hm-footer__brand p{margin:14px 0 0;max-width:280px;font:400 14px/1.65 var(--hm-body);color:var(--hm-muted)}
 .hm-footer h4{margin:0 0 12px;font:600 16px/1.35 var(--hm-body)}
@@ -155,7 +156,7 @@ main{padding-bottom:0}
 }
 @media(max-width:700px){
  .hm,.hm-footer{--hm-w:calc(100% - 32px)}
- .hm h2{font-size:30px}
+ .hm,.hm-footer{--hm-section-title:30px;--hm-section-space:28px;--hm-title-gap:24px}
  .hm-head--row{flex-direction:column;align-items:flex-start}
  .hm-hl{grid-template-columns:minmax(0,1fr);gap:16px}
  .hm-hl__card{border-radius:30px;padding:10px 10px 18px;min-height:0}
@@ -252,7 +253,7 @@ main{padding-bottom:0}
 .tk-perf small{position:relative;font:600 16px/1.35 var(--hm-body)}
 
 /* ---------- 07 How to book (Workspace #how-it-works) ---------- */
-.hs-section{padding-bottom:0}
+.hs-section{padding-bottom:var(--hm-section-space)}
 .hs-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px}
 .hs-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .hs-cta{justify-self:end}
@@ -294,7 +295,7 @@ main{padding-bottom:0}
 .hm-ticks li{display:flex;align-items:flex-start;gap:10px;font:400 16px/1.5 var(--hm-body);color:var(--hm-ink)}
 .hm-ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--hm-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
 /* ---------- 08 Benefits: the four original Accom benefits in the One Person Office editorial layout ---------- */
-.bn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(32px,4vw,44px)}
+.bn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:var(--hm-title-gap)}
 .bn-head__text{max-width:680px}
 .bn-heading-line{display:inline}
 .bn-heading-line--accent{color:var(--hm-red)}
@@ -406,7 +407,6 @@ main{padding-bottom:0}
 }
 
 /* Homepage refinement: layered liquid glass and compact photo-first cards. */
-.pcard__img{isolation:isolate;border-radius:22px}
 /* ---------- 04 Property cards: photography-first, content-width liquid-glass rent (replaces the full-width bar and arrow) ---------- */
 .pcard__img{isolation:isolate;border-radius:20px}
 .pcard__img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);background:radial-gradient(115% 60% at 0% 100%,rgba(9,16,29,.36),rgba(9,16,29,0) 64%)}
@@ -428,7 +428,7 @@ main{padding-bottom:0}
 .cty__glass--cta{background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.08))}
 
 /* Why Accom: warm editorial panel, readable proof and quieter form. */
-#enquiry{background:radial-gradient(ellipse at 0% 5%,#fff1ed 0%,transparent 48%),linear-gradient(180deg,#fff,#fffaf6);padding-block:clamp(42px,5vw,76px)}
+
 .hm-why__left h2{max-width:18em;line-height:1.13}
 .hm-why__intro{margin:10px 0 0;color:var(--hm-muted);font:400 14px/1.65 var(--hm-body)}
 .hm-stat{max-width:none;margin-top:20px;padding:8px;gap:7px;border-radius:20px;box-shadow:0 12px 30px rgba(196,20,29,.15),inset 0 1px 1px rgba(255,255,255,.45)}
@@ -452,7 +452,7 @@ main{padding-bottom:0}
 .pcard__link:focus-visible{outline:3px solid var(--hm-action);outline-offset:-3px}
 .pcard__link:hover .pcard__name,.pcard__link:focus-visible .pcard__name{color:var(--hm-action)}
 .pcard__addr{min-height:0;padding-bottom:3px}
-.pcard__name{font:600 20px/1.2 var(--hm-head);letter-spacing:-.02em;text-wrap:balance;transition:color .2s ease}
+.pcard__name{font:600 var(--hm-card-title)/1.2 var(--hm-head);letter-spacing:-.02em;text-wrap:balance;transition:color .2s ease}
 .pcard__addr{margin-top:6px;text-wrap:pretty}
 @media(max-width:600px){.pcard__glass{left:10px;bottom:10px;padding:8px 12px 9px 11px;border-radius:14px}.pcard__offer{top:10px;left:10px}.pcard__price b{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.pcard__img img,.pcard__glass::after,.pcard__name{transition:none!important}.pcard__link:hover .pcard__img img,.pcard__link:focus-visible .pcard__img img{transform:none}.pcard__link:hover .pcard__glass::after{transform:translateX(-125%)}}
@@ -460,7 +460,7 @@ main{padding-bottom:0}
 /* Responsive quick discovery: full-width balanced columns, action above on desktop and below on mobile. */
 @media(max-width:1199px){.hm-pills{grid-template-columns:repeat(min(var(--cols,4),3),minmax(0,1fr))}}
 @media(max-width:900px){.hm-find{grid-template-columns:minmax(0,1fr);grid-template-areas:'title' 'filters' 'action';gap:22px}.hm-pills{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-find__go{align-items:flex-start}.hm-find__count{text-align:left;max-width:none}}
-@media(max-width:700px){.hm-find{padding:24px 20px 26px;border-radius:25px;gap:18px}.hm-pills{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.hm-pill{min-height:56px;padding:9px 9px 9px 12px;gap:7px;font-size:12px}.hm-pill__chip{width:25px;height:25px;border-radius:7px}.hm-pill__chip svg{width:15px;height:15px}.hm-find__go .hm-btn{min-height:44px}.hm .hm-find h2{font-size:clamp(25px,6vw,30px)}}
+@media(max-width:700px){.hm-find{padding:24px 20px 26px;border-radius:25px;gap:18px}.hm-pills{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.hm-pill{min-height:56px;padding:9px 9px 9px 12px;gap:7px;font-size:12px}.hm-pill__chip{width:25px;height:25px;border-radius:7px}.hm-pill__chip svg{width:15px;height:15px}.hm-find__go .hm-btn{min-height:44px}.hm .hm-find h2{font-size:var(--hm-section-title)}}
 @media(max-width:359px){.hm-pills{grid-template-columns:minmax(0,1fr)}}
 
 /* Keep a failed remote photograph honest and preserve the card layout. */
@@ -469,11 +469,11 @@ main{padding-bottom:0}
 .pcard__photo-unavailable{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#536076;font:500 13px/1.4 var(--hm-body);text-align:center;pointer-events:none}
 
 /* Compact Why Us, matching the original Accom two-column reference. */
-#enquiry{background:#fff;padding-block:42px 24px}
+#enquiry{background:#fff;padding-block:var(--hm-section-space)}
 .hm-why{grid-template-columns:minmax(0,1.16fr) minmax(0,.9fr);gap:0;align-items:stretch;border:1px solid #e7e4e1;border-radius:18px;overflow:hidden;background:#fff}
 .hm-why__left{padding:26px 27px 24px}
-.hm-why__left .hm-kicker{margin:0 0 9px;font-size:13px}
-.hm .hm-why__left h2{max-width:none;font-size:clamp(23px,2vw,28px);line-height:1.3;text-wrap:pretty}
+.hm-why__left .hm-kicker{margin:0 0 8px}
+.hm .hm-why__left h2{max-width:none;font-size:var(--hm-section-title);line-height:1.16;text-wrap:balance}
 .hm-stat{width:calc(100% + 54px);max-width:none;margin:22px -27px 0;padding:16px 27px;gap:11px;border-radius:0;background:linear-gradient(120deg,#ed2024,#e91c22);box-shadow:none}
 .hm-stat li{min-width:0;padding:11px 12px;border-radius:10px;gap:5px;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.19);box-shadow:none}
 .hm-stat b{font-size:25px}.hm-stat span{font-size:12px;line-height:1.35}
@@ -494,9 +494,9 @@ main{padding-bottom:0}
 .hm-shell .hm-submit{width:auto;min-height:40px;height:40px;min-width:104px;border-radius:8px}
 .hm-done[hidden],.hm-form[hidden]{display:none}
 /* Independent moving student reviews; single source of truth, duplicate hidden from AT. */
-.hm-voices.hm-sec{width:100%;max-width:none;margin:0;padding:24px 0 40px;background:#fff}
-.hm-voices__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.hm .hm-voices__head h2{font-size:28px}
+.hm-voices.hm-sec{width:100%;max-width:none;margin:0;padding:var(--hm-section-space) 0;background:#fff}
+.hm-voices__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:var(--hm-title-gap)}
+.hm .hm-voices__head h2{font-size:var(--hm-section-title)}
 .hm-voices__pause{border:1px solid #e2dedb;background:#fff;color:var(--hm-ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:500 12px var(--hm-body)}
 .hm-voices__pause[hidden]{display:none}
 .hm-voices__viewport{overflow-x:auto;scrollbar-width:thin}
@@ -510,7 +510,7 @@ main{padding-bottom:0}
 .hm-voices.is-moving .hm-voices__viewport:hover .hm-voices__track,.hm-voices.is-moving .hm-voices__viewport:focus-within .hm-voices__track,.hm-voices.is-paused .hm-voices__track{animation-play-state:paused}
 @keyframes hm-voices-scroll{to{transform:translateX(-50%)}}
 @media(max-width:1000px){.hm-why{grid-template-columns:minmax(0,1fr)}.hm-why__right{padding:0 16px 16px}.hm-shell{height:auto}}
-@media(max-width:600px){#enquiry{padding-block:26px 16px}.hm-why__left{padding:19px 16px}.hm-stat{width:calc(100% + 32px);margin-inline:-16px;padding:12px 16px;gap:6px}.hm-stat li{padding:8px 6px}.hm-stat b{font-size:21px}.hm-stat span{font-size:10px}.hm-shell{padding:17px}.hm-form{grid-template-columns:minmax(0,1fr)}.hm-voices.hm-sec{padding:16px 0 30px}.hm .hm-voices__head h2{font-size:24px}}
+@media(max-width:600px){.hm-why__left{padding:19px 16px}.hm-stat{width:calc(100% + 32px);margin-inline:-16px;padding:12px 16px;gap:6px}.hm-stat li{padding:8px 6px}.hm-stat b{font-size:21px}.hm-stat span{font-size:10px}.hm-shell{padding:17px}.hm-form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.hm-voices.is-moving .hm-voices__track{animation:none}.hm-voices.is-moving .hm-voices__viewport{overflow-x:auto}.hm-voices__track ul[aria-hidden=true]{display:none}}
 
 /* Minimal enquiry form: calm single-layer controls, no repeated visible labels. */
@@ -544,3 +544,11 @@ main{padding-bottom:0}
 #enquiry .hm-form--simple .hm-submit{width:auto;min-width:120px;height:43px;min-height:43px;margin-top:3px;padding:0 24px;border-radius:8px;box-shadow:none}
 @media(max-width:600px){#enquiry .hm-shell{padding:20px 16px}#enquiry .hm-shell__head{margin-bottom:16px}#enquiry .hm-shell__title{font-size:21px}.hm-form--simple{gap:11px}.hm-form--simple .hm-consent{font-size:12px}}
 @media(max-width:360px){#enquiry .hm-form--simple .hm-submit{width:100%}}
+
+/* Single responsive homepage rhythm. Intentional hero overlap and compact form internals remain independent. */
+@media(max-width:1000px){.hm,.hm-footer{--hm-section-space:36px;--hm-section-title:32px;--hm-title-gap:28px}}
+@media(max-width:700px){.hm,.hm-footer{--hm-section-space:28px;--hm-section-title:30px;--hm-title-gap:24px}}
+/* Preserve Claude's approved compact glass card regardless of older shared rules. */
+#offers .pcard__glass{right:auto;width:fit-content;max-width:calc(100% - 24px)}
+#offers .pcard__price{display:flex;flex-direction:column;align-items:flex-start}
+#offers .pcard__addr span{min-width:0;overflow-wrap:break-word}

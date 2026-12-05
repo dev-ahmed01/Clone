@@ -79,3 +79,71 @@ jobs:
           for asset in accom-home.js accom-home.css accom-home-hero.css accom-home-top.css home-catalogue.js; do
             verify "assets/$asset" "assets/$asset"
           done
+          # Compare the actual versioned URLs in the deployed HTML, not only a fresh release query.
+          python3 - "$root/index.html" > "$tmp/asset-urls" <<'PY'
+          import sys
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          class Assets(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for key, val in attrs:
+                      if key not in ('src', 'href') or not val:
+                          continue
+                      u = urlsplit(val)
+                      if u.scheme or u.netloc:
+                          continue
+                      if u.path.startswith('assets/') and (u.path.split('/')[-1].startswith('accom-home') or u.path.endswith('/home-catalogue.js')):
+                          print(val, u.path, sep='\t')
+          Assets().feed(open(sys.argv[1]).read())
+          PY
+          test "$(wc -l < "$tmp/asset-urls")" -ge 7
+          while IFS=
+\t' read -r route file; do
+            curl --fail --silent --show-error --location --retry 2 --max-time 30 "$base/$route" -o "$tmp/live"
+            cmp -s "$root/$file" "$tmp/live" || { echo "::error::Exact referenced URL $route is stale"; exit 1; }
+            echo "$route: LIVE - EXACT MATCH"
+          done < "$tmp/asset-urls"
+
+      - name: Verify rendered homepage design system and property cards
+        working-directory: accom-design-prototype
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright@1.56.1
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          try {
+            for(const width of [1440,390]){
+              const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+              await page.goto('https://skillsalazar.com/?release='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
+              await page.locator('#offers .pcard__glass').first().waitFor({state:'visible'});
+              await page.evaluate(()=>document.fonts.ready);
+              const report=await page.evaluate(()=>{
+                const headings=[...document.querySelectorAll('#home-sections > .hm-sec h2:not(.hm-sr)')].map(e=>({id:e.id,size:getComputedStyle(e).fontSize,family:getComputedStyle(e).fontFamily}));
+                const sections=[...document.querySelectorAll('#home-sections > .hm-sec:not([hidden])')].map(e=>({id:e.id,top:getComputedStyle(e).paddingTop,bottom:getComputedStyle(e).paddingBottom}));
+                const cards=[...document.querySelectorAll('#offers .pcard')].map(e=>{const g=e.querySelector('.pcard__glass'),im=e.querySelector('.pcard__img'),p=e.querySelector('.pcard__price');return {image:im.getBoundingClientRect().width,glass:g.getBoundingClientRect().width,direction:getComputedStyle(p).flexDirection,arrow:!!e.querySelector('.pcard__arrow'),link:!!e.querySelector('a.pcard__link'),button:!!e.querySelector('.hm-btn'),label:p.querySelector('small')?.textContent};});
+                return {headings,sections,cards,overflow:document.documentElement.scrollWidth>innerWidth+1};
+              });
+              console.log(width,JSON.stringify(report));
+              assert.ok(report.cards.length>0);
+              assert.ok(report.cards.every(c=>c.glass<c.image*.9&&c.direction==='column'&&!c.arrow&&c.link&&!c.button),'Claude compact glass cards must render');
+              assert.equal(new Set(report.headings.map(h=>h.size)).size,1,'all visible section headings share one size');
+              assert.ok(report.headings.every(h=>h.family.includes('Bricolage Grotesque')));
+              const space=width>700?'45px':'28px';
+              assert.ok(report.sections.every(s=>s.bottom===space&& (s.id==='difference'||s.top===space)),'consistent section rhythm');
+              assert.equal(report.overflow,false,'no page-wide horizontal overflow');
+              await page.locator('#offers').scrollIntoViewIfNeeded();
+              await page.screenshot({path:'homepage-cards-'+width+'.png'});
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
+
+      - name: Upload rendered homepage verification
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-homepage-design-verification
+          path: accom-design-prototype/homepage-cards-*.png
