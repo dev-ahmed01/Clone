@@ -217,7 +217,7 @@ test('why us: original punchline, three statistics, founder note and anonymous s
  assert.deepEqual(fields,['firstName','lastName','phoneCountry','phone','email','city','occupyingIn','connectIn','source']);
  for(const m of ['January','December']) assert.ok(js.includes(m));
  for(const o of ['Morning (10am-12pm)','Afternoon (12pm-3pm)','Evening (3pm-6pm)','Night (6pm-9pm)','Google Search','Facebook/Instagram Ads','Agent','Referral']) assert.ok(sec.includes(o),o);
- for(const id of ['f-first','f-last','f-phone','f-email','f-city','f-month','f-connect','f-source']) assert.match(sec,new RegExp('<label for="'+id+'">'));
+ for(const id of ['f-first','f-last','f-phone','f-email','f-city','f-month','f-connect','f-source']) assert.match(sec,new RegExp('<label class="hm-form-label" for="'+id+'">'));
  assert.match(sec,/aria-label="Country calling code"/);
  assert.doesNotMatch(sec,/checked/);                                                    // consent never preselected
  assert.match(sec,/name="consent" required/);assert.match(sec,/name="promotions"><span>[^<]*\(Optional\)|name="promotions"><span>[\s\S]*?Optional/);
@@ -345,4 +345,16 @@ test('compact Why Us retains the original form and moves authentic reviews to a 
  assert.match(html,/id="reviews"/);assert.match(html,/hm-voices__pause/);
  assert.match(css,/@keyframes hm-voices-scroll/);assert.match(css,/animation-play-state:paused/);
  assert.match(js,/clone\.setAttribute\('aria-hidden','true'\)/);assert.match(js,/voices && !reduce/);
+});
+
+test('enquiry form is minimal with accessible labels, unified phone control and preserved fields',async()=>{
+ const html=await read('index.html'),css=await read('assets/accom-home.css');
+ const form=html.slice(html.indexOf('<form class="hm-form hm-form--simple"'),html.indexOf('</form>',html.indexOf('<form class="hm-form hm-form--simple"')));
+ assert.equal((form.match(/class="hm-form-label"/g)||[]).length,8);
+ assert.match(form,/placeholder="First name"/);assert.match(form,/placeholder="Mobile number"/);
+ assert.match(form,/>Preferred contact time<\/option>/);assert.match(form,/>How did you hear about us\?<\/option>/);
+ assert.match(form,/name="consent" required/);assert.match(form,/name="promotions"/);
+ assert.match(css,/\.hm-form--simple \.hm-fld>\.hm-form-label\{[^}]*clip-path:inset\(50%\)/);
+ assert.match(css,/\.hm-form--simple \.hm-phone\{[^}]*border:1px solid/);
+ assert.match(css,/\.hm-form--simple \.hm-err\[hidden\]/);
 });
