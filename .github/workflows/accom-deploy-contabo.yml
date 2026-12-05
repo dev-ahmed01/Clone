@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'accom-design-prototype/**'
+      - '.github/workflows/accom-deploy-contabo.yml'
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy and verify live listing pages
+    name: Deploy and verify live homepage and listing pages
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -50,3 +51,31 @@ jobs:
             -o ServerAliveInterval=15 \
             -o ServerAliveCountMax=4 \
             deploy@91.90.83.21 deploy-accom
+
+      - name: Check out exact release for public verification
+        uses: actions/checkout@v4
+
+      - name: Verify public homepage and its versioned assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=accom-design-prototype/public
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          base=https://skillsalazar.com
+          verify() {
+            local route="$1" file="$2"
+            curl --fail --silent --show-error --location --retry 2 --max-time 30 \
+              -H 'Cache-Control: no-cache' "$base/$route?release=$GITHUB_SHA" -o "$tmp/live"
+            if ! cmp -s "$root/$file" "$tmp/live"; then
+              echo "::error::Public $route does not match the checked-out release ($file)."
+              sha256sum "$root/$file" "$tmp/live"
+              return 1
+            fi
+            echo "$route: LIVE - EXACT MATCH"
+          }
+          verify '' index.html
+          verify index.html index.html
+          for asset in accom-home.js accom-home.css accom-home-hero.css accom-home-top.css home-catalogue.js; do
+            verify "assets/$asset" "assets/$asset"
+          done
