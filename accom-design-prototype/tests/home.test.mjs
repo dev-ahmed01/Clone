@@ -372,3 +372,17 @@ test('homepage uses shared section spacing and heading tokens without legacy sec
  assert.match(css,/#offers \.pcard__glass\{right:auto;width:fit-content/);
  assert.match(css,/#offers \.pcard__price\{display:flex;flex-direction:column/);
 });
+
+test('enquiry defaults to India, mirrors original dropdown choices and validates without blur-driven layout shifts',async()=>{
+ const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ const cities=JSON.parse(js.match(/const FORM_CITIES = (\[[^\n]+\]);/)[1]);
+ assert.equal(cities.length,78);assert.equal(new Set(cities).size,cities.length);
+ for(const city of ['Aberdeen','Brighton & Hove','Kingston-upon-Hull','Newcastle-upon-Tyne','York']) assert.ok(cities.includes(city));
+ assert.match(js,/const defaultCountry = countries.some\(\(c\) => c.iso === 'IN'\) \? 'IN'/);
+ assert.match(js,/cc.value = defaultCountry/);assert.doesNotMatch(js,/navigator.language/);
+ assert.match(js,/let attempted = false/);assert.match(js,/if \(attempted\) setErr/);
+ assert.match(js,/form.elements\[first\].focus\(\{ preventScroll: true \}\)/);
+ assert.match(css,/\.hm-fld>\.hm-err\[hidden\]\{visibility:hidden\}/);
+ assert.match(css,/select\.hm-form-select\{[^}]*background-image:url/);
+ assert.match(html,/class="hm-err" aria-live="polite"/);
+});
