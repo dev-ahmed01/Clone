@@ -50,7 +50,8 @@ test('homepage images, links and archive handoff resolve to real things',async()
  // every filter parameter the homepage sends is read by the archive
  const [js,archive]=[await read('assets/accom-home.js'),await read('listing-archive.html')];
  for(const param of ['type','bills','budget','university','city','q']) assert.ok(archive.includes("params.get('"+param+"')"),'archive reads '+param);
- for(const param of ["add('type'","add('bills'","add('budget'","add('university'"]) assert.ok(js.includes(param));
+ for(const param of ['type','bills','budget','university']) assert.ok(js.includes("key: '"+param+"'"),param);
+ assert.match(js,/query.set\(d.key, d.key === 'bills' \? 'yes' : d.value\)/);
  assert.ok(js.includes('listing-archive.html?city='));
 });
 
