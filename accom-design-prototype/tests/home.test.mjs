@@ -178,7 +178,7 @@ test('how-to-book illustration uses the Workspace timing architecture, with ever
  assert.match(js,/TH = \[0\.01, 0\.13, 0\.25\]/);assert.match(js,/END = 0\.95/);assert.match(js,/D = 1400/);
  assert.match(js,/strokeDashoffset = 1 - tr/);assert.match(js,/\(p - o\.e\) \/ 0\.05/);   // fill reveals over .05 after the stroke
  assert.doesNotMatch(js,/gsap|ScrollTrigger/);                                          // no new dependency
- assert.doesNotMatch(js,/setInterval/);                                                 // one playback, no loop
+ assert.doesNotMatch(js.slice(js.indexOf('/* ---------- 07 How to book'),js.indexOf('/* ---------- 08 Benefits')),/setInterval/); // one playback for the illustration, independent review timer allowed
  assert.match(css,/--rise:30px/);assert.match(css,/margin-top:calc\(var\(--rise\)\*2\)/);
  assert.doesNotMatch(css,/\.hs-step:nth-child\(3\) \.hs-step-num\{background:var\(--hm-ink\)\}/); // third badge is red
  for(const t of ['Tell us your requirements','Find the right accommodation','Book and prepare to move','HOW TO GET STARTED','Talk with us']) assert.ok(sec.includes(t),t);
@@ -337,14 +337,17 @@ test('five formerly duplicated room images use distinct property-specific source
  assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
 });
 
-test('compact Why Us retains the original form and moves authentic reviews to a separate accessible rail',async()=>{
+test('Why Us contains the four original reviews in one Workspace-style rotating card',async()=>{
  const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
- const why=html.slice(html.indexOf('id="enquiry"'),html.indexOf('id="reviews"'));
- assert.doesNotMatch(why,/hm-voices__track|hm-why__intro|hm-shell__eyebrow/);
- assert.match(why,/id="hm-enquiry"/);
- assert.match(html,/id="reviews"/);assert.match(html,/hm-voices__pause/);
- assert.match(css,/@keyframes hm-voices-scroll/);assert.match(css,/animation-play-state:paused/);
- assert.match(js,/clone\.setAttribute\('aria-hidden','true'\)/);assert.match(js,/voices && !reduce/);
+ const why=html.slice(html.indexOf('id="enquiry"'),html.indexOf('</section>',html.indexOf('id="enquiry"')));
+ assert.match(why,/hm-founder[^]*id="reviews"[^]*id="hm-enquiry"/);
+ assert.equal((why.match(/<li><q>/g)||[]).length,4);
+ assert.doesNotMatch(html,/<section[^>]*id="reviews"/);
+ assert.match(why,/hm-review__pause/);assert.match(why,/hm-review__next/);
+ assert.match(css,/grid-area:1\/1;visibility:hidden/);assert.match(css,/opacity \.22s ease/);
+ assert.doesNotMatch(css,/@keyframes hm-voices-scroll/);
+ assert.match(js,/window\.setInterval\(advance, 4000\)/);
+ assert.match(js,/paused = reduce/);assert.match(js,/document\.hidden/);
 });
 
 test('enquiry form is minimal with accessible labels, unified phone control and preserved fields',async()=>{
@@ -366,9 +369,7 @@ test('homepage uses shared section spacing and heading tokens without legacy sec
  assert.match(css,/\.hm h2\{margin:0;font:700 var\(--hm-section-title\)/);
  assert.match(css,/\.hm-head\{margin-bottom:var\(--hm-title-gap\)/);
  assert.match(css,/#enquiry\{background:#fff;padding-block:var\(--hm-section-space\)/);
- assert.match(css,/\.hm-voices\.hm-sec\{[^}]*padding:var\(--hm-section-space\) 0/);
  assert.match(css,/\.hm \.hm-why__left h2\{[^}]*font-size:var\(--hm-section-title\)/);
- assert.match(css,/\.hm \.hm-voices__head h2\{font-size:var\(--hm-section-title\)/);
  assert.match(css,/#offers \.pcard__glass\{right:auto;width:fit-content/);
  assert.match(css,/#offers \.pcard__price\{display:flex;flex-direction:column/);
 });
