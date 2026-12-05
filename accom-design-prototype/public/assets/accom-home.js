@@ -315,16 +315,47 @@
   }
   document.getElementById('hm-done-back').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.firstName.focus(); });
 
-  // The independent review rail loops a visual duplicate, not additional testimonials.
+  // Adapted from Workspace One Person Office: one quote, 4s cadence, short cross-fade.
   const voices = document.getElementById('reviews');
-  if (voices && !reduce) {
-    const track = voices.querySelector('.hm-voices__track'), list = track.querySelector('ul'), pause = voices.querySelector('.hm-voices__pause');
-    const clone = list.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(clone);
-    voices.classList.add('is-moving');pause.hidden=false;
-    pause.addEventListener('click',()=>{
-      const stopped=voices.classList.toggle('is-paused');
-      pause.textContent=stopped?'Play':'Pause';pause.setAttribute('aria-label',stopped?'Play moving reviews':'Pause moving reviews');
-    });
+  if (voices) {
+    const items = [...voices.querySelectorAll('.hm-review__quotes li')];
+    const controls = voices.querySelector('.hm-review__controls');
+    const pause = voices.querySelector('.hm-review__pause');
+    const next = voices.querySelector('.hm-review__next');
+    if (items.length > 1 && controls && pause && next) {
+      let index = 0, paused = reduce, hovering = false, timer = null;
+      function showReview(i) {
+        index = (i + items.length) % items.length;
+        items.forEach((item, n) => {
+          item.classList.toggle('is-active', n === index);
+          item.setAttribute('aria-hidden', String(n !== index));
+        });
+      }
+      function advance() { showReview(index + 1); }
+      function syncTimer() {
+        clearInterval(timer);
+        timer = null;
+        if (!paused && !hovering && !document.hidden && !voices.contains(document.activeElement)) {
+          timer = window.setInterval(advance, 4000);
+        }
+      }
+      function syncPause() {
+        pause.textContent = paused ? 'Play' : 'Pause';
+        pause.setAttribute('aria-label', paused ? 'Play review rotation' : 'Pause review rotation');
+      }
+      showReview(0);
+      voices.classList.add('is-ready');
+      controls.hidden = false;
+      syncPause();
+      pause.addEventListener('click', () => { paused = !paused; syncPause(); syncTimer(); });
+      next.addEventListener('click', () => { advance(); syncTimer(); });
+      voices.addEventListener('mouseenter', () => { hovering = true; syncTimer(); });
+      voices.addEventListener('mouseleave', () => { hovering = false; syncTimer(); });
+      voices.addEventListener('focusin', syncTimer);
+      voices.addEventListener('focusout', () => window.setTimeout(syncTimer, 0));
+      document.addEventListener('visibilitychange', syncTimer);
+      syncTimer();
+    }
   }
 
   /* ---------- Reveal on scroll (opacity + small rise; content is never gated behind it) ---------- */
