@@ -116,15 +116,16 @@
         '<a class="pcard__link" ' + linkAttrs(p) + '>' +
         '<div class="pcard__img">' +
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
-        (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : (p.isDemo ? '<span class="pcard__offer pcard__offer--neutral">Sample listing</span>' : '')) +
+        (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : '') +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>' + (p.isDemo ? 'Sample rent' : 'Starting from') + '</small><b>£' + esc(price) + '<i>/week</i></b>') +
+        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week' + (p.isDemo ? '<sup aria-label="Indicative rate">*</sup>' : '') + '</i></b>') +
         '</div></div></div>' +
         '<h3 class="pcard__name">' + esc(p.name) + '</h3>' +
         '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p>' +
         '</a></article>';
     });
     host.innerHTML = cards.join('');
+    document.getElementById('hm-rate-note').hidden = !ranked.some(p => p.isDemo && weekly(p) != null);
     // A remote image may be removed or refuse embedding. Never substitute an unrelated room.
     host.querySelectorAll('.pcard__img img').forEach((img) => {
       const unavailable = () => {
@@ -144,25 +145,18 @@
     observe(host);
   }
   function setupPropRail() {
-    const rail = document.getElementById('hm-props'), ctl = document.getElementById('hm-pctl');
-    const prev = document.getElementById('hm-pprev'), next = document.getElementById('hm-pnext');
-    const update = () => {
-      ctl.hidden = rail.scrollWidth <= rail.clientWidth + 2;
-      prev.disabled = rail.scrollLeft <= 4; next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4;
-    };
-    const step = () => { const c = rail.querySelector('.pcard'); return c ? c.getBoundingClientRect().width + 20 : 300; };
-    const move = (d) => rail.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' });
-    if (!rail.dataset.ready) {
-      rail.dataset.ready = '1';
-      prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
-      rail.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update, { passive: true });
-      rail.addEventListener('keydown', (e) => { if (e.target === rail && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1); } });
-    }
-    update();
+    const rail = document.getElementById('hm-props');
+    if (rail.dataset.ready) return;
+    rail.dataset.ready = '1';
+    rail.addEventListener('keydown', (e) => {
+      if (e.target !== rail || !['ArrowRight','ArrowLeft'].includes(e.key)) return;
+      e.preventDefault();
+      const c=rail.querySelector('.pcard'), step=c ? c.getBoundingClientRect().width+20 : 300;
+      rail.scrollBy({left:(e.key==='ArrowRight'?1:-1)*step,behavior:reduce?'auto':'smooth'});
+    });
   }
 
   /* ---------- 05 Quick filters ---------- */
-  const state = { type: '', bills: false, budget: '', university: '' };
   function pillDefs() {
     const defs = [];
     [...new Set(catalogue.flatMap((p) => p.types || []))].filter((t) => ['En suite', 'Studio'].includes(t)).forEach((t) => defs.push({ key: 'type', value: t, label: t }));
@@ -171,46 +165,17 @@
     [...new Set(catalogue.map(universityOf).filter(Boolean))].forEach((u) => defs.push({ key: 'university', value: u, label: 'Near ' + u }));
     return defs;
   }
-  const matches = () => catalogue.filter((p) =>
-    (!state.type || (p.types || []).includes(state.type)) &&
-    (!state.bills || p.bills === true) &&
-    (!state.budget || (weekly(p) != null && weekly(p) <= Number(state.budget))) &&
-    (!state.university || universityOf(p) === state.university));
   function renderFilters() {
     const host = document.getElementById('hm-pills');
     const defs = pillDefs();
-    host.innerHTML = defs.map((d) => '<button type="button" class="hm-pill" data-k="' + d.key + '" data-v="' + esc(d.value) + '" aria-pressed="false">' +
-      '<span>' + esc(d.label) + '</span><span class="hm-pill__chip" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>').join('');
+    host.innerHTML = defs.map((d) => {
+      const query = new URLSearchParams();
+      query.set(d.key, d.key === 'bills' ? 'yes' : d.value);
+      return '<a class="hm-pill" href="listing-archive.html?' + esc(query.toString()) + '">' +
+        '<span>' + esc(d.label) + '</span><span class="hm-pill__chip" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></a>';
+    }).join('');
     host.style.setProperty('--cols', String(defs.length <= 4 ? Math.max(defs.length, 1) : defs.length <= 6 ? 3 : defs.length <= 8 ? 4 : 5));
-    host.querySelectorAll('.hm-pill').forEach((btn) => btn.addEventListener('click', () => {
-      const k = btn.dataset.k, v = btn.dataset.v;
-      if (k === 'bills') state.bills = !state.bills;
-      else state[k] = state[k] === v ? '' : v;       // single choice per group, groups combine
-      syncFilters();
-    }));
-    syncFilters();
   }
-  function syncFilters() {
-    document.querySelectorAll('#hm-pills .hm-pill').forEach((btn) => {
-      const k = btn.dataset.k;
-      btn.setAttribute('aria-pressed', String(k === 'bills' ? state.bills : state[k] === btn.dataset.v));
-    });
-    const n = matches().length, any = state.type || state.bills || state.budget || state.university;
-    const out = document.getElementById('hm-count'), go = document.getElementById('hm-go');
-    out.textContent = n === 0 ? 'No homes match this combination. Try removing a filter.'
-      : any ? n + (n === 1 ? ' home matches' : ' homes match') : '';
-    go.setAttribute('aria-disabled', String(n === 0));
-  }
-  document.getElementById('hm-filters').addEventListener('submit', (e) => {
-    const form = e.currentTarget;
-    if (!matches().length) { e.preventDefault(); return; }
-    form.querySelectorAll('input[type=hidden]').forEach((i) => i.remove());
-    const add = (name, value) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = name; i.value = value; form.appendChild(i); };
-    if (state.type) add('type', state.type);
-    if (state.bills) add('bills', 'yes');
-    if (state.budget) add('budget', state.budget);
-    if (state.university) add('university', state.university);
-  });
 
   /* ---------- 09 Enquiry form: the original Accom fields (name, mobile, email, city, month, contact time, source) ---------- */
   const form = document.getElementById('hm-enquiry');
@@ -274,7 +239,7 @@
       intent: v('intent'), name: (v('firstName') + ' ' + v('lastName')).trim(), firstName: v('firstName'), lastName: v('lastName'),
       email: v('email'), phone: dial() + v('phone').replace(/[\s().-]/g, '').replace(/^0+/, ''), phoneCountry: cc.value,
       city: v('city'), occupyingIn: v('occupyingIn'), connectIn: v('connectIn'), source: v('source'),
-      consent: form.elements.consent.checked, promotions: form.elements.promotions.checked, page: location.pathname
+      consent: form.elements.consent.checked, promotions: false, page: location.pathname
     };
   }
   form.addEventListener('submit', async (e) => {

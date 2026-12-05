@@ -50,7 +50,8 @@ test('homepage images, links and archive handoff resolve to real things',async()
  // every filter parameter the homepage sends is read by the archive
  const [js,archive]=[await read('assets/accom-home.js'),await read('listing-archive.html')];
  for(const param of ['type','bills','budget','university','city','q']) assert.ok(archive.includes("params.get('"+param+"')"),'archive reads '+param);
- for(const param of ["add('type'","add('bills'","add('budget'","add('university'"]) assert.ok(js.includes(param));
+ for(const param of ['type','bills','budget','university']) assert.ok(js.includes("key: '"+param+"'"),param);
+ assert.match(js,/query.set\(d.key, d.key === 'bills' \? 'yes' : d.value\)/);
  assert.ok(js.includes('listing-archive.html?city='));
 });
 
@@ -60,7 +61,7 @@ test('enquiry form never fakes a successful send',async()=>{
  assert.match(js,/if \(!res\.ok\) throw/);
  assert.match(js,/Nothing has been sent yet/);
  assert.doesNotMatch(js,/localStorage/);
- for(const f of ['firstName','lastName','phone','phoneCountry','email','city','occupyingIn','connectIn','source','consent','promotions']) assert.ok(html.includes('name="'+f+'"'),f);
+ for(const f of ['firstName','lastName','phone','phoneCountry','email','city','occupyingIn','connectIn','source','consent']) assert.ok(html.includes('name="'+f+'"'),f);
  for(const f of ['weeklyBudget','budget','message','roomType','university']) assert.ok(!html.slice(html.indexOf('id="hm-enquiry"')).includes('name="'+f+'"'),'removed field '+f);
  assert.match(html,/<span>Submit<\/span>/);
 });
@@ -118,7 +119,7 @@ test('property cards are built from the catalogue and only show genuine offers a
  const js=await read('assets/accom-home.js');
  const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
  assert.match(fn,/offersOf\(b\)\.length - offersOf\(a\)\.length/); // genuine offers first, followed by other homes
- assert.match(fn,/p\.isDemo/);assert.match(fn,/Sample rent/);assert.match(fn,/pcard__glass/);
+ assert.match(fn,/p\.isDemo/);assert.doesNotMatch(fn,/Sample rent|Sample listing/);assert.match(fn,/pcard__glass/);
  assert.doesNotMatch(fn,/instalmentNote|pcard__hl|View property/); // clean price-only photo overlay
  assert.doesNotMatch(fn,/in [0-9] instalments|3 instalments|4 instalments/i);
  for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','Starting from']) assert.ok(fn.includes(field),field);
@@ -137,8 +138,8 @@ test('quick filters use premium Workspace-style glass, one-shot shine and access
  assert.match(b,/\.hm-pill:hover::after,\.hm-pill:focus-visible::after\{animation:accom-filter-shine \.85s ease-out 1\}/);
  assert.doesNotMatch(b,/infinite/);
  assert.match(b,/width:30px;height:30px;border-radius:9px;background:#fff/);
- assert.match(b,/aria-pressed=true/);
- assert.match(html,/Explore matching homes/);
+ assert.match(b,/\.hm-pill:hover/);
+ assert.doesNotMatch(html,/Explore matching homes/);
 });
 
 test('consultation ticket reproduces the Workspace two-layer construction with Accom copy',async()=>{
@@ -220,7 +221,7 @@ test('why us: original punchline, three statistics, founder note and anonymous s
  for(const id of ['f-first','f-last','f-phone','f-email','f-city','f-month','f-connect','f-source']) assert.match(sec,new RegExp('<label class="hm-form-label" for="'+id+'">'));
  assert.match(sec,/aria-label="Country calling code"/);
  assert.doesNotMatch(sec,/checked/);                                                    // consent never preselected
- assert.match(sec,/name="consent" required/);assert.match(sec,/name="promotions"><span>[^<]*\(Optional\)|name="promotions"><span>[\s\S]*?Optional/);
+ assert.match(sec,/name="consent" required/);assert.doesNotMatch(sec,/name="promotions"/);assert.match(js,/promotions: false/);
  assert.match(js,/name: \(v\('firstName'\) \+ ' ' \+ v\('lastName'\)\)\.trim\(\)/);   // backend `name` stays first + last
  assert.match(js,/phone: dial\(\) \+/);assert.match(js,/AE_ENQUIRY_ENDPOINT/);assert.match(js,/Nothing has been sent yet/);
  assert.doesNotMatch(js,/localStorage|sessionStorage/);
@@ -252,7 +253,7 @@ test('offers rail has no statistic filler, aligned price rows and an isolated lo
  const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),html=await read('index.html'),ignore=await readFile(new URL('../.gitignore',import.meta.url),'utf8');
  assert.doesNotMatch(js,/pcard--all/);assert.doesNotMatch(css,/pcard--all/);
  const head=html.slice(html.indexOf('id="offers"'),html.indexOf('id="hm-props"'));
- assert.match(head,/View all homes/);assert.match(head,/id="hm-pprev"/);assert.match(head,/id="hm-pnext"/);
+ assert.match(head,/View all homes/);assert.doesNotMatch(head,/id="hm-pprev"|id="hm-pnext"/);
  assert.match(css,/\.pcard__link\{[^}]*display:flex/);assert.match(css,/\.pcard__img\{[^}]*aspect-ratio:4\/3/);
  // preview mode: only on a local hostname AND an explicit query, loaded from a git-ignored file that index.html never references
  assert.match(js,/\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(location\.hostname\)/);
@@ -267,12 +268,12 @@ test('quick filters fill the panel in balanced rows and retain the archive hando
  assert.match(b,/\.hm-find::before\{[^}]*border-radius:50%[^}]*box-shadow/);
  assert.doesNotMatch(b,/text-decoration/);
  assert.match(b,/repeat\(var\(--cols,4\),minmax\(0,1fr\)\)/);
- assert.match(b,/grid-template-areas:'title action' 'filters filters'/);
- assert.match(css,/grid-template-areas:'title' 'filters' 'action'/);
+ assert.match(b,/grid-template-areas:'title' 'filters'/);
+ assert.match(css,/grid-template-areas:'title' 'filters'/);
  assert.match(js,/defs\.length <= 6 \? 3 : defs\.length <= 8 \? 4 : 5/);
- assert.match(js,/state\[k\] = state\[k\] === v \? '' : v/);
- assert.match(js,/add\('university', state\.university\)/);
- assert.match(html,/id="hm-filters" action="listing-archive\.html" method="get"/);
+ assert.match(js,/query.set\(d.key, d.key === 'bills' \? 'yes' : d.value\)/);
+ assert.match(js,/listing-archive\.html\?' \+ esc\(query.toString\(\)\)/);
+ assert.match(html,/id="hm-filters" aria-labelledby="find-title"/);
 });
 
 test('booking section is compact, lighter and gradient-carded with a mask-faded, quarter-opacity illustration',async()=>{
@@ -291,7 +292,7 @@ test('homepage property rail has photo-overlay details, genuine offers first and
  assert.doesNotMatch(html,/Offers are shown only where they are listed/);
  assert.match(js,/catalogue\.filter\(\(p\) => p\.name && p\.url\)/);
  assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
- assert.match(js,/pcard__glass/);assert.match(css,/\.pcard__glass\{[^}]*backdrop-filter/);
+ assert.match(js,/pcard__glass/);assert.match(css,/\.pcard__glass\{[^}]*background:transparent[^}]*border:0/);
  assert.match(html,/hm-shell__head/);
 });
 
@@ -301,29 +302,29 @@ test('every homepage property is a single clickable card with price in the image
  assert.match(fn,/<a class="pcard__link"/);
  assert.equal((fn.match(/<a class=/g)||[]).length,1);
  assert.match(fn,/pcard__glass"><div class="pcard__price"/);
- assert.match(fn,/Price on request/);assert.match(fn,/Sample rent/);
+ assert.match(fn,/Price on request/);assert.doesNotMatch(fn,/Sample rent|Sample listing/);
  assert.doesNotMatch(fn,/pcard__hl|pcard__foot|View property|pcard__inst/);
  assert.match(css,/\.pcard__link:focus-visible/);
 });
 
-test('property card price is a compact content-width liquid-glass chip with no arrow, no footer and honest labels',async()=>{
+test('property card price is directly over the photo with genuine offer badges and indicative rates identified',async()=>{
  const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
  const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
  // markup: label + price + unit only; no arrow button anywhere
  assert.doesNotMatch(fn,/pcard__arrow/);assert.doesNotMatch(css,/pcard__arrow/);
- assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week<\/i>/);
- assert.match(fn,/Sample listing/);assert.match(fn,/offers\[0\]\.replace/); // only genuine offers; sample properties are labelled
+ assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week/);
+ assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/Indicative rate/); // only genuine offers; sample properties are labelled
  // the glass hugs its content (no full-width left/right stretch) and is anchored bottom-left
  const glass=css.match(/\.pcard__glass\{[^}]*\}/g).join('');
  assert.match(glass,/width:fit-content/);assert.match(glass,/left:12px/);assert.match(glass,/bottom:12px/);
- assert.doesNotMatch(glass,/right:10px/);assert.match(glass,/backdrop-filter:blur\(18px\) saturate\(1\.8\)/);
+ assert.doesNotMatch(glass,/right:10px/);assert.match(glass,/background:transparent;border:0;box-shadow:none;backdrop-filter:none/);
  // typography hierarchy: Bricolage price, Poppins label and unit
  assert.match(css,/\.pcard__price b\{[^}]*var\(--hm-head\)/);assert.match(css,/\.pcard__price small\{[^}]*var\(--hm-body\)/);
  // badge: small blurred glass with navy text; hover feedback on the name and photo; motion and backdrop-filter fallbacks
- assert.match(css,/\.pcard__offer\{[^}]*color:#0f1c33[^}]*backdrop-filter/);
+ assert.match(css,/#offers \.pcard__offer\{background:#ffb900/);assert.doesNotMatch(css,/\.pcard__offer:not\(\.pcard__offer--neutral\)::before/);
  assert.match(css,/\.pcard__link:hover \.pcard__name/);assert.match(css,/\.pcard__link:hover \.pcard__img img[^{]*\{transform:scale\(1\.035\)\}/);
  assert.match(css,/@supports not \(\(-webkit-backdrop-filter:blur\(1px\)\) or \(backdrop-filter:blur\(1px\)\)\)/);
- assert.match(css,/prefers-reduced-motion:reduce\)\{\.pcard__img img,\.pcard__glass::after/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.pcard__img img,\.pcard__name/);
 });
 
 test('five formerly duplicated room images use distinct property-specific source references',async()=>{
@@ -356,7 +357,7 @@ test('enquiry form is minimal with accessible labels, unified phone control and 
  assert.equal((form.match(/class="hm-form-label"/g)||[]).length,8);
  assert.match(form,/placeholder="First name"/);assert.match(form,/placeholder="Mobile number"/);
  assert.match(form,/>Preferred contact time<\/option>/);assert.match(form,/>How did you hear about us\?<\/option>/);
- assert.match(form,/name="consent" required/);assert.match(form,/name="promotions"/);
+ assert.match(form,/name="consent" required/);assert.doesNotMatch(form,/name="promotions"/);
  assert.match(css,/\.hm-form--simple \.hm-fld>\.hm-form-label\{[^}]*clip-path:inset\(50%\)/);
  assert.match(css,/\.hm-form--simple \.hm-phone\{[^}]*border:1px solid/);
  assert.match(css,/\.hm-form--simple \.hm-err\[hidden\]/);
@@ -386,4 +387,14 @@ test('enquiry defaults to India, mirrors original dropdown choices and validates
  assert.match(css,/\.hm-fld>\.hm-err\[hidden\]\{visibility:hidden\}/);
  assert.match(css,/select\.hm-form-select\{[^}]*background-image:url/);
  assert.match(html,/class="hm-err" aria-live="polite"/);
+});
+
+test('homepage footer matches property-page wordmark layout and pricing caveat is consolidated',async()=>{
+ const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
+ assert.match(html,/<footer class="hm-footer page-footer-shell">/);
+ assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
+ assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
+ assert.match(html,/Indicative rates for illustrative listings/);
+ assert.match(js,/ranked\.some\(p => p.isDemo && weekly\(p\) != null\)/);
+ assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
 });

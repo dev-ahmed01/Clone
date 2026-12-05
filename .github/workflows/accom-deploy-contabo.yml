@@ -122,12 +122,12 @@ jobs:
               const report=await page.evaluate(()=>{
                 const headings=[...document.querySelectorAll('#home-sections > .hm-sec h2:not(.hm-sr)')].map(e=>({id:e.id,size:getComputedStyle(e).fontSize,family:getComputedStyle(e).fontFamily}));
                 const sections=[...document.querySelectorAll('#home-sections > .hm-sec:not([hidden])')].map(e=>({id:e.id,top:getComputedStyle(e).paddingTop,bottom:getComputedStyle(e).paddingBottom}));
-                const cards=[...document.querySelectorAll('#offers .pcard')].map(e=>{const g=e.querySelector('.pcard__glass'),im=e.querySelector('.pcard__img'),p=e.querySelector('.pcard__price');return {image:im.getBoundingClientRect().width,glass:g.getBoundingClientRect().width,direction:getComputedStyle(p).flexDirection,arrow:!!e.querySelector('.pcard__arrow'),link:!!e.querySelector('a.pcard__link'),button:!!e.querySelector('.hm-btn'),label:p.querySelector('small')?.textContent};});
+                const cards=[...document.querySelectorAll('#offers .pcard')].map(e=>{const g=e.querySelector('.pcard__glass'),im=e.querySelector('.pcard__img'),p=e.querySelector('.pcard__price');return {image:im.getBoundingClientRect().width,glass:g.getBoundingClientRect().width,direction:getComputedStyle(p).flexDirection,arrow:!!e.querySelector('.pcard__arrow'),link:!!e.querySelector('a.pcard__link'),button:!!e.querySelector('.hm-btn'),label:p.querySelector('small')?.textContent,background:getComputedStyle(g).backgroundColor,border:getComputedStyle(g).borderTopWidth};});
                 return {headings,sections,cards,overflow:document.documentElement.scrollWidth>innerWidth+1};
               });
               console.log(width,JSON.stringify(report));
               assert.ok(report.cards.length>0);
-              assert.ok(report.cards.every(c=>c.glass<c.image*.9&&c.direction==='column'&&!c.arrow&&c.link&&!c.button),'Claude compact glass cards must render');
+              assert.ok(report.cards.every(c=>c.glass<c.image*.9&&c.direction==='column'&&!c.arrow&&c.link&&!c.button&&c.background==='rgba(0, 0, 0, 0)'&&c.border==='0px'),'Price text must render without a pill or arrow');
               assert.equal(new Set(report.headings.map(h=>h.size)).size,1,'all visible section headings share one size');
               assert.ok(report.headings.every(h=>h.family.includes('Bricolage Grotesque')));
               const space=width>700?'45px':'28px';
@@ -144,6 +144,10 @@ jobs:
               assert.notEqual(await reviews.locator('li.is-active').innerText(),firstReview);
               assert.equal(await reviews.evaluate(e=>Math.round(e.getBoundingClientRect().height)),reviewHeight);
               assert.equal(await reviews.locator('.hm-review__pause').innerText(),'Play');
+              assert.equal(await page.locator('#hm-pprev,#hm-pnext,#hm-go').count(),0);
+              assert.equal(await page.locator('#hm-filters .hm-pill[href^="listing-archive.html?"]').count(),await page.locator('#hm-filters .hm-pill').count());
+              assert.equal(await page.locator('#hm-enquiry [name="promotions"]').count(),0);
+              assert.equal(await page.locator('footer.page-footer-shell').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
               const form=page.locator('#hm-enquiry');
               await form.scrollIntoViewIfNeeded();
               assert.equal(await form.locator('#f-cc').inputValue(),'IN');
