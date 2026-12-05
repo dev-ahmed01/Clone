@@ -16,6 +16,7 @@
   const universityOf = (p) => String(p.near || '').split(/\s*·\s*/)[0].trim();
   const weekly = (p) => (p.price != null && Number.isFinite(Number(p.price)) ? Number(p.price) : null);
   const offersOf = (p) => {
+    if (p.isDemo && !p.preview) return []; // sample booking terms are not live offers
     const b = p.booking || {}, out = [];
     if (Number(b.cashback) > 0) out.push('Cashback up to £' + Number(b.cashback) + '*');
     if (Number(b.groupDiscount) > 0) out.push('Group discount £' + Number(b.groupDiscount) + '*');
