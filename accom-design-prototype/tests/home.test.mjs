@@ -117,7 +117,8 @@ test('city discovery is a static photographic grid with real, existing routes an
 test('property cards are built from the catalogue and only show genuine offers and instalment notes',async()=>{
  const js=await read('assets/accom-home.js');
  const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
- assert.match(fn,/offersOf\(p\)\.length/);                       // only properties with a listed offer
+ assert.match(fn,/offersOf\(b\)\.length - offersOf\(a\)\.length/); // genuine offers first, followed by other homes
+ assert.match(fn,/p\.isDemo/);assert.match(fn,/Sample rent/);assert.match(fn,/pcard__glass/);
  assert.match(fn,/instalmentNote/);                                // instalment text comes from data, never inferred
  assert.doesNotMatch(fn,/in [0-9] instalments|3 instalments|4 instalments/i);
  for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','Starting from']) assert.ok(fn.includes(field),field);
@@ -278,4 +279,13 @@ test('booking section is compact, lighter and gradient-carded with a mask-faded,
  assert.match(b,/\.hs-stage\{[^}]*opacity:\.25[^}]*-webkit-mask-image:linear-gradient\(180deg,transparent 0%,#000 30%\)[^}]*mask-image:linear-gradient\(180deg,transparent 0%,#000 30%\)/);
  assert.doesNotMatch(b,/\.hs-step:nth-child\(3\) \.hs-step-num/);                         // badge 3 has no override: red like badge 1 (yellow only for 2)
  assert.doesNotMatch(b,/\.hs-card\{[^}]*opacity/);                                          // only the illustration is faded
+});
+
+test('homepage property rail has photo-overlay details, genuine offers first and no blanket offer disclaimer',async()=>{
+ const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ assert.doesNotMatch(html,/Offers are shown only where they are listed/);
+ assert.match(js,/catalogue\.filter\(\(p\) => p\.name && p\.url\)/);
+ assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
+ assert.match(js,/pcard__glass/);assert.match(css,/\.pcard__glass\{[^}]*backdrop-filter/);
+ assert.match(html,/hm-why__intro/);assert.match(html,/hm-shell__head/);
 });
