@@ -7,7 +7,7 @@
   --hm-shadow:0 10px 28px rgba(16,29,51,.067),0 2px 6px rgba(16,29,51,.024);
   --hm-glass:linear-gradient(115deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.34) 38%,rgba(255,255,255,.42) 62%,rgba(255,255,255,.64) 100%);
   --hm-head:'Bricolage Grotesque',Arial,sans-serif;--hm-body:Poppins,Arial,sans-serif;
-  --hm-section-space:45px;--hm-section-title:36px;--hm-title-gap:32px;--hm-split-gap:44px;--hm-card-title:21px;--hm-body-size:14px;--hm-button-size:13px;
+  --hm-section-space:40px;--hm-section-title:36px;--hm-title-gap:32px;--hm-split-gap:44px;--hm-card-title:21px;--hm-body-size:14px;--hm-button-size:13px;
   color:var(--hm-ink);font-family:var(--hm-body)}
 main{padding-bottom:0}
 .hm *,.hm *::before,.hm *::after{box-sizing:border-box}
@@ -156,7 +156,7 @@ main{padding-bottom:0}
 }
 @media(max-width:700px){
  .hm,.hm-footer{--hm-w:calc(100% - 32px)}
- .hm,.hm-footer{--hm-section-title:30px;--hm-section-space:28px;--hm-title-gap:24px}
+ .hm,.hm-footer{--hm-section-title:30px;--hm-section-space:40px;--hm-title-gap:24px}
  .hm-head--row{flex-direction:column;align-items:flex-start}
  .hm-hl{grid-template-columns:minmax(0,1fr);gap:16px}
  .hm-hl__card{border-radius:30px;padding:10px 10px 18px;min-height:0}
@@ -547,8 +547,8 @@ main{padding-bottom:0}
 @media(max-width:360px){#enquiry .hm-form--simple .hm-submit{width:100%}}
 
 /* Single responsive homepage rhythm. Intentional hero overlap and compact form internals remain independent. */
-@media(max-width:1000px){.hm,.hm-footer{--hm-section-space:36px;--hm-section-title:32px;--hm-title-gap:28px}}
-@media(max-width:700px){.hm,.hm-footer{--hm-section-space:28px;--hm-section-title:30px;--hm-title-gap:24px}}
+@media(max-width:1000px){.hm,.hm-footer{--hm-section-space:40px;--hm-section-title:32px;--hm-title-gap:28px}}
+@media(max-width:700px){.hm,.hm-footer{--hm-section-space:40px;--hm-section-title:30px;--hm-title-gap:24px}}
 /* Preserve Claude's approved compact glass card regardless of older shared rules. */
 #offers .pcard__glass{right:auto;width:fit-content;max-width:calc(100% - 24px)}
 #offers .pcard__price{display:flex;flex-direction:column;align-items:flex-start}
@@ -571,7 +571,8 @@ main{padding-bottom:0}
 @media(max-width:600px){#enquiry .hm-form--simple{row-gap:4px}}
 
 /* Final homepage cleanup: price text directly on photo, genuine offer tags only. */
-#offers .pcard__offer{background:#ffb900;color:#101d33;border:1px solid rgba(255,255,255,.5);box-shadow:0 2px 10px rgba(9,16,29,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
+#offers .pcard__offer{background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,248,221,.55) 58%,rgba(255,255,255,.65));color:#101d33;border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.22),0 5px 16px rgba(9,16,29,.16);-webkit-backdrop-filter:blur(22px) saturate(1.55);backdrop-filter:blur(22px) saturate(1.55)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){#offers .pcard__offer{background:#fff4d2}}
 #offers .pcard__price{text-shadow:0 2px 9px rgba(0,0,0,.75)}
 #offers .pcard__price b{font-size:clamp(25px,2.2vw,30px)}
 #offers .pcard__price small{color:#fff}
@@ -601,3 +602,8 @@ main{padding-bottom:0}
 #enquiry .hm-why__left h2{text-wrap:pretty}
 @media(max-width:1000px){.hm{--hm-split-gap:32px}}
 @media(max-width:700px){.hm{--hm-split-gap:24px}#consult .hm-consult{grid-template-columns:minmax(0,1fr)}#consult .tk-art{margin-block:6px}}
+
+/* Sticky enquiry within its own section; never pin a tall form on short or mobile screens. */
+@media(min-width:1101px) and (min-height:740px){#enquiry .hm-why__right{position:sticky;top:96px;align-self:start}}
+#offers .pcard__price .pcard__estimate{font-size:11px;font-weight:500;margin-right:2px;white-space:nowrap}
+.hm-footer>.hm-credits a{color:inherit;font-size:11px;text-decoration:none}.hm-footer>.hm-credits a:hover{text-decoration:underline}
