@@ -97,8 +97,7 @@ jobs:
           Assets().feed(open(sys.argv[1]).read())
           PY
           test "$(wc -l < "$tmp/asset-urls")" -ge 7
-          while IFS=
-\t' read -r route file; do
+          while IFS="$(printf '\t')" read -r route file; do
             curl --fail --silent --show-error --location --retry 2 --max-time 30 "$base/$route" -o "$tmp/live"
             cmp -s "$root/$file" "$tmp/live" || { echo "::error::Exact referenced URL $route is stale"; exit 1; }
             echo "$route: LIVE - EXACT MATCH"
