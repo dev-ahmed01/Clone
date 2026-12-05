@@ -1,5 +1,4 @@
-/* Homepage hero behaviour: rotating "Search for" hint, filter popover, hand-off
-   to the archive filters, and light pointer parallax. */
+/* Homepage hero behaviour: rotating search hint, plain-language archive handoff and pointer parallax. */
 (() => {
   const hero = document.querySelector('.uk-hero');
   const form = hero && hero.querySelector('.uk-search');
@@ -8,8 +7,6 @@
   const input = form.elements.q;
   const field = input.closest('.uk-search__field');
   const hint = form.querySelector('.uk-hint');
-  const details = form.querySelector('.uk-filters');
-  const dot = form.querySelector('.uk-filters__dot');
 
   // Rotating suggestions: generic nouns, so no unsupported place or availability is implied.
   const ideas = ['cities', 'universities', 'student homes', 'en suite rooms', 'studios', 'bills-included homes'];
@@ -49,16 +46,6 @@
     }, 3600);
   }
 
-  // Filter popover (native <details>): close on outside click / Escape; dot shows when active.
-  const syncDot = () => { dot.hidden = !(form.elements.type.value || form.elements.budget.value); };
-  form.elements.type.addEventListener('change', syncDot);
-  form.elements.budget.addEventListener('change', syncDot);
-  syncDot();
-  document.addEventListener('click', (e) => { if (details.open && !details.contains(e.target)) details.open = false; });
-  form.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && details.open) { details.open = false; details.querySelector('summary').focus(); }
-  });
-
   // Plain-language terms map onto the archive's real filters; the rest stays a text search.
   form.addEventListener('submit', () => {
     let q = input.value;
@@ -66,10 +53,9 @@
     const billsRe = /\bbills?[- ]included\b|\ball[- ]inclusive\b/ig;
     bills.disabled = !billsRe.test(q);
     q = q.replace(billsRe, ' ');
-    if (!form.elements.type.value) {
-      if (/\bstudios?\b/i.test(q)) form.elements.type.value = 'Studio';
-      else if (/\ben[- ]?suites?\b/i.test(q)) form.elements.type.value = 'En suite';
-    }
+    const type = form.elements.type;
+    type.value = /\bstudios?\b/i.test(q) ? 'Studio' : /\ben[- ]?suites?\b/i.test(q) ? 'En suite' : '';
+    type.disabled = !type.value;
     input.value = q
       .replace(/\bstudios?\b|\ben[- ]?suites?\b|\b(student )?(rooms?|homes?|accommodation)\b/ig, ' ')
       .replace(/\s+/g, ' ')
