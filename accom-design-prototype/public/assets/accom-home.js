@@ -303,6 +303,18 @@
   }
   document.getElementById('hm-done-back').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.firstName.focus(); });
 
+  // The independent review rail loops a visual duplicate, not additional testimonials.
+  const voices = document.getElementById('reviews');
+  if (voices && !reduce) {
+    const track = voices.querySelector('.hm-voices__track'), list = track.querySelector('ul'), pause = voices.querySelector('.hm-voices__pause');
+    const clone = list.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(clone);
+    voices.classList.add('is-moving');pause.hidden=false;
+    pause.addEventListener('click',()=>{
+      const stopped=voices.classList.toggle('is-paused');
+      pause.textContent=stopped?'Play':'Pause';pause.setAttribute('aria-label',stopped?'Play moving reviews':'Pause moving reviews');
+    });
+  }
+
   /* ---------- Reveal on scroll (opacity + small rise; content is never gated behind it) ---------- */
   let io = null;
   if ('IntersectionObserver' in window && !reduce) {

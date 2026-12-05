@@ -75,3 +75,12 @@ test('minimal home hero search hands plain-language filters to the archive',asyn
  assert.doesNotMatch(home,/uk-sub|across the United Kingdom/);
  for(const point of ['Verified &amp; Inspected','Detailed Information','Easy Cashback Process']) assert.ok(home.includes('<span>'+point+'</span>'));
 });
+
+test('hero search uses a custom accessible listbox with no native datalist arrow',async()=>{
+ const [html,css,js]=await Promise.all(['index.html','assets/accom-home-hero.css','assets/accom-home-hero.js'].map(read));
+ assert.doesNotMatch(html,/<datalist|list="home-places"/);
+ assert.match(html,/role="combobox" aria-autocomplete="list"/);
+ assert.match(html,/id="home-places" role="listbox"/);
+ assert.match(css,/\.uk-suggestions\[hidden\]\{display:none\}/);
+ assert.match(js,/aria-activedescendant/);assert.match(js,/e\.key==='Escape'/);
+});

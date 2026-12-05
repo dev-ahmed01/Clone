@@ -292,7 +292,7 @@ test('homepage property rail has photo-overlay details, genuine offers first and
  assert.match(js,/catalogue\.filter\(\(p\) => p\.name && p\.url\)/);
  assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
  assert.match(js,/pcard__glass/);assert.match(css,/\.pcard__glass\{[^}]*backdrop-filter/);
- assert.match(html,/hm-why__intro/);assert.match(html,/hm-shell__head/);
+ assert.match(html,/hm-shell__head/);
 });
 
 test('every homepage property is a single clickable card with price in the image and no separate CTA',async()=>{
@@ -335,4 +335,14 @@ test('five formerly duplicated room images use distinct property-specific source
  const js=await read('assets/accom-home.js');
  assert.match(js,/data-photo-source/);assert.match(js,/Photo unavailable/);
  assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
+});
+
+test('compact Why Us retains the original form and moves authentic reviews to a separate accessible rail',async()=>{
+ const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
+ const why=html.slice(html.indexOf('id="enquiry"'),html.indexOf('id="reviews"'));
+ assert.doesNotMatch(why,/hm-voices__track|hm-why__intro|hm-shell__eyebrow/);
+ assert.match(why,/id="hm-enquiry"/);
+ assert.match(html,/id="reviews"/);assert.match(html,/hm-voices__pause/);
+ assert.match(css,/@keyframes hm-voices-scroll/);assert.match(css,/animation-play-state:paused/);
+ assert.match(js,/clone\.setAttribute\('aria-hidden','true'\)/);assert.match(js,/voices && !reduce/);
 });

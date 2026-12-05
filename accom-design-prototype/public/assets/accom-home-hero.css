@@ -118,3 +118,15 @@
   .uk-search__submit svg{width:21px;height:21px}
   .uk-search__field{height:44px}
 }
+
+/* Custom autocomplete: no native datalist arrow or operating-system popup. */
+.uk-search{z-index:5}
+.uk-search__input{appearance:none;-webkit-appearance:none}
+.uk-search__input::-webkit-search-decoration{display:none}
+.uk-search__input::-webkit-calendar-picker-indicator{display:none!important}
+.uk-suggestions{position:absolute;top:calc(100% + 9px);left:0;right:0;padding:7px;border-radius:19px;border:1px solid #e9e5e3;background:#fff;box-shadow:0 15px 38px rgba(10,25,60,.22);color:var(--ink);max-height:min(260px,36vh);overflow:auto;overscroll-behavior:contain;z-index:10}
+.uk-suggestions[hidden]{display:none}
+.uk-suggestion{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:12px;cursor:pointer;font:500 14px/1.4 var(--body);text-align:left}
+.uk-suggestion svg{width:17px;height:17px;flex:none;fill:none;stroke:#ed2024;stroke-width:1.8;stroke-linecap:round}
+.uk-suggestion:hover,.uk-suggestion[aria-selected=true]{background:#fff0f0;color:#c4141d}
+@media(max-width:560px){.uk-suggestions{max-height:200px;border-radius:16px}.uk-suggestion{font-size:13px;padding:10px 12px}}
