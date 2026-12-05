@@ -327,7 +327,7 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "No UK guarantor required",
    "internship": 500
   },
-  "image": "assets/hero-bedroom.webp",
+  "image": "assets/ensuite.webp",
   "url": "property-listing.html?id=arbury",
   "local": true,
   "isDemo": true
@@ -373,7 +373,7 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "International guarantor accepted",
    "internship": 500
   },
-  "image": "assets/hero-bedroom.webp",
+  "image": "assets/ensuite.webp",
   "url": "property-listing.html?id=bright",
   "local": true,
   "isDemo": true
@@ -423,7 +423,7 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "UK guarantor required",
    "internship": 500
   },
-  "image": "assets/studio-room.webp",
+  "image": "assets/studio.webp",
   "url": "property-listing.html?id=tribu",
   "local": true,
   "isDemo": true
@@ -473,7 +473,7 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "No UK guarantor required",
    "internship": 500
   },
-  "image": "assets/studio-room.webp",
+  "image": "assets/studio.webp",
   "url": "property-listing.html?id=rex",
   "local": true,
   "isDemo": true
@@ -524,7 +524,7 @@ window.ACCOM_HOME_CATALOGUE=[
    "guarantor": "No UK guarantor required",
    "internship": 500
   },
-  "image": "assets/ensuite-second.webp",
+  "image": "assets/ensuite.webp",
   "url": "property-listing.html?id=melrose",
   "local": true,
   "isDemo": true
