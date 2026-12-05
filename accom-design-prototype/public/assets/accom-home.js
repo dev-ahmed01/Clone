@@ -105,33 +105,24 @@
 
   /* ---------- 04 Properties: genuine offers first, then other archive homes ---------- */
   const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>';
-  function propertyHighlights(p) {
-    const tags = [];
-    (p.types || []).forEach((t) => tags.push(t));                         // room types first
-    if (p.bills === true) tags.push('Bills included');
-    const uni = universityOf(p), walk = uni && p.walkingTimes ? p.walkingTimes[uni] : null;
-    if (typeof walk === 'number') tags.push(walk + ' min walk to ' + uni);
-    (p.features || []).forEach((f) => tags.push(f));
-    return [...new Set(tags)].slice(0, 3);
-  }
   function renderProperties() {
     const host = document.getElementById('hm-props');
     const ranked = catalogue.filter((p) => p.name && p.url).sort((a, b) => (offersOf(b).length - offersOf(a).length) || (Number(!!a.isDemo) - Number(!!b.isDemo)) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
-    document.getElementById('offers').hidden = !ranked.length;      // hide only when the catalogue is empty
+    document.getElementById('offers').hidden = !ranked.length;
     host.dataset.count = String(ranked.length);
     const cards = ranked.map((p, i) => {
-      const offers = offersOf(p), price = weekly(p), hl = propertyHighlights(p);
-      const inst = !p.isDemo || p.preview ? p.booking && p.booking.instalmentNote : ''; // never advertise sample payment terms
+      const offers = offersOf(p), price = weekly(p);
       return '<article class="pcard hm-reveal" style="--i:' + (i % 4) + '">' +
-        '<a class="pcard__img" ' + linkAttrs(p) + ' aria-label="View ' + esc(p.name) + '" tabindex="-1">' +
+        '<a class="pcard__link" ' + linkAttrs(p) + '>' +
+        '<div class="pcard__img">' +
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name + (p.local ? ' room example' : ' accommodation photo')) + '" loading="lazy" decoding="async">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : (p.isDemo ? '<span class="pcard__offer pcard__offer--neutral">Sample listing</span>' : '')) +
-        ((hl.length || inst) ? '<div class="pcard__glass">' + (hl.length ? '<ul class="pcard__hl">' + hl.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + (inst ? '<span class="pcard__inst">' + esc(inst) + '</span>' : '') + '</div>' : '') + '</a>' +
-        '<h3 class="pcard__name"><a ' + linkAttrs(p) + '>' + esc(p.name) + '</a></h3>' +
+        '<div class="pcard__glass"><div class="pcard__price">' +
+        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>' + (p.isDemo ? 'Sample rent' : 'From') + '</small><b>£' + esc(price) + '<i>/week</i></b>') +
+        '</div><span class="pcard__arrow" aria-hidden="true">' + CHEV + '</span></div></div>' +
+        '<h3 class="pcard__name">' + esc(p.name) + '</h3>' +
         '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p>' +
-        '<div class="pcard__foot"><div class="pcard__buy"><div class="pcard__price">' + (price == null ? '<b>Price on request</b>' : '<small>' + (p.isDemo ? 'Sample rent' : 'Starting from') + '</small><b>£' + price + '<i>/week</i></b>') + '</div>' +
-        '<a class="hm-btn hm-btn--red hm-btn--sm" ' + linkAttrs(p) + '>View property ' + CHEV + '</a></div>' +
-        '</div></article>';
+        '</a></article>';
     });
     host.innerHTML = cards.join('');
     setupPropRail();

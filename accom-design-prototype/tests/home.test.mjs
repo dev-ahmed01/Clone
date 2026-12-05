@@ -119,9 +119,9 @@ test('property cards are built from the catalogue and only show genuine offers a
  const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
  assert.match(fn,/offersOf\(b\)\.length - offersOf\(a\)\.length/); // genuine offers first, followed by other homes
  assert.match(fn,/p\.isDemo/);assert.match(fn,/Sample rent/);assert.match(fn,/pcard__glass/);
- assert.match(fn,/instalmentNote/);                                // instalment text comes from data, never inferred
+ assert.doesNotMatch(fn,/instalmentNote|pcard__hl|View property/); // clean price-only photo overlay
  assert.doesNotMatch(fn,/in [0-9] instalments|3 instalments|4 instalments/i);
- for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','Starting from']) assert.ok(fn.includes(field),field);
+ for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','From']) assert.ok(fn.includes(field),field);
  assert.doesNotMatch(fn,/rating|heart|favourite|compare/i);
 });
 
@@ -253,7 +253,7 @@ test('offers rail has no statistic filler, aligned price rows and an isolated lo
  assert.doesNotMatch(js,/pcard--all/);assert.doesNotMatch(css,/pcard--all/);
  const head=html.slice(html.indexOf('id="offers"'),html.indexOf('id="hm-props"'));
  assert.match(head,/View all homes/);assert.match(head,/id="hm-pprev"/);assert.match(head,/id="hm-pnext"/);
- assert.match(css,/\.pcard__foot\{margin-top:auto/);assert.match(css,/\.pcard__img\{[^}]*aspect-ratio:4\/3/);
+ assert.match(css,/\.pcard__link\{[^}]*display:flex/);assert.match(css,/\.pcard__img\{[^}]*aspect-ratio:4\/3/);
  // preview mode: only on a local hostname AND an explicit query, loaded from a git-ignored file that index.html never references
  assert.match(js,/\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(location\.hostname\)/);
  assert.match(js,/design-preview=offers/);
@@ -288,4 +288,15 @@ test('homepage property rail has photo-overlay details, genuine offers first and
  assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
  assert.match(js,/pcard__glass/);assert.match(css,/\.pcard__glass\{[^}]*backdrop-filter/);
  assert.match(html,/hm-why__intro/);assert.match(html,/hm-shell__head/);
+});
+
+test('every homepage property is a single clickable card with price in the image and no separate CTA',async()=>{
+ const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
+ assert.match(fn,/<a class="pcard__link"/);
+ assert.equal((fn.match(/<a class=/g)||[]).length,1);
+ assert.match(fn,/pcard__glass"><div class="pcard__price"/);
+ assert.match(fn,/Price on request/);assert.match(fn,/Sample rent/);
+ assert.doesNotMatch(fn,/pcard__hl|pcard__foot|View property|pcard__inst/);
+ assert.match(css,/\.pcard__link:focus-visible/);
 });
