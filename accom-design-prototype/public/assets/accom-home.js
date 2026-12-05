@@ -103,7 +103,7 @@
     observe(host);
   }
 
-  /* ---------- 04 Properties on offer (only homes with a listed offer) ---------- */
+  /* ---------- 04 Properties: genuine offers first, then other archive homes ---------- */
   const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>';
   function propertyHighlights(p) {
     const tags = [];
@@ -116,22 +116,22 @@
   }
   function renderProperties() {
     const host = document.getElementById('hm-props');
-    const ranked = catalogue.filter((p) => p.name && p.url && offersOf(p).length).sort((a, b) => (offersOf(b).length - offersOf(a).length) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
-    document.getElementById('offers').hidden = !ranked.length;      // never present non-offer homes as offers
+    const ranked = catalogue.filter((p) => p.name && p.url).sort((a, b) => (offersOf(b).length - offersOf(a).length) || (Number(!!a.isDemo) - Number(!!b.isDemo)) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
+    document.getElementById('offers').hidden = !ranked.length;      // hide only when the catalogue is empty
     host.dataset.count = String(ranked.length);
     const cards = ranked.map((p, i) => {
       const offers = offersOf(p), price = weekly(p), hl = propertyHighlights(p);
-      const inst = p.booking && p.booking.instalmentNote;
+      const inst = !p.isDemo || p.preview ? p.booking && p.booking.instalmentNote : ''; // never advertise sample payment terms
       return '<article class="pcard hm-reveal" style="--i:' + (i % 4) + '">' +
         '<a class="pcard__img" ' + linkAttrs(p) + ' aria-label="View ' + esc(p.name) + '" tabindex="-1">' +
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name + (p.local ? ' room example' : ' accommodation photo')) + '" loading="lazy" decoding="async">' : '') +
-        '<span class="pcard__offer">' + esc(offers[0]) + '</span></a>' +
+        (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : (p.isDemo ? '<span class="pcard__offer pcard__offer--neutral">Sample listing</span>' : '')) +
+        ((hl.length || inst) ? '<div class="pcard__glass">' + (hl.length ? '<ul class="pcard__hl">' + hl.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + (inst ? '<span class="pcard__inst">' + esc(inst) + '</span>' : '') + '</div>' : '') + '</a>' +
         '<h3 class="pcard__name"><a ' + linkAttrs(p) + '>' + esc(p.name) + '</a></h3>' +
         '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p>' +
-        (hl.length ? '<ul class="pcard__hl">' + hl.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
-        '<div class="pcard__foot"><div class="pcard__buy"><div class="pcard__price">' + (price == null ? '<b>Price on request</b>' : '<small>Starting from</small><b>£' + price + '<i>/week</i></b>') + '</div>' +
+        '<div class="pcard__foot"><div class="pcard__buy"><div class="pcard__price">' + (price == null ? '<b>Price on request</b>' : '<small>' + (p.isDemo ? 'Sample rent' : 'Starting from') + '</small><b>£' + price + '<i>/week</i></b>') + '</div>' +
         '<a class="hm-btn hm-btn--red hm-btn--sm" ' + linkAttrs(p) + '>View property ' + CHEV + '</a></div>' +
-        '<p class="pcard__inst">' + (inst ? esc(inst) + '*' : '') + '</p></div></article>';
+        '</div></article>';
     });
     host.innerHTML = cards.join('');
     setupPropRail();
@@ -424,7 +424,7 @@
       const note = document.createElement('p');
       note.className = 'hm-note'; note.id = 'hm-preview-note';
       note.textContent = 'Design preview only: sample cashback and instalment values have been applied to genuine catalogue properties to evaluate the layout.';
-      const anchor = document.getElementById('hm-offer-note'); if (anchor) anchor.after(note);
+      const anchor = document.getElementById('hm-props'); if (anchor) anchor.after(note);
       boot();
     };
     s.onerror = boot;
