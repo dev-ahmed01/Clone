@@ -23,37 +23,127 @@
     return out;
   };
   const linkAttrs = (p) => 'href="' + esc(p.url) + '"' + (p.local ? '' : ' target="_blank" rel="noopener noreferrer"');
-  const CITY_PHOTO = {
-    Kingston: { src: 'assets/city-kingston.webp', alt: 'Sunlit Thames riverside promenade in Kingston upon Thames', credit: 'Photo: Colin Smith, CC BY-SA 2.0' }
-  };
 
-  /* ---------- 03 Cities (photo rail; one city renders as a single landscape card) ---------- */
+  /* ---------- 03 Cities ----------
+     Cities with published homes (from the catalogue) come first and link to the archive. The other tiles are
+     covered destinations from the original accombyemlen.com city directory, linked to their real city pages.
+     Nothing here claims homes for a city that has none in the catalogue. */
   const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+  const cityArrow = () => '<span class="cty__go">' + CHEV + '</span>';      // the one arrow used by every city tile
+  const CITY_GUIDE = {
+  "Kingston": {
+    "img": "city-kingston.webp",
+    "pos": "50% 58%",
+    "alt": "Sunlit Thames riverside promenade in Kingston upon Thames",
+    "credit": "Colin Smith, CC BY-SA 2.0",
+    "tint": 0.16
+  },
+  "Coventry": {
+    "img": "city-coventry.webp",
+    "pos": "30% 42%",
+    "alt": "Coventry Cathedral: the old cathedral ruins, the spire and the modern cathedral",
+    "credit": "DeFacto, CC BY-SA 4.0",
+    "tint": 0.16
+  },
+  "Nottingham": {
+    "img": "city-nottingham.webp",
+    "pos": "50% 38%",
+    "alt": "Nottingham Council House overlooking Old Market Square",
+    "credit": "Bryn Holmes, CC BY-SA 2.0",
+    "tint": 0.16
+  },
+  "Birmingham": {
+    "img": "city-birmingham.webp",
+    "pos": "45% 40%",
+    "alt": "The Council House on Victoria Square, Birmingham",
+    "credit": "Mutney, CC BY-SA 4.0",
+    "tint": 0.16
+  },
+  "Leeds": {
+    "img": "city-leeds.webp",
+    "pos": "42% 22%",
+    "alt": "The Parkinson Building at the University of Leeds",
+    "credit": "Tim Green from Bradford, CC BY 2.0",
+    "tint": 0.16
+  },
+  "Glasgow": {
+    "img": "city-glasgow.webp",
+    "pos": "62% 18%",
+    "alt": "The University of Glasgow's Gothic tower and east quadrangle",
+    "credit": "Stinglehammer, CC BY-SA 4.0",
+    "tint": 0.16
+  }
+};
+  const GUIDE_ORDER = ['Coventry', 'Nottingham', 'Birmingham', 'Leeds', 'Glasgow'];
+  const ALSO_COVERED = ['Edinburgh', 'London', 'Leicester', 'Cardiff', 'Sheffield'];
+  const ORIGINAL = 'https://accombyemlen.com';
+  const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
   function renderCities() {
     const host = document.getElementById('hm-cities');
-    const names = [...new Set(catalogue.map(cityOf))];
-    host.dataset.count = String(names.length);
-    host.innerHTML = names.map((name) => {
-      const homes = catalogue.filter((p) => cityOf(p) === name);
-      const known = CITY_PHOTO[name];
-      const photo = known || { src: (homes.find((p) => p.image) || {}).image || '', alt: name };
-      const prices = homes.map(weekly).filter((n) => n != null);
-      const from = prices.length ? ' · from £' + Math.min(...prices) + '/week' : '';
-      return '<a class="hm-cityc" href="listing-archive.html?city=' + encodeURIComponent(name) + '" aria-label="Explore city: ' + esc(name) + '">' +
-        '<span class="hm-cityc__img">' + (photo.src ? '<img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" loading="lazy" decoding="async">' : '') + '</span>' +
-        '<span class="hm-cityc__info"><h3>' + esc(name) + '</h3><span class="hm-cityc__meta">' + homes.length + (homes.length === 1 ? ' student home' : ' student homes') + esc(from) + '</span>' +
-        '<span class="hm-cityc__cta">Explore city <i>' + CHEV + '</i></span></span></a>';
-    }).join('');
-    setupRail();
+    const supported = [...new Set(catalogue.map(cityOf))];
+    const names = supported.concat(GUIDE_ORDER.filter((n) => !supported.includes(n))).slice(0, 6);
+    host.dataset.count = String(names.length + 1);
+    const cards = names.map((name, i) => {
+      const homes = catalogue.filter((p) => cityOf(p) === name), g = CITY_GUIDE[name] || {};
+      const local = homes.length > 0;
+      const href = local ? 'listing-archive.html?city=' + encodeURIComponent(name) : ORIGINAL + '/city/' + slug(name) + '/';
+      const ext = local ? '' : ' target="_blank" rel="noopener noreferrer"';
+      const label = local ? 'Explore student homes in ' + name : 'Explore ' + name + ' on accombyemlen.com (opens in a new tab)';
+      return '<a class="cty__card hm-reveal' + (i === 0 ? ' cty__card--wide' : '') + '" style="--i:' + (i % 3) + ';--tint:' + (g.tint || .26) + '" href="' + esc(href) + '"' + ext + ' aria-label="' + esc(label) + '">' +
+        (g.img ? '<img src="assets/' + esc(g.img) + '" alt="' + esc(g.alt || name) + '" style="object-position:' + esc(g.pos || '50% 50%') + '" loading="lazy" decoding="async">' : '') +
+        '<span class="cty__glass"><span class="cty__txt"><b>' + esc(name) + '</b></span>' + cityArrow() + '</span></a>';
+    });
+    const rest = ALSO_COVERED.filter((n) => !names.includes(n)).slice(0, 5);
+    cards.push('<div class="cty__more hm-reveal" style="--i:1"><h3>Which city are you going to?</h3><ul>' + rest.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' +
+      '<a class="cty__glass cty__glass--cta" href="' + ORIGINAL + '/city" target="_blank" rel="noopener noreferrer" aria-label="See all covered cities (opens accombyemlen.com in a new tab)"><span class="cty__txt"><b>See all covered cities</b></span>' + cityArrow() + '</a></div>');
+    host.innerHTML = cards.join('');
+    const credits = names.filter((n) => CITY_GUIDE[n]).map((n) => n + ': ' + CITY_GUIDE[n].credit).join(' · ');
+    document.getElementById('hm-credits-text').textContent = credits + '. Photographs via Wikimedia Commons.';
+    observe(host);
   }
-  function setupRail() {
-    const rail = document.getElementById('hm-cities'), ctl = document.getElementById('hm-cities-ctl');
-    const prev = document.getElementById('hm-prev'), next = document.getElementById('hm-next');
+
+  /* ---------- 04 Properties on offer (only homes with a listed offer) ---------- */
+  const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>';
+  function propertyHighlights(p) {
+    const tags = [];
+    (p.types || []).forEach((t) => tags.push(t));                         // room types first
+    if (p.bills === true) tags.push('Bills included');
+    const uni = universityOf(p), walk = uni && p.walkingTimes ? p.walkingTimes[uni] : null;
+    if (typeof walk === 'number') tags.push(walk + ' min walk to ' + uni);
+    (p.features || []).forEach((f) => tags.push(f));
+    return [...new Set(tags)].slice(0, 3);
+  }
+  function renderProperties() {
+    const host = document.getElementById('hm-props');
+    const ranked = catalogue.filter((p) => p.name && p.url && offersOf(p).length).sort((a, b) => (offersOf(b).length - offersOf(a).length) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
+    document.getElementById('offers').hidden = !ranked.length;      // never present non-offer homes as offers
+    host.dataset.count = String(ranked.length);
+    const cards = ranked.map((p, i) => {
+      const offers = offersOf(p), price = weekly(p), hl = propertyHighlights(p);
+      const inst = p.booking && p.booking.instalmentNote;
+      return '<article class="pcard hm-reveal" style="--i:' + (i % 4) + '">' +
+        '<a class="pcard__img" ' + linkAttrs(p) + ' aria-label="View ' + esc(p.name) + '" tabindex="-1">' +
+        (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name + (p.local ? ' room example' : ' accommodation photo')) + '" loading="lazy" decoding="async">' : '') +
+        '<span class="pcard__offer">' + esc(offers[0]) + '</span></a>' +
+        '<h3 class="pcard__name"><a ' + linkAttrs(p) + '>' + esc(p.name) + '</a></h3>' +
+        '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p>' +
+        (hl.length ? '<ul class="pcard__hl">' + hl.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
+        '<div class="pcard__foot"><div class="pcard__buy"><div class="pcard__price">' + (price == null ? '<b>Price on request</b>' : '<small>Starting from</small><b>£' + price + '<i>/week</i></b>') + '</div>' +
+        '<a class="hm-btn hm-btn--red hm-btn--sm" ' + linkAttrs(p) + '>View property ' + CHEV + '</a></div>' +
+        '<p class="pcard__inst">' + (inst ? esc(inst) + '*' : '') + '</p></div></article>';
+    });
+    host.innerHTML = cards.join('');
+    setupPropRail();
+    observe(host);
+  }
+  function setupPropRail() {
+    const rail = document.getElementById('hm-props'), ctl = document.getElementById('hm-pctl');
+    const prev = document.getElementById('hm-pprev'), next = document.getElementById('hm-pnext');
     const update = () => {
-      ctl.hidden = rail.dataset.count === '1' || rail.scrollWidth <= rail.clientWidth + 2;
-      prev.disabled = rail.scrollLeft <= 2; next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+      ctl.hidden = rail.scrollWidth <= rail.clientWidth + 2;
+      prev.disabled = rail.scrollLeft <= 4; next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4;
     };
-    const step = () => { const c = rail.querySelector('.hm-cityc'); return c ? c.getBoundingClientRect().width + 16 : 300; };
+    const step = () => { const c = rail.querySelector('.pcard'); return c ? c.getBoundingClientRect().width + 20 : 300; };
     const move = (d) => rail.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' });
     if (!rail.dataset.ready) {
       rail.dataset.ready = '1';
@@ -62,39 +152,6 @@
       rail.addEventListener('keydown', (e) => { if (e.target === rail && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1); } });
     }
     update();
-  }
-
-  /* ---------- 04 Properties on offer (only homes with a listed offer) ---------- */
-  function propertyTags(p) {
-    const tags = [];
-    if (p.bills === true) tags.push('Bills included');
-    const uni = universityOf(p), walk = uni && p.walkingTimes ? p.walkingTimes[uni] : null;
-    if (typeof walk === 'number') tags.push(walk + ' min walk to ' + uni);
-    (p.types || []).forEach((t) => tags.push(t));
-    (p.features || []).forEach((f) => tags.push(f));
-    return [...new Set(tags)].slice(0, 3);
-  }
-  function renderProperties() {
-    const host = document.getElementById('hm-props');
-    const ranked = catalogue.filter((p) => p.name && p.url && offersOf(p).length).sort((a, b) => (offersOf(b).length - offersOf(a).length) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9))).slice(0, 3);
-    document.getElementById('offers').hidden = !ranked.length;      // never present non-offer homes as offers
-    host.dataset.count = String(ranked.length);
-    host.innerHTML = ranked.map((p, i) => {
-      const offers = offersOf(p), price = weekly(p), tags = propertyTags(p);
-      const inst = p.booking && p.booking.instalmentNote;
-      return '<article class="hm-offer hm-reveal" style="--i:' + i + '">' +
-        '<a class="hm-offer__media" ' + linkAttrs(p) + ' aria-label="View ' + esc(p.name) + '" tabindex="-1">' +
-        (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name + (p.local ? ' room example' : ' accommodation photo')) + '" loading="lazy" decoding="async">' : '') +
-        '<span class="hm-offer__badge">' + esc(offers[0]) + '</span>' +
-        '<span class="hm-offer__glass"><span><h3>' + esc(p.name) + '</h3><small>' + esc(p.address || cityOf(p)) + '</small></span><span class="hm-offer__arrow" aria-hidden="true">' + CHEV + '</span></span></a>' +
-        '<div class="hm-offer__body">' +
-        (tags.length ? '<ul class="hm-ticks">' + tags.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
-        '<div class="hm-offer__foot"><div class="hm-price">' +
-        (price == null ? '<b>Price on request</b>' : '<small>From</small><b>£' + price + ' <i>/week</i></b>') +
-        (inst ? '<em>' + esc(inst) + '*</em>' : '') + '</div>' +
-        '<a class="hm-btn hm-btn--red" ' + linkAttrs(p) + '>View property ' + CHEV + '</a></div></div></article>';
-    }).join('');
-    observe(host);
   }
 
   /* ---------- 05 Quick filters ---------- */
@@ -117,6 +174,7 @@
     const defs = pillDefs();
     host.innerHTML = defs.map((d) => '<button type="button" class="hm-pill" data-k="' + d.key + '" data-v="' + esc(d.value) + '" aria-pressed="false">' +
       '<span>' + esc(d.label) + '</span><span class="hm-pill__chip" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>').join('');
+    host.style.setProperty('--cols', String(defs.length <= 6 ? Math.max(defs.length, 1) : defs.length <= 8 ? 4 : 5));
     host.querySelectorAll('.hm-pill').forEach((btn) => btn.addEventListener('click', () => {
       const k = btn.dataset.k, v = btn.dataset.v;
       if (k === 'bills') state.bills = !state.bills;
@@ -147,24 +205,41 @@
     if (state.university) add('university', state.university);
   });
 
-  /* ---------- 06 / 09 Consultation intent + enquiry form ---------- */
+  /* ---------- 09 Enquiry form: the original Accom fields (name, mobile, email, city, month, contact time, source) ---------- */
   const form = document.getElementById('hm-enquiry');
   const done = document.getElementById('hm-done');
-  function setIntent(intent) {
-    form.elements.intent.value = intent;
-    document.getElementById('hm-submit').firstElementChild.textContent = 'Request a consultation';
-  }
+  function setIntent(intent) { form.elements.intent.value = intent; }
   document.querySelectorAll('[data-intent]').forEach((a) => a.addEventListener('click', () => {
     setIntent(a.dataset.intent);
-    setTimeout(() => form.elements.name.focus({ preventScroll: true }), reduce ? 0 : 500);
+    setTimeout(() => form.elements.firstName.focus({ preventScroll: true }), reduce ? 0 : 500);
   }));
-  const where = document.getElementById('hm-where');
-  where.innerHTML = [...new Set(catalogue.map(cityOf).concat(catalogue.map(universityOf).filter(Boolean)))].map((v) => '<option value="' + esc(v) + '"></option>').join('');
+
+  // Cities Accom lists on accombyemlen.com plus every city in this catalogue. Listing a city does not mean homes are available there today.
+  const FORM_CITIES = ['Birmingham', 'Cardiff', 'Coventry', 'Edinburgh', 'Glasgow', 'Kingston', 'Leeds', 'Leicester', 'London', 'Nottingham', 'Sheffield'];
+  const cityList = [...new Set(FORM_CITIES.concat(catalogue.map(cityOf)))].sort((a, b) => a.localeCompare(b));
+  document.getElementById('f-city').insertAdjacentHTML('beforeend', cityList.map((c) => '<option>' + esc(c) + '</option>').join(''));
+  document.getElementById('f-month').insertAdjacentHTML('beforeend', ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((m) => '<option>' + m + '</option>').join(''));
+
+  // International mobile number: a real <select> of calling codes (any country), with the flag and +code shown when closed.
+  const cc = document.getElementById('f-cc'), ccShow = cc.nextElementSibling;
+  const flag = (iso) => String.fromCodePoint(...[...iso].map((ch) => 0x1f1a5 + ch.charCodeAt(0)));
+  const countries = Array.isArray(window.ACCOM_COUNTRY_CODES) && window.ACCOM_COUNTRY_CODES.length ? window.ACCOM_COUNTRY_CODES : [{ iso: 'GB', name: 'United Kingdom', code: '44' }, { iso: 'IN', name: 'India', code: '91' }];
+  cc.innerHTML = countries.map((c) => '<option value="' + c.iso + '" data-code="' + c.code + '">' + flag(c.iso) + ' ' + esc(c.name) + ' (+' + c.code + ')</option>').join('');
+  const region = (String(navigator.language || '').split('-')[1] || '').toUpperCase();
+  cc.value = countries.some((c) => c.iso === region) ? region : (countries.some((c) => c.iso === 'IN') ? 'IN' : countries[0].iso);   // original form defaulted to India +91
+  const dial = () => cc.selectedOptions[0] ? '+' + cc.selectedOptions[0].dataset.code : '';
+  const syncCc = () => { ccShow.textContent = flag(cc.value) + ' ' + dial(); };
+  cc.addEventListener('change', syncCc); syncCc();
 
   const rules = {
-    name: (v) => (v.trim().length >= 2 ? '' : 'Enter your name.'),
+    firstName: (v) => (v.trim().length >= 1 ? '' : 'Enter your first name.'),
+    lastName: (v) => (v.trim().length >= 1 ? '' : 'Enter your last name.'),
+    phone: (v) => { const d = v.replace(/[\s().-]/g, ''); return /^\d{6,14}$/.test(d) ? '' : 'Enter your mobile number without the country code.'; },
     email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address.'),
-    phone: (v) => (!v.trim() || /^\+\d[\d\s().-]{6,18}$/.test(v.trim()) ? '' : 'Include your country code, for example +44 7700 900123.')
+    city: (v) => (v ? '' : 'Choose the city you are going to.'),
+    occupyingIn: (v) => (v ? '' : 'Choose the month you are moving in.'),
+    connectIn: (v) => (v ? '' : 'Choose when we can reach you.'),
+    source: (v) => (v ? '' : 'Tell us how you heard about us.')
   };
   function setErr(name, msg) {
     const el = form.elements[name], note = document.getElementById('e-' + name);
@@ -172,17 +247,29 @@
     note.textContent = msg; note.hidden = !msg;
     if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
   }
-  ['name', 'email', 'phone'].forEach((n) => form.elements[n].addEventListener('blur', () => setErr(n, rules[n](form.elements[n].value))));
+  Object.keys(rules).forEach((n) => { const ev = form.elements[n].tagName === 'SELECT' ? 'change' : 'blur'; form.elements[n].addEventListener(ev, () => setErr(n, rules[n](form.elements[n].value))); });
+
+  // Mapped to the enquiry system's conventional shape: `name` is first + last, `phone` is E.164, and every original field is kept.
+  function buildPayload() {
+    const v = (n) => String(form.elements[n].value || '').trim();
+    return {
+      intent: v('intent'), name: (v('firstName') + ' ' + v('lastName')).trim(), firstName: v('firstName'), lastName: v('lastName'),
+      email: v('email'), phone: dial() + v('phone').replace(/[\s().-]/g, '').replace(/^0+/, ''), phoneCountry: cc.value,
+      city: v('city'), occupyingIn: v('occupyingIn'), connectIn: v('connectIn'), source: v('source'),
+      consent: form.elements.consent.checked, promotions: form.elements.promotions.checked, page: location.pathname
+    };
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const errs = { name: rules.name(form.elements.name.value), email: rules.email(form.elements.email.value), phone: rules.phone(form.elements.phone.value), consent: form.elements.consent.checked ? '' : 'Please tick the box so we know we may contact you.' };
-    Object.entries(errs).forEach(([k, v]) => setErr(k, v));
+    const errs = Object.fromEntries(Object.keys(rules).map((n) => [n, rules[n](form.elements[n].value)]));
+    errs.consent = form.elements.consent.checked ? '' : 'Please tick the box so we know we may contact you.';
+    Object.entries(errs).forEach(([k, m]) => setErr(k, m));
     const first = Object.keys(errs).find((k) => errs[k]);
     const banner = document.getElementById('hm-form-error');
     banner.hidden = true;
     if (first) { form.elements[first].focus(); return; }
 
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = buildPayload();
     const endpoint = typeof window.AE_ENQUIRY_ENDPOINT === 'string' && /^https:\/\//.test(window.AE_ENQUIRY_ENDPOINT) ? window.AE_ENQUIRY_ENDPOINT : '';
     const btn = document.getElementById('hm-submit'), label = btn.firstElementChild;
     if (!endpoint) {
@@ -195,11 +282,11 @@
       const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit' });
       if (!res.ok) throw new Error('bad status');
       showDone('Thanks, we have your enquiry.', 'We will reply to ' + data.email + '. You can keep exploring homes in the meantime.');
-      form.reset();
+      form.reset(); cc.value = region && countries.some((c) => c.iso === region) ? region : 'IN'; syncCc();
     } catch {
       banner.textContent = 'Sorry, we could not send your enquiry. Please try again in a moment.'; banner.hidden = false;
     } finally {
-      btn.removeAttribute('aria-busy'); btn.disabled = false; label.textContent = 'Request a consultation';
+      btn.removeAttribute('aria-busy'); btn.disabled = false; label.textContent = 'Submit';
     }
   });
   function showDone(title, text) {
@@ -207,7 +294,7 @@
     document.getElementById('hm-done-text').textContent = text;
     form.hidden = true; done.hidden = false; done.focus();
   }
-  document.getElementById('hm-done-back').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.name.focus(); });
+  document.getElementById('hm-done-back').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.firstName.focus(); });
 
   /* ---------- Reveal on scroll (opacity + small rise; content is never gated behind it) ---------- */
   let io = null;
@@ -218,40 +305,96 @@
     scope.querySelectorAll('.hm-reveal').forEach((el) => { if (io) io.observe(el); else el.classList.add('is-in'); });
   }
 
-  /* ---------- 07 Illustration: lines draw in once when it scrolls into view (no scroll hijack) ---------- */
+  /* ---------- 07 How to book: progressive drawing, ported from Workspace one-person-2.js ----------
+     Every path carries pathLength=1 plus data-s/data-e (normalised start/end) and optional data-f (fill). One 1.4s
+     power1.inOut timeline drives the paths, the ground line and tip, the three steps, the stair links and the CTA.
+     Plays once when the section first scrolls into view; without script (or with reduced motion) everything is shown. */
   (() => {
-    const art = document.getElementById('hm-art');
-    if (!art) return;
-    let n = 0;
-    art.querySelectorAll('line,path,rect,circle').forEach((el) => { el.setAttribute('pathLength', '1'); el.style.setProperty('--n', Math.min(n++, 40)); });
-    if (reduce || !('IntersectionObserver' in window)) return;      // static, fully drawn fallback
-    art.classList.add('is-armed');
-    const o = new IntersectionObserver((en) => { if (en[0].isIntersecting) { art.classList.add('is-drawn'); o.disconnect(); } }, { threshold: 0.25 });
-    o.observe(art);
+    const sec = document.getElementById('how');
+    if (!sec) return;
+    const svg = sec.querySelector('.hs-scene'), steps = [...sec.querySelectorAll('.hs-step')], cta = sec.querySelector('.hs-cta');
+    const parts = [...svg.querySelectorAll('.hs-draw')].map((el) => ({ el, s: +el.dataset.s, e: +el.dataset.e, f: el.dataset.f || null, t: -1, fo: -1 }));
+    const floor = svg.querySelector('.hs-floor'), ground = svg.querySelector('.hs-ground'), tip = svg.querySelector('.hs-tip');
+    const glows = [...svg.querySelectorAll('.hs-glow')].map((el) => ({ el, at: (+el.getAttribute('cx') / 1800) * 0.86 + 0.08 }));
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const TH = [0.01, 0.13, 0.25], LK = [0.08, 0.2, 0.31], END = 0.95, VW = 1800, VH = 244;
+    let gt = -1, lastView = '';
+    const view = (g) => {                       // on phones show a window of the panorama that follows the drawing tip
+      const aspect = svg.clientWidth / (svg.clientHeight || 1);
+      const vb = aspect < 6.5 ? (() => { const w = VH * aspect; return ((VW - w) * g).toFixed(1) + ' 0 ' + w.toFixed(1) + ' ' + VH; })() : '0 0 ' + VW + ' ' + VH;
+      if (vb !== lastView) { lastView = vb; svg.setAttribute('viewBox', vb); }
+    };
+    function render(p) {
+      parts.forEach((o) => {
+        const t = clamp((p - o.s) / (o.e - o.s), 0, 1), tr = Math.round(t * 500) / 500;
+        if (tr !== o.t) { o.t = tr; o.el.style.strokeDashoffset = 1 - tr; o.el.style.opacity = tr > 0 ? 1 : 0; }
+        if (o.f) { const fo = Math.round(clamp((p - o.e) / 0.05, 0, 1) * 20) / 20; if (fo !== o.fo) { o.fo = fo; o.el.style.fill = fo > 0 ? o.f : 'none'; o.el.style.fillOpacity = fo; } }
+      });
+      const g = clamp(p / END, 0, 1);
+      if (g !== gt) {
+        gt = g; ground.style.strokeDasharray = 1; ground.style.strokeDashoffset = 1 - g;
+        tip.setAttribute('cx', (g * VW).toFixed(1)); floor.setAttribute('width', (g * VW).toFixed(1)); tip.style.opacity = g >= 1 ? 0 : 1; view(g);
+      }
+      glows.forEach((o) => { o.el.style.opacity = (clamp((p - o.at) / 0.06, 0, 1) * 0.9).toFixed(2); });
+      steps.forEach((s, i) => { s.classList.toggle('is-on', p >= TH[i]); s.classList.toggle('is-linked', p >= LK[i]); });
+      cta.classList.toggle('is-on', p >= LK[2]);
+      sec.classList.toggle('hs-done', p >= END);
+    }
+    const finish = () => {
+      parts.forEach((o) => { o.el.style.strokeDashoffset = 0; o.el.style.opacity = 1; if (o.f) { o.el.style.fill = o.f; o.el.style.fillOpacity = 1; } });
+      ground.style.strokeDasharray = 'none'; floor.setAttribute('width', String(VW)); tip.style.display = 'none';
+      glows.forEach((o) => { o.el.style.opacity = 0.9; }); steps.forEach((s) => s.classList.add('is-on', 'is-linked')); cta.classList.add('is-on'); sec.classList.add('hs-done'); view(0.5);
+    };
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('requestAnimationFrame' in window)) { finish(); addEventListener('resize', () => view(0.5), { passive: true }); return; }
+    sec.classList.add('hs-js'); render(0);
+    let armed = true;
+    const play = () => {
+      if (!armed) return; armed = false;
+      removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
+      const start = performance.now(), D = 1400;
+      const step = (now) => {
+        const k = clamp((now - start) / D, 0, 1), p = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);   // power1.inOut
+        render(p);
+        if (k < 1) requestAnimationFrame(step); else { render(1); tip.style.display = 'none'; }
+      };
+      requestAnimationFrame(step);
+    };
+    let raf = 0;
+    const check = () => { raf = 0; const r = sec.getBoundingClientRect(); if (armed && r.top < innerHeight * (innerWidth > 800 ? 0.72 : 0.82) && r.bottom > 0) play(); };
+    function schedule() { if (!raf) raf = requestAnimationFrame(check); }
+    addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule, { passive: true }); schedule();
+    setTimeout(() => { const r = sec.getBoundingClientRect(); if (armed && r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5) play(); }, 1200);
+    sec._hsSeek = (p) => { armed = false; render(p); };     // documented test hook: jump the timeline to a progress value (0..1)
   })();
 
-  /* ---------- 09 Catalogue facts (computed from the real catalogue) + verified testimonials (none supplied yet) ---------- */
-  function renderFacts() {
-    const prices = catalogue.map(weekly).filter((n) => n != null);
-    const types = new Set(catalogue.flatMap((p) => p.types || []).filter((t) => ['En suite', 'Studio'].includes(t)));
-    const facts = [[String(catalogue.length), catalogue.length === 1 ? 'Home listed' : 'Homes listed']];
-    if (prices.length) facts.push(['£' + Math.min(...prices), 'Lowest weekly price']);
-    if (types.size) facts.push([String(types.size), types.size === 1 ? 'Room type' : 'Room types']);
-    document.getElementById('hm-stats').innerHTML = catalogue.length ? facts.map((f) => '<div class="hm-stat"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>').join('') : '';
-  }
+  /* ---------- 08 Benefits: reveal adapted from Workspace one-person-approved-benefits.js (no pinning, content never gated) ---------- */
   (() => {
-    // Only entries explicitly marked verified are ever shown. Supply them via window.ACCOM_TESTIMONIALS.
-    const list = (Array.isArray(window.ACCOM_TESTIMONIALS) ? window.ACCOM_TESTIMONIALS : []).filter((t) => t && t.verified === true && t.quote && t.author);
-    const fig = document.getElementById('hm-quote');
-    if (!list.length) return;
-    let i = 0;
-    const draw = () => {
-      const t = list[i];
-      fig.innerHTML = '<div class="hm-quote__mark" aria-hidden="true">&ldquo;</div><blockquote aria-live="polite">' + esc(t.quote) + '</blockquote><figcaption><strong>' + esc(t.author) + '</strong><small>' + esc(t.context || 'Accom student') + '</small></figcaption>' +
-        (list.length > 1 ? '<div class="hm-quote__nav"><button type="button" data-d="-1" aria-label="Previous testimonial">&lsaquo;</button><button type="button" data-d="1" aria-label="Next testimonial">&rsaquo;</button></div>' : '');
-      fig.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { i = (i + Number(b.dataset.d) + list.length) % list.length; draw(); }));
+    const sec = document.getElementById('benefits');
+    if (!sec || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const prep = (el, x, y, duration, delay) => { if (!el) return null; el.style.opacity = '0'; el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; return { el, x, y, duration, delay }; };
+    const play = ({ el, x, y, duration, delay }) => {
+      const frames = Array.from({ length: 61 }, (_, i) => { const t = i / 60, q = (1 - t) ** 4; return { offset: t, opacity: 1 - q, transform: 'translate(' + x * q + 'px,' + y * q + 'px)' }; });
+      const a = el.animate(frames, { duration, delay, fill: 'both', easing: 'linear' });
+      a.onfinish = () => { el.style.removeProperty('opacity'); el.style.removeProperty('transform'); a.cancel(); };
     };
-    fig.hidden = false; draw();
+    const pending = [];
+    const register = (el, threshold, items) => pending.push({ el, threshold, items: items.filter(Boolean), played: false });
+    const lines = [...sec.querySelectorAll('.bn-heading-line')];
+    register(sec, 0.78, [...lines.map((el, i) => prep(el, 0, 30, 700, i * 120)), prep(sec.querySelector('.bn-sub'), 0, 20, 600, 570), prep(sec.querySelector('.bn-intro'), 0, 20, 600, 650), prep(sec.querySelector('.bn-head > .hm-cta'), 0, 20, 600, 720)]);
+    sec.querySelectorAll('.bn-row').forEach((row) => {
+      const gutter = Math.max(0, (document.documentElement.clientWidth - row.getBoundingClientRect().width) / 2 - 2), travel = Math.min(48, gutter);
+      const dx = row.dataset.side === 'right' ? travel : -travel;
+      register(row, 0.86, [prep(row.querySelector('.bn-row-photo'), -dx, 0, 750, 0), prep(row.querySelector('.bn-row-heading'), 0, 26, 600, 450), prep(row.querySelector('.bn-row-desc'), 0, 18, 600, 750), prep(row.querySelector('.bn-row-points'), 0, 18, 600, 830)]);
+    });
+    let raf = 0;
+    function check() {
+      raf = 0;
+      for (const p of pending) if (!p.played && p.el.getBoundingClientRect().top <= innerHeight * p.threshold) { p.played = true; p.items.forEach(play); }
+      if (pending.every((p) => p.played)) { removeEventListener('scroll', schedule); removeEventListener('resize', schedule); }
+    }
+    function schedule() { if (!raf) raf = requestAnimationFrame(check); }
+    addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule, { passive: true }); schedule();
   })();
 
   /* ---------- Merge published properties (same API and shape the archive uses) ---------- */
@@ -264,10 +407,28 @@
     if (p.currency && p.currency !== 'GBP') return null;
     return { id: 'cms-' + p.id, name: p.name, city: p.city || '', address: [p.address, p.city, p.postcode].filter(Boolean).join(', '), price: Number.isFinite(price) ? price : null, types: Array.isArray(p.room_types) ? p.room_types : [], bills: !!p.bills_included, features: Array.isArray(p.highlights) ? p.highlights : [], near: p.university || '', booking: { cashback: p.cashback && p.cashback.accom, propertyCashback: p.cashback && p.cashback.property, groupDiscount: p.cashback && p.cashback.group }, image: images[0], url: DASHBOARD + '/property/' + encodeURIComponent(p.slug), local: false };
   };
-  function renderAll() { renderCities(); renderProperties(); renderFilters(); renderFacts(); }
+  function renderAll() { renderCities(); renderProperties(); renderFilters(); }
 
-  renderAll();
-  observe(root);
+  /* Design preview (local only): http://localhost:4173/?design-preview=offers applies SAMPLE cashback / instalment values to genuine
+     catalogue properties so the offer rail can be evaluated with a full row. The sample file is git-ignored (public/assets/dev/), is never
+     referenced by the page, and the hostname check below means it can never run on a real domain. */
+  const boot = () => { renderAll(); observe(root); };
+  const previewHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (previewHost && /[?&]design-preview=offers(&|$)/.test(location.search)) {
+    const s = document.createElement('script');
+    s.src = 'assets/dev/home-preview-offers.js';
+    s.onload = () => {
+      const sample = window.ACCOM_PREVIEW_OFFERS || {};
+      catalogue.forEach((p) => { if (sample[p.id]) { p.booking = Object.assign({}, p.booking, sample[p.id]); p.preview = true; } });
+      const note = document.createElement('p');
+      note.className = 'hm-note'; note.id = 'hm-preview-note';
+      note.textContent = 'Design preview only: sample cashback and instalment values have been applied to genuine catalogue properties to evaluate the layout.';
+      const anchor = document.getElementById('hm-offer-note'); if (anchor) anchor.after(note);
+      boot();
+    };
+    s.onerror = boot;
+    document.head.appendChild(s);
+  } else boot();
   fetch(DASHBOARD + '/api/listing-catalogue', { credentials: 'omit', cache: 'no-store' })
     .then((r) => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
     .then((rows) => {

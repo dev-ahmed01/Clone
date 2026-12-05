@@ -29,6 +29,8 @@
 
 /* shorter hero: the next section is visible in the first desktop screen */
 .uk-hero{min-height:clamp(540px,72svh,820px);padding-top:calc(var(--hn) + 8px);padding-bottom:clamp(48px,7svh,84px);--hn:86px}
+/* desktop: the photograph itself fills the first screen, leaving only the card headline bands (and a small overlap) at the foot of the viewport */
+@media(min-width:1001px){.uk-hero{min-height:clamp(560px,calc(100svh - 64px),1020px);padding-bottom:clamp(64px,8svh,96px)}}
 .uk-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0}
 
 @media(max-width:900px){.hn__nav{gap:24px}}

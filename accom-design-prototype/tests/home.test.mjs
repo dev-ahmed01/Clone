@@ -60,9 +60,9 @@ test('enquiry form never fakes a successful send',async()=>{
  assert.match(js,/if \(!res\.ok\) throw/);
  assert.match(js,/Nothing has been sent yet/);
  assert.doesNotMatch(js,/localStorage/);
- for(const f of ['name','email','phone','where','movein','budget','message','consent']) assert.ok(html.includes('name="'+f+'"'),f);
- assert.match(html,/Request a consultation/);
- assert.doesNotMatch(html,/testimonial/i); // no unverified reviews
+ for(const f of ['firstName','lastName','phone','phoneCountry','email','city','occupyingIn','connectIn','source','consent','promotions']) assert.ok(html.includes('name="'+f+'"'),f);
+ for(const f of ['weeklyBudget','budget','message','roomType','university']) assert.ok(!html.slice(html.indexOf('id="hm-enquiry"')).includes('name="'+f+'"'),'removed field '+f);
+ assert.match(html,/<span>Submit<\/span>/);
 });
 
 test('homepage navigation is three plain text links over the hero, with the real logo',async()=>{
@@ -90,8 +90,192 @@ test('five Accom differentiators are a static grid with the real promises and no
  assert.doesNotMatch(sec,/dif__sym|dfx/);
  assert.match(sec,/work-right conditions/);
  assert.doesNotMatch(sec,/guarantee/i);
- const block=css.slice(css.indexOf('02 The Accom difference'),css.indexOf('03 Location'));
+ const block=css.slice(css.indexOf('02 The Accom difference'),css.indexOf('03 City discovery'));
  assert.match(block,/repeat\(5,minmax\(0,1fr\)\)/);
  assert.doesNotMatch(block,/scroll-snap|overflow-x|min-width:\s*[1-9]\d*px/); // no carousel, no fixed minimum widths
  await assert.rejects(access(new URL('../public/_proto-dif.html',import.meta.url)),'temporary prototype removed');
+});
+
+test('city discovery is a static photographic grid with real, existing routes and local licensed photos',async()=>{
+ const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ const sec=html.slice(html.indexOf('id="cities"'),html.indexOf('id="offers"'));
+ assert.match(sec,/Explore student accommodation across the/);
+ assert.match(sec,/From ensuite rooms to private studios/);
+ assert.doesNotMatch(sec,/scroll-snap|carousel/i);
+ const block=css.slice(css.indexOf('03 City discovery'),css.indexOf('04 Accommodation on offer'));
+ assert.match(block,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+ assert.match(block,/\.cty__card--wide\{grid-column:span 2\}/);
+ assert.doesNotMatch(block,/scroll-snap|overflow-x/);
+ for(const c of ['coventry','nottingham','birmingham','leeds','glasgow']) await access(new URL('../public/assets/city-'+c+'.webp',import.meta.url));
+ assert.doesNotMatch(js,/upload\.wikimedia|images\.unsplash/); // city photos are stored locally, not hot-linked
+ assert.match(js,/listing-archive\.html\?city=/);               // cities with published homes open the archive pre-filtered
+ assert.match(js,/accombyemlen\.com/);                           // other destinations use the real city pages
+ assert.match(js,/Which city are you going to\?/);
+ assert.match(js,/rel="noopener noreferrer"/);
+});
+
+test('property cards are built from the catalogue and only show genuine offers and instalment notes',async()=>{
+ const js=await read('assets/accom-home.js');
+ const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
+ assert.match(fn,/offersOf\(p\)\.length/);                       // only properties with a listed offer
+ assert.match(fn,/instalmentNote/);                                // instalment text comes from data, never inferred
+ assert.doesNotMatch(fn,/in [0-9] instalments|3 instalments|4 instalments/i);
+ for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','Starting from']) assert.ok(fn.includes(field),field);
+ assert.doesNotMatch(fn,/rating|heart|favourite|compare/i);
+});
+
+test('quick filters port the Workspace glass pill, panel and one-shot shine',async()=>{
+ const css=await read('assets/accom-home.css'),html=await read('index.html');
+ const b=css.slice(css.indexOf('05 Quick filters'),css.indexOf('06 Consultation'));
+ assert.match(b,/linear-gradient\(121deg,#e91e25,#ed2024 58%,#e72b30\)/);
+ assert.match(b,/border-radius:30px/);
+ assert.match(b,/linear-gradient\(155deg,rgba\(255,255,255,\.27\),rgba\(72,0,0,\.16\) 55%,rgba\(255,255,255,\.12\)\)/);
+ assert.match(b,/blur\(26px\) saturate\(1\.25\)/);                                  // final effective Workspace backdrop
+ assert.match(b,/top:-45%;left:-65%;width:52%;height:190%;transform:skewX\(-20deg\)/);
+ assert.match(b,/@keyframes accom-filter-shine\{0%\{left:-65%;opacity:0\}18%\{opacity:1\}80%\{opacity:\.8\}100%\{left:120%;opacity:0\}\}/);
+ assert.match(b,/\.hm-pill:hover::after,\.hm-pill:focus-visible::after\{animation:accom-filter-shine \.85s ease-out 1\}/); // once, hover and keyboard focus
+ assert.doesNotMatch(b,/infinite/);
+ assert.match(b,/width:30px;height:30px;border-radius:8px;background:#fff/);
+ assert.match(b,/aria-pressed=true/);
+ assert.match(html,/Explore matching homes/);
+});
+
+test('consultation ticket reproduces the Workspace two-layer construction with Accom copy',async()=>{
+ const css=await read('assets/accom-home.css'),html=await read('index.html');
+ const b=css.slice(css.indexOf('06 Consultation'),css.indexOf('07 How to book'));
+ assert.match(b,/minmax\(0,1fr\) minmax\(0,\.95fr\);gap:44px/);
+ assert.match(b,/aspect-ratio:510\/280/);
+ assert.match(b,/rotate\(4deg\) translate\(8px,8px\)/);
+ assert.match(b,/rotate\(-1\.6deg\)/);
+ assert.match(b,/linear-gradient\(150deg,#ffd04d,#ffb900 55%,#f5a800\)/);
+ assert.match(b,/--stub:70px/);
+ assert.match(b,/accom-consult-sheen 6s ease-in-out 1\.8s infinite/);
+ assert.match(b,/@keyframes accom-consult-sheen\{0%,56%\{left:-55%;opacity:0\}62%\{opacity:1\}82%,100%\{left:130%;opacity:0\}\}/);
+ assert.match(b,/dashed/);
+ const sec=html.slice(html.indexOf('id="consult"'),html.indexOf('id="how"'));
+ for(const t of ['ACCOMMODATION CONSULTATION','Talk to us before','Room options','Weekly budget','Move-in plans','Your next home.','Made easy.','Start with a conversation.']) assert.ok(sec.includes(t),t);
+ assert.match(sec,/data-intent="consultation"/);
+ assert.doesNotMatch(sec,/30% ?OFF|tel:|wa\.me|whatsapp/i);                          // no Workspace offer, phone or WhatsApp
+});
+
+test('how-to-book illustration uses the Workspace timing architecture, with every path individually timed',async()=>{
+ const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ const sec=html.slice(html.indexOf('id="how"'),html.indexOf('id="benefits"'));
+ const paths=[...sec.matchAll(/<path class="hs-draw[^"]*"[^>]*>/g)].map(m=>m[0]);
+ assert.ok(paths.length>=150,'detailed scene: '+paths.length);
+ const starts=new Set();
+ for(const p of paths){
+  assert.match(p,/pathLength="1"/);
+  const s=+p.match(/data-s="([\d.]+)"/)[1],e=+p.match(/data-e="([\d.]+)"/)[1];
+  assert.ok(s>=0&&e>s&&e<=0.95,'timing '+p.slice(0,60));starts.add(s);
+ }
+ assert.ok(starts.size>=80,'timings are not identical: '+starts.size);
+ assert.ok(paths.filter(p=>/data-f="/.test(p)).length>=15);                           // selective fills
+ assert.match(sec,/class="hs-ground"/);assert.match(sec,/class="hs-tip"/);assert.match(sec,/viewBox="0 0 1800 244"/);
+ assert.match(css,/\.hs-draw\{[^}]*stroke-width:2\.6/);assert.match(css,/\.hs-fine\{stroke-width:1\.5\}/);assert.match(css,/\.hs-ground\{[^}]*stroke-width:3\.4/);
+ assert.match(css,/mask-image:linear-gradient\(180deg,transparent 0%,#000 30%\)/);assert.match(css,/-webkit-mask-image/);
+ assert.match(js,/TH = \[0\.01, 0\.13, 0\.25\]/);assert.match(js,/END = 0\.95/);assert.match(js,/D = 1400/);
+ assert.match(js,/strokeDashoffset = 1 - tr/);assert.match(js,/\(p - o\.e\) \/ 0\.05/);   // fill reveals over .05 after the stroke
+ assert.doesNotMatch(js,/gsap|ScrollTrigger/);                                          // no new dependency
+ assert.doesNotMatch(js,/setInterval/);                                                 // one playback, no loop
+ assert.match(css,/--rise:30px/);assert.match(css,/margin-top:calc\(var\(--rise\)\*2\)/);
+ assert.doesNotMatch(css,/\.hs-step:nth-child\(3\) \.hs-step-num\{background:var\(--hm-ink\)\}/); // third badge is red
+ for(const t of ['Tell us your requirements','Find the right accommodation','Book and prepare to move','HOW TO GET STARTED','Talk with us']) assert.ok(sec.includes(t),t);
+ assert.doesNotMatch(sec,/collect.{0,30}payment/i);
+});
+
+test('benefits are exactly the four original Accom benefits in alternating editorial rows with no card shells',async()=>{
+ const html=await read('index.html'),css=await read('assets/accom-home.css');
+ const sec=html.slice(html.indexOf('id="benefits"'),html.indexOf('id="enquiry"'));
+ const rows=[...sec.matchAll(/<article class="bn-row"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
+ assert.equal(rows.length,4);
+ assert.deepEqual(rows.map(r=>r.match(/data-side="(\w+)"/)[1]),['left','right','left','right']);
+ for(const r of rows) assert.equal((r.match(/<li>/g)||[]).length,4);
+ const imgs=rows.map(r=>r.match(/<img src="([^"]+)"/)[1]);assert.equal(new Set(imgs).size,4);
+ for(const h of ['Guidance by a dedicated consultant, not by a sales agent','Book here, meet us there','Earn cashback &amp; offers','Work opportunities for international students']) assert.ok(sec.includes(h),h);
+ assert.doesNotMatch(sec,/Make informed decisions|Illustrative image/);
+ assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
+ assert.match(sec,/right to work in the UK/);assert.match(sec,/availability depends on your university/);
+ const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
+ assert.match(b,/gap:clamp\(24px,3\.2vw,44px\)/);assert.match(b,/gap:clamp\(40px,4\.4vw,56px\)/);assert.match(b,/aspect-ratio:3\/2/);assert.match(css,/\.bn-row-photo\{aspect-ratio:4\/3\}/);assert.match(b,/border-radius:22px/);
+ assert.doesNotMatch(b,/\.bn-row\{[^}]*(box-shadow|border:|background)/);                // continuous white canvas, no shells
+ assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
+ for(const f of ['benefit-consultant','benefit-ambassadors','benefit-cashback','benefit-careers']) assert.ok(sec.includes(f+'.webp'),f);
+ assert.match(sec,/Consult an expert/);
+});
+
+test('why us: original punchline, three statistics, founder note and anonymous student voices beside a simple eight-field form',async()=>{
+ const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ const sec=html.slice(html.indexOf('id="enquiry"'),html.indexOf('</main>'));
+ assert.match(sec,/More than just<\/span> an accommodation booking platform!/);
+ for(const s of ['4.9','Rated on Google','4200+','Rooms listed','100+','Students supported']) assert.ok(sec.includes('>'+s+'<'),s);
+ assert.match(sec,/every 3rd student I spoke to was facing the same issues/);assert.match(sec,/M\. Amaan Mirza/);assert.match(sec,/Founder, Emlen Group/);assert.match(sec,/founder-amaan-mirza\.webp/);
+ assert.equal((sec.match(/<li><q>/g)||[]).length,4);assert.match(sec,/Anonymous student feedback/);
+ assert.doesNotMatch(sec,/★|rating-stars|<cite/);                                       // no invented names or star ratings
+ const fields=[...sec.matchAll(/<(?:input|select)[^>]*name="(\w+)"/g)].map(m=>m[1]).filter(n=>!['intent','consent','promotions'].includes(n));
+ assert.deepEqual(fields,['firstName','lastName','phoneCountry','phone','email','city','occupyingIn','connectIn','source']);
+ for(const m of ['January','December']) assert.ok(js.includes(m));
+ for(const o of ['Morning (10am-12pm)','Afternoon (12pm-3pm)','Evening (3pm-6pm)','Night (6pm-9pm)','Google Search','Facebook/Instagram Ads','Agent','Referral']) assert.ok(sec.includes(o),o);
+ for(const id of ['f-first','f-last','f-phone','f-email','f-city','f-month','f-connect','f-source']) assert.match(sec,new RegExp('<label for="'+id+'">'));
+ assert.match(sec,/aria-label="Country calling code"/);
+ assert.doesNotMatch(sec,/checked/);                                                    // consent never preselected
+ assert.match(sec,/name="consent" required/);assert.match(sec,/name="promotions"><span>[^<]*\(Optional\)|name="promotions"><span>[\s\S]*?Optional/);
+ assert.match(js,/name: \(v\('firstName'\) \+ ' ' \+ v\('lastName'\)\)\.trim\(\)/);   // backend `name` stays first + last
+ assert.match(js,/phone: dial\(\) \+/);assert.match(js,/AE_ENQUIRY_ENDPOINT/);assert.match(js,/Nothing has been sent yet/);
+ assert.doesNotMatch(js,/localStorage|sessionStorage/);
+ assert.match(css,/\.hm-stat\{[^}]*linear-gradient\(180deg,#ed2024 0%,#c4141d 100%\)/);
+ assert.match(css,/\.hm-why\{[^}]*grid-template-columns:minmax\(0,1\.16fr\) minmax\(0,\.9fr\)/);
+ assert.match(css,/\.hm-fld :is\(input:not\(\[type=checkbox\]\),select\)\{[^}]*height:46px;padding:0 14px;[^}]*border-radius:10px/);
+ assert.match(css,/\.hm-submit\{display:inline-flex;[^}]*background:#ed2024/);
+ const codes=await read('assets/country-codes.js');assert.ok((codes.match(/\|/g)||[]).length>300);assert.match(codes,/GB\|United Kingdom\|44/);assert.match(codes,/IN\|India\|91/);
+});
+
+test('hero fills the first desktop screen, leaving only the card headline bands and a small overlap',async()=>{
+ const top=await read('assets/accom-home-top.css'),css=await read('assets/accom-home.css');
+ assert.match(top,/@media\(min-width:1001px\)\{\.uk-hero\{min-height:clamp\(560px,calc\(100svh - 64px\),1020px\)/);
+ assert.match(css,/\.hm-sec\.hm-dif\{position:relative;z-index:3;margin-top:-22px/);        // 22px overlap, normal flow
+ assert.doesNotMatch(css.match(/\.hm-sec\.hm-dif\{[^}]*\}/)[0],/position:absolute|transform|translate/);   // overlap by negative margin only
+});
+
+test('city tiles show only the destination and share one right-facing chevron component',async()=>{
+ const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
+ const fn=js.slice(js.indexOf('function renderCities'),js.indexOf('function setupRail')>0?js.indexOf('function setupRail'):js.indexOf('04 Properties'));
+ assert.match(js,/const cityArrow = \(\) =>/);
+ assert.equal((fn.match(/cityArrow\(\)/g)||[]).length,2);                                    // city tiles + the "See all covered cities" tile
+ assert.doesNotMatch(js,/M7 17 17 7/);                                                       // no diagonal north-east arrow anywhere
+ assert.doesNotMatch(fn,/<small>|£|weekly\(|' student home/);                                  // no prices or counts on city tiles
+ assert.doesNotMatch(css,/\.cty__txt small/);
+});
+
+test('offers rail has no statistic filler, aligned price rows and an isolated local-only design preview',async()=>{
+ const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),html=await read('index.html'),ignore=await readFile(new URL('../.gitignore',import.meta.url),'utf8');
+ assert.doesNotMatch(js,/pcard--all/);assert.doesNotMatch(css,/pcard--all/);
+ const head=html.slice(html.indexOf('id="offers"'),html.indexOf('id="hm-props"'));
+ assert.match(head,/View all homes/);assert.match(head,/id="hm-pprev"/);assert.match(head,/id="hm-pnext"/);
+ assert.match(css,/\.pcard__foot\{margin-top:auto/);assert.match(css,/\.pcard__img\{[^}]*aspect-ratio:4\/3/);
+ // preview mode: only on a local hostname AND an explicit query, loaded from a git-ignored file that index.html never references
+ assert.match(js,/\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(location\.hostname\)/);
+ assert.match(js,/design-preview=offers/);
+ assert.doesNotMatch(html,/home-preview|design-preview|ACCOM_PREVIEW/);
+ assert.match(ignore,/public\/assets\/dev\//);
+});
+
+test('quick filters use the real Workspace concentric rings, no underline, and a compact single-row grid for six filters',async()=>{
+ const css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
+ const b=css.slice(css.indexOf('05 Quick filters'),css.indexOf('06 Consultation'));
+ assert.match(b,/\.hm-find::before\{[^}]*right:-160px;bottom:-340px;width:550px;height:500px;border-radius:50%;border:1px solid rgba\(255,255,255,\.16\);box-shadow:0 0 0 50px rgba\(255,255,255,\.024\),0 0 0 120px rgba\(255,255,255,\.02\)/);
+ assert.doesNotMatch(b,/text-decoration/);
+ assert.match(b,/repeat\(var\(--cols,5\),minmax\(0,239px\)\)/);
+ assert.match(js,/defs\.length <= 6 \? Math\.max\(defs\.length, 1\)/);
+});
+
+test('booking section is compact, lighter and gradient-carded with a mask-faded, quarter-opacity illustration',async()=>{
+ const css=await read('assets/accom-home.css');
+ const b=css.slice(css.indexOf('07 How to book'),css.indexOf('08 Benefits'));
+ assert.match(b,/--rise:30px/);
+ assert.match(b,/\.hs-card\{[^}]*min-height:150px[^}]*linear-gradient\(180deg,#fde7e7 0%,#fff7f7 35%,#fff 85%\)/);
+ assert.match(b,/\.hs-step:nth-child\(2\) \.hs-card\{background:linear-gradient\(180deg,#fff0bd 0%,#fffaed 35%,#fff 85%\)\}/);
+ assert.match(b,/\.hs-stage\{[^}]*opacity:\.25[^}]*-webkit-mask-image:linear-gradient\(180deg,transparent 0%,#000 30%\)[^}]*mask-image:linear-gradient\(180deg,transparent 0%,#000 30%\)/);
+ assert.doesNotMatch(b,/\.hs-step:nth-child\(3\) \.hs-step-num/);                         // badge 3 has no override: red like badge 1 (yellow only for 2)
+ assert.doesNotMatch(b,/\.hs-card\{[^}]*opacity/);                                          // only the illustration is faded
 });
