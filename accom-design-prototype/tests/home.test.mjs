@@ -178,7 +178,7 @@ test('how-to-book illustration uses the Workspace timing architecture, with ever
  assert.match(js,/TH = \[0\.01, 0\.13, 0\.25\]/);assert.match(js,/END = 0\.95/);assert.match(js,/D = 1400/);
  assert.match(js,/strokeDashoffset = 1 - tr/);assert.match(js,/\(p - o\.e\) \/ 0\.05/);   // fill reveals over .05 after the stroke
  assert.doesNotMatch(js,/gsap|ScrollTrigger/);                                          // no new dependency
- assert.doesNotMatch(js,/setInterval/);                                                 // one playback, no loop
+ assert.doesNotMatch(js.slice(js.indexOf('/* ---------- 07 How to book'),js.indexOf('/* ---------- 08 Benefits')),/setInterval/); // one playback for the illustration, independent review timer allowed
  assert.match(css,/--rise:30px/);assert.match(css,/margin-top:calc\(var\(--rise\)\*2\)/);
  assert.doesNotMatch(css,/\.hs-step:nth-child\(3\) \.hs-step-num\{background:var\(--hm-ink\)\}/); // third badge is red
  for(const t of ['Tell us your requirements','Find the right accommodation','Book and prepare to move','HOW TO GET STARTED','Talk with us']) assert.ok(sec.includes(t),t);
