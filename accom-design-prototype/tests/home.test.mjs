@@ -358,3 +358,17 @@ test('enquiry form is minimal with accessible labels, unified phone control and 
  assert.match(css,/\.hm-form--simple \.hm-phone\{[^}]*border:1px solid/);
  assert.match(css,/\.hm-form--simple \.hm-err\[hidden\]/);
 });
+
+test('homepage uses shared section spacing and heading tokens without legacy section overrides',async()=>{
+ const css=await read('assets/accom-home.css');
+ assert.match(css,/--hm-section-space:45px;--hm-section-title:36px;--hm-title-gap:32px/);
+ assert.match(css,/\.hm-sec\{padding:var\(--hm-section-space\) 0/);
+ assert.match(css,/\.hm h2\{margin:0;font:700 var\(--hm-section-title\)/);
+ assert.match(css,/\.hm-head\{margin-bottom:var\(--hm-title-gap\)/);
+ assert.match(css,/#enquiry\{background:#fff;padding-block:var\(--hm-section-space\)/);
+ assert.match(css,/\.hm-voices\.hm-sec\{[^}]*padding:var\(--hm-section-space\) 0/);
+ assert.match(css,/\.hm \.hm-why__left h2\{[^}]*font-size:var\(--hm-section-title\)/);
+ assert.match(css,/\.hm \.hm-voices__head h2\{font-size:var\(--hm-section-title\)/);
+ assert.match(css,/#offers \.pcard__glass\{right:auto;width:fit-content/);
+ assert.match(css,/#offers \.pcard__price\{display:flex;flex-direction:column/);
+});
