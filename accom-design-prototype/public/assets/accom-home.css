@@ -512,3 +512,35 @@ main{padding-bottom:0}
 @media(max-width:1000px){.hm-why{grid-template-columns:minmax(0,1fr)}.hm-why__right{padding:0 16px 16px}.hm-shell{height:auto}}
 @media(max-width:600px){#enquiry{padding-block:26px 16px}.hm-why__left{padding:19px 16px}.hm-stat{width:calc(100% + 32px);margin-inline:-16px;padding:12px 16px;gap:6px}.hm-stat li{padding:8px 6px}.hm-stat b{font-size:21px}.hm-stat span{font-size:10px}.hm-shell{padding:17px}.hm-form{grid-template-columns:minmax(0,1fr)}.hm-voices.hm-sec{padding:16px 0 30px}.hm .hm-voices__head h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.hm-voices.is-moving .hm-voices__track{animation:none}.hm-voices.is-moving .hm-voices__viewport{overflow-x:auto}.hm-voices__track ul[aria-hidden=true]{display:none}}
+
+/* Minimal enquiry form: calm single-layer controls, no repeated visible labels. */
+#enquiry .hm-shell{justify-content:center;padding:clamp(22px,2.8vw,36px);border:1px solid #e9e6e3;border-radius:14px;background:#fff;box-shadow:0 3px 16px rgba(16,29,51,.055)}
+#enquiry .hm-shell__head{margin:0 0 20px}
+#enquiry .hm-shell__title{font-size:23px;font-weight:600;letter-spacing:-.025em}
+.hm-form--simple{gap:14px 12px;align-items:start}
+.hm-form--simple .hm-fld{position:relative}
+.hm-form--simple .hm-fld>.hm-form-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+#enquiry .hm-form--simple .hm-fld :is(input:not([type=checkbox]),select){height:46px;padding:0 12px;border:1px solid #dedbd8;border-radius:8px;background-color:#fff;font:400 13px/1.4 var(--hm-body);box-shadow:none}
+#enquiry .hm-form--simple .hm-fld input::placeholder{color:#596273;opacity:1}
+#enquiry .hm-form--simple .hm-form-select{padding-right:30px;background-position:right 9px center;background-size:15px;text-overflow:ellipsis}
+#enquiry .hm-form--simple .hm-form-select:invalid{color:#596273}
+#enquiry .hm-form--simple .hm-fld :is(input,select):focus-visible{outline:2px solid rgba(237,32,36,.65);outline-offset:2px;border-color:var(--hm-red);box-shadow:none}
+#enquiry .hm-form--simple .hm-fld :is(input,select)[aria-invalid=true]{border-color:var(--hm-action)}
+#enquiry .hm-form--simple .hm-phone{display:flex;align-items:center;min-width:0;height:46px;border:1px solid #dedbd8;border-radius:8px;background:#fff}
+#enquiry .hm-form--simple .hm-phone:focus-within{outline:2px solid rgba(237,32,36,.65);outline-offset:2px;border-color:var(--hm-red)}
+#enquiry .hm-form--simple .hm-phone:has(input[aria-invalid=true]){border-color:var(--hm-action)}
+#enquiry .hm-form--simple .hm-cc{width:79px;height:30px;flex:none;border-right:1px solid #e9e6e3}
+#enquiry .hm-form--simple .hm-cc select{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;border-radius:4px;opacity:0;cursor:pointer}
+#enquiry .hm-form--simple .hm-cc__show{height:30px;padding:0 17px 0 8px;font:400 12px/1 var(--hm-body);color:var(--hm-ink)}
+#enquiry .hm-form--simple .hm-cc::after{content:"";position:absolute;right:7px;top:11px;width:5px;height:5px;border-right:1.5px solid #596273;border-bottom:1.5px solid #596273;transform:rotate(45deg);pointer-events:none}
+#enquiry .hm-form--simple .hm-cc:focus-within{background:#fff3f3;border-radius:4px}
+#enquiry .hm-form--simple .hm-phone input{flex:1;min-width:0;width:0;height:44px;border:0;margin:0;padding:0 9px;border-radius:0 8px 8px 0;background:transparent;outline:0}
+#enquiry .hm-form--simple .hm-phone input:focus-visible{outline:0}
+.hm-form--simple .hm-consents{gap:9px;margin-top:3px}
+.hm-form--simple .hm-consent{font-size:12px;line-height:1.5;gap:9px;color:var(--hm-muted)}
+.hm-form--simple .hm-consent input{width:16px;height:16px;margin-top:2px}
+.hm-form--simple .hm-err{font-size:11px;margin:5px 1px 0}
+.hm-form--simple .hm-err[hidden],.hm-form--simple .hm-form__error[hidden]{display:none}
+#enquiry .hm-form--simple .hm-submit{width:auto;min-width:120px;height:43px;min-height:43px;margin-top:3px;padding:0 24px;border-radius:8px;box-shadow:none}
+@media(max-width:600px){#enquiry .hm-shell{padding:20px 16px}#enquiry .hm-shell__head{margin-bottom:16px}#enquiry .hm-shell__title{font-size:21px}.hm-form--simple{gap:11px}.hm-form--simple .hm-consent{font-size:12px}}
+@media(max-width:360px){#enquiry .hm-form--simple .hm-submit{width:100%}}
