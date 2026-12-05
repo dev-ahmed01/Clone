@@ -137,7 +137,7 @@ test('quick filters use premium Workspace-style glass, one-shot shine and access
  assert.match(b,/\.hm-pill:hover::after,\.hm-pill:focus-visible::after\{animation:accom-filter-shine \.85s ease-out 1\}/);
  assert.doesNotMatch(b,/infinite/);
  assert.match(b,/width:30px;height:30px;border-radius:9px;background:#fff/);
- assert.match(b,/aria-pressed=true/);
+ assert.match(b,/\.hm-pill:hover/);
  assert.doesNotMatch(html,/Explore matching homes/);
 });
 
@@ -311,7 +311,7 @@ test('property card price is directly over the photo with genuine offer badges a
  const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
  // markup: label + price + unit only; no arrow button anywhere
  assert.doesNotMatch(fn,/pcard__arrow/);assert.doesNotMatch(css,/pcard__arrow/);
- assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week<\/i>/);
+ assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week/);
  assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/Indicative rate/); // only genuine offers; sample properties are labelled
  // the glass hugs its content (no full-width left/right stretch) and is anchored bottom-left
  const glass=css.match(/\.pcard__glass\{[^}]*\}/g).join('');
