@@ -115,7 +115,7 @@
       return '<article class="pcard hm-reveal" style="--i:' + (i % 4) + '">' +
         '<a class="pcard__link" ' + linkAttrs(p) + '>' +
         '<div class="pcard__img">' +
-        (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name + (p.local ? ' room example' : ' accommodation photo')) + '" loading="lazy" decoding="async">' : '') +
+        (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : (p.isDemo ? '<span class="pcard__offer pcard__offer--neutral">Sample listing</span>' : '')) +
         '<div class="pcard__glass"><div class="pcard__price">' +
         (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>' + (p.isDemo ? 'Sample rent' : 'Starting from') + '</small><b>£' + esc(price) + '<i>/week</i></b>') +
@@ -125,6 +125,21 @@
         '</a></article>';
     });
     host.innerHTML = cards.join('');
+    // A remote image may be removed or refuse embedding. Never substitute an unrelated room.
+    host.querySelectorAll('.pcard__img img').forEach((img) => {
+      const unavailable = () => {
+        const frame = img.closest('.pcard__img');
+        if (!frame || frame.classList.contains('pcard__img--unavailable')) return;
+        frame.classList.add('pcard__img--unavailable');
+        img.hidden = true;
+        const label = document.createElement('span');
+        label.className = 'pcard__photo-unavailable';
+        label.textContent = 'Photo unavailable';
+        frame.appendChild(label);
+      };
+      img.addEventListener('error', unavailable, { once: true });
+      if (img.complete && !img.naturalWidth) unavailable();
+    });
     setupPropRail();
     observe(host);
   }

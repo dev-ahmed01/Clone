@@ -325,3 +325,14 @@ test('property card price is a compact content-width liquid-glass chip with no a
  assert.match(css,/@supports not \(\(-webkit-backdrop-filter:blur\(1px\)\) or \(backdrop-filter:blur\(1px\)\)\)/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.pcard__img img,\.pcard__glass::after/);
 });
+
+test('five formerly duplicated room images use distinct property-specific source references',async()=>{
+ const home=await homeCatalogue();
+ const ids=['melrose','arbury','bright','tribu','rex'];
+ const rows=ids.map(id=>home.find(p=>p.id===id));
+ assert.ok(rows.every(p=>p && p.isDemo && /^https:\/\//.test(p.image) && /^https:\/\//.test(p.photoSource) && p.photoCredit && p.photoAlt));
+ assert.equal(new Set(rows.map(p=>p.image)).size,ids.length);
+ const js=await read('assets/accom-home.js');
+ assert.match(js,/data-photo-source/);assert.match(js,/Photo unavailable/);
+ assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
+});
