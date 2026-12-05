@@ -130,7 +130,7 @@ jobs:
               assert.ok(report.cards.every(c=>c.glass<c.image*.9&&c.direction==='column'&&!c.arrow&&c.link&&!c.button&&c.background==='rgba(0, 0, 0, 0)'&&c.border==='0px'),'Price text must render without a pill or arrow');
               assert.equal(new Set(report.headings.map(h=>h.size)).size,1,'all visible section headings share one size');
               assert.ok(report.headings.every(h=>h.family.includes('Bricolage Grotesque')));
-              const space=width>700?'45px':'28px';
+              const space='40px';
               assert.ok(report.sections.every(s=>s.bottom===space&& (s.id==='difference'||s.top===space)),'consistent section rhythm');
               assert.equal(report.overflow,false,'no page-wide horizontal overflow');
               const rhythm=await page.evaluate(()=>{
@@ -142,7 +142,9 @@ jobs:
               assert.ok(['flex-start','flow-start','start'].includes(rhythm.formAlign),'form aligns to the top');
               assert.ok(rhythm.gaps.length>=4);
               assert.ok(rhythm.gaps.every(g=>Math.abs(g.px-Number.parseInt(space)*2)<=2),'actual wrapper gaps share the same rhythm');
-              assert.equal(await page.locator('#hm-rate-note').count(),0);
+              assert.equal(await page.locator('#hm-rate-note,#hm-credits-text').count(),0);
+              assert.equal(await page.locator('#enquiry .hm-why__right').evaluate(e=>getComputedStyle(e).position),width===1440?'sticky':'static');
+              assert.equal(await page.locator('#offers .pcard__offer').first().evaluate(e=>getComputedStyle(e).backdropFilter),'blur(22px) saturate(1.55)');
               // Exercise empty submission only: no real enquiry is sent.
               const reviews=page.locator('#enquiry #reviews');
               assert.equal(await reviews.count(),1);

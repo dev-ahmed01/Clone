@@ -98,8 +98,6 @@
     cards.push('<div class="cty__more hm-reveal" style="--i:1"><h3>Which city are you going to?</h3><ul>' + rest.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' +
       '<a class="cty__glass cty__glass--cta" href="' + ORIGINAL + '/city" target="_blank" rel="noopener noreferrer" aria-label="See all covered cities (opens accombyemlen.com in a new tab)"><span class="cty__txt"><b>See all covered cities</b></span>' + cityArrow() + '</a></div>');
     host.innerHTML = cards.join('');
-    const credits = names.filter((n) => CITY_GUIDE[n]).map((n) => n + ': ' + CITY_GUIDE[n].credit).join(' · ');
-    document.getElementById('hm-credits-text').textContent = credits + '. Photographs via Wikimedia Commons.';
     observe(host);
   }
 
@@ -118,7 +116,7 @@
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : '') +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>' + (p.isDemo ? 'Indicative rate' : 'Starting from') + '</small><b>£' + esc(price) + '<i>/week</i></b>') +
+        (price == null ? '<b class="pcard__request">Price on request</b>' : (p.isDemo ? '' : '<small>Starting from</small>') + '<b>' + (p.isDemo ? '<i class="pcard__estimate" aria-label="Estimated, unconfirmed price">Est. </i>' : '') + '£' + esc(price) + '<i>/week</i></b>') +
         '</div></div></div>' +
         '<h3 class="pcard__name">' + esc(p.name) + '</h3>' +
         '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p>' +

@@ -313,7 +313,7 @@ test('property card price is directly over the photo with genuine offer badges a
  // markup: label + price + unit only; no arrow button anywhere
  assert.doesNotMatch(fn,/pcard__arrow/);assert.doesNotMatch(css,/pcard__arrow/);
  assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week/);
- assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/Indicative rate/); // only genuine offers; sample properties are labelled
+ assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/Estimated, unconfirmed price/); // only genuine offers; sample properties are labelled
  // the glass hugs its content (no full-width left/right stretch) and is anchored bottom-left
  const glass=css.match(/\.pcard__glass\{[^}]*\}/g).join('');
  assert.match(glass,/width:fit-content/);assert.match(glass,/left:12px/);assert.match(glass,/bottom:12px/);
@@ -321,7 +321,7 @@ test('property card price is directly over the photo with genuine offer badges a
  // typography hierarchy: Bricolage price, Poppins label and unit
  assert.match(css,/\.pcard__price b\{[^}]*var\(--hm-head\)/);assert.match(css,/\.pcard__price small\{[^}]*var\(--hm-body\)/);
  // badge: small blurred glass with navy text; hover feedback on the name and photo; motion and backdrop-filter fallbacks
- assert.match(css,/#offers \.pcard__offer\{background:#ffb900/);assert.doesNotMatch(css,/\.pcard__offer:not\(\.pcard__offer--neutral\)::before/);
+ assert.match(css,/#offers \.pcard__offer\{background:linear-gradient/);assert.doesNotMatch(css,/\.pcard__offer:not\(\.pcard__offer--neutral\)::before/);
  assert.match(css,/\.pcard__link:hover \.pcard__name/);assert.match(css,/\.pcard__link:hover \.pcard__img img[^{]*\{transform:scale\(1\.035\)\}/);
  assert.match(css,/@supports not \(\(-webkit-backdrop-filter:blur\(1px\)\) or \(backdrop-filter:blur\(1px\)\)\)/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.pcard__img img,\.pcard__name/);
@@ -365,7 +365,7 @@ test('enquiry form is minimal with accessible labels, unified phone control and 
 
 test('homepage uses shared section spacing and heading tokens without legacy section overrides',async()=>{
  const css=await read('assets/accom-home.css');
- assert.match(css,/--hm-section-space:45px;--hm-section-title:36px;--hm-title-gap:32px/);
+ assert.match(css,/--hm-section-space:40px;--hm-section-title:36px;--hm-title-gap:32px/);
  assert.match(css,/\.hm-sec\{padding:var\(--hm-section-space\) 0/);
  assert.match(css,/\.hm h2\{margin:0;font:700 var\(--hm-section-title\)/);
  assert.match(css,/\.hm-head\{margin-bottom:var\(--hm-title-gap\)/);
@@ -395,7 +395,7 @@ test('homepage footer matches property-page wordmark layout and indicative rate 
  assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
  assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
- assert.match(js,/p\.isDemo \? 'Indicative rate' : 'Starting from'/);
+ assert.match(js,/p\.isDemo \? '' : '<small>Starting from/);assert.match(js,/Estimated, unconfirmed price/);
  assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
 });
 
@@ -406,4 +406,15 @@ test('homepage uses clean section wrappers, hidden rail scrollbar and aligned en
  assert.match(css,/#home-sections>\.hm-sec>\.hm-w\{margin-block:0\}/);
  assert.match(css,/#enquiry \.hm-shell\{justify-content:flex-start/);
  assert.match(css,/\.hm-why\{grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:var\(--hm-split-gap\);align-items:start/);
+});
+
+test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and separate image attribution',async()=>{
+ const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
+ assert.doesNotMatch(html,/Photo credits|Image credits:|id="hm-credits-text"/);
+ assert.match(html,/href="image-sources.html"/);
+ assert.doesNotMatch(js,/Indicative rate|hm-credits-text/);
+ assert.match(css,/#enquiry \.hm-why__right\{position:sticky;top:96px/);
+ assert.match(css,/#offers \.pcard__offer\{[^}]*backdrop-filter:blur\(22px\) saturate\(1\.55\)/);
+ assert.ok([...css.matchAll(/--hm-section-space:(\d+)px/g)].every(m=>m[1]==='40'));
+ const sources=await read('image-sources.html');assert.match(sources,/Colin Smith/);assert.match(sources,/Stinglehammer/);
 });
