@@ -134,6 +134,16 @@ jobs:
               assert.ok(report.sections.every(s=>s.bottom===space&& (s.id==='difference'||s.top===space)),'consistent section rhythm');
               assert.equal(report.overflow,false,'no page-wide horizontal overflow');
               // Exercise empty submission only: no real enquiry is sent.
+              const reviews=page.locator('#enquiry #reviews');
+              assert.equal(await reviews.count(),1);
+              assert.equal(await reviews.locator('li.is-active').count(),1);
+              assert.equal(await reviews.locator('li').count(),4);
+              const firstReview=await reviews.locator('li.is-active').innerText();
+              const reviewHeight=await reviews.evaluate(e=>Math.round(e.getBoundingClientRect().height));
+              await reviews.locator('.hm-review__next').click();
+              assert.notEqual(await reviews.locator('li.is-active').innerText(),firstReview);
+              assert.equal(await reviews.evaluate(e=>Math.round(e.getBoundingClientRect().height)),reviewHeight);
+              assert.equal(await reviews.locator('.hm-review__pause').innerText(),'Play');
               const form=page.locator('#hm-enquiry');
               await form.scrollIntoViewIfNeeded();
               assert.equal(await form.locator('#f-cc').inputValue(),'IN');
