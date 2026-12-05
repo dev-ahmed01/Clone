@@ -98,7 +98,6 @@
     cards.push('<div class="cty__more hm-reveal" style="--i:1"><h3>Which city are you going to?</h3><ul>' + rest.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' +
       '<a class="cty__glass cty__glass--cta" href="' + ORIGINAL + '/city" target="_blank" rel="noopener noreferrer" aria-label="See all covered cities (opens accombyemlen.com in a new tab)"><span class="cty__txt"><b>See all covered cities</b></span>' + cityArrow() + '</a></div>');
     host.innerHTML = cards.join('');
-    document.getElementById('hm-rate-note').hidden = !ranked.some(p => p.isDemo && weekly(p) != null);
     const credits = names.filter((n) => CITY_GUIDE[n]).map((n) => n + ': ' + CITY_GUIDE[n].credit).join(' · ');
     document.getElementById('hm-credits-text').textContent = credits + '. Photographs via Wikimedia Commons.';
     observe(host);
@@ -126,6 +125,7 @@
         '</a></article>';
     });
     host.innerHTML = cards.join('');
+    document.getElementById('hm-rate-note').hidden = !ranked.some(p => p.isDemo && weekly(p) != null);
     // A remote image may be removed or refuse embedding. Never substitute an unrelated room.
     host.querySelectorAll('.pcard__img img').forEach((img) => {
       const unavailable = () => {
