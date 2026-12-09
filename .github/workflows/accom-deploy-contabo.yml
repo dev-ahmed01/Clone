@@ -218,15 +218,15 @@ jobs:
               await form.locator('#f-first').fill('Test');
               assert.equal(await form.locator('#f-first').getAttribute('aria-invalid'),null);
               console.log(width,'enquiry default, dropdowns and stable validation verified');
-              const cityPicker=page.locator('#offer-city');
+              const universityPicker=page.locator('#offer-university');
               const originalQuickLinks=await page.locator('#hm-pills a').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
-              await cityPicker.fill('King');
-              await cityPicker.press('ArrowDown');await cityPicker.press('Enter');
+              await universityPicker.fill('King');
+              await universityPicker.press('ArrowDown');await universityPicker.press('Enter');
               assert.ok(await page.locator('#hm-props .pcard').count()>0);
-              assert.ok((await page.locator('#hm-props .pcard').evaluateAll(es=>es.map(e=>e.dataset.city))).every(c=>c==='Kingston'));
-              assert.ok((await page.locator('#offer-city-link').getAttribute('href')).includes('city=Kingston'));
+              assert.ok((await page.locator('#hm-props .pcard').evaluateAll(es=>es.map(e=>e.dataset.university))).every(c=>c==='Kingston University'));
+              assert.ok((await page.locator('#offer-university-link').getAttribute('href')).includes('university=Kingston%20University'));
               assert.deepEqual(await page.locator('#hm-pills a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),originalQuickLinks);
-              await cityPicker.fill('All cities');await cityPicker.press('Enter');
+              await universityPicker.fill('All universities');await universityPicker.press('Enter');
               assert.equal(await page.locator('#offers .pcard__request').count(),0);
               assert.ok((await page.locator('#offers .pcard__price b').allTextContents()).some(s=>s.includes('£202')),'stored guide rates remain visible');
               await page.locator('#offers').scrollIntoViewIfNeeded();
@@ -265,11 +265,24 @@ jobs:
               await page.evaluate(()=>document.fonts.ready);
               const rows=await page.locator('.archive-pill-row .archive-pill:visible,.archive-pill-row #reset:visible').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {id:e.id,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};}));
               console.log('archive filter geometry',width,JSON.stringify(rows));
-              assert.ok(rows.length>=4,'primary filters are visible');
+              assert.deepEqual(rows.map(r=>r.id),['sortTrigger','cityTrigger','universityTrigger','allFilters'],'only the requested four filter buttons are visible');
               assert.ok(Math.max(...rows.map(r=>r.top))-Math.min(...rows.map(r=>r.top))<=4,'visible filters share one row at '+width);
               assert.ok(rows.every((r,i)=>r.left>=0&&r.right<=width+1&&(i===0||r.left>=rows[i-1].right-1)),'visible filters fit without overlap at '+width);
               assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'archive no horizontal overflow');
               if(width>820){const image=page.locator('#cards .property .media img').first();const src=await image.getAttribute('src');await image.hover();await page.waitForTimeout(2000);assert.equal(await image.getAttribute('src'),src,'cover remains static on hover');}
+              await page.locator('#allFilters').click();
+              assert.ok(await page.locator('#archiveFilterDialog').isVisible());
+              for(const tab of ['budget','moveIn','payment','pending-5','type','bills'])assert.ok(await page.locator('#filter-tab-'+tab).isVisible());
+              assert.ok(await page.locator('#archiveFilterDialog #savedOnly').isVisible());
+              await page.locator('#archiveFilterDialog').evaluate(e=>e.close());
+              if(width>850){
+                await page.setViewportSize({width,height:670});await page.emulateMedia({reducedMotion:'reduce'});
+                await page.locator('#cards .property').nth(3).evaluate(e=>window.scrollTo(0,scrollY+e.getBoundingClientRect().top));
+                await page.waitForTimeout(150);
+                const rail=await page.evaluate(()=>{const f=document.querySelector('.filter-shell').getBoundingClientRect(),a=document.querySelector('.ae-guidance-rail'),r=a.getBoundingClientRect(),cta=a.querySelector('.ae-guidance-cta').getBoundingClientRect(),ticket=a.querySelector('.ae-savings-ticket').getBoundingClientRect();return {top:r.top,bottom:r.bottom,filterBottom:f.bottom,ctaBottom:cta.bottom,ticketTop:ticket.top,sticky:getComputedStyle(a).position};});
+                console.log('sticky guidance geometry',width,JSON.stringify(rail));
+                assert.equal(rail.sticky,'sticky');assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);assert.ok(rail.ticketTop>=rail.ctaBottom+5);
+              }
               await page.screenshot({path:'archive-'+width+'.png'});await page.close();
             }
           } finally { await browser.close(); }

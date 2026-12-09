@@ -33,3 +33,5 @@ test('archive filters require all selected amenities and exclude unknown data',(
 });
 
 test('archive uses shared homepage navigation and static cover images',()=>{assert.match(html,/id="hn"/);assert.match(html,/accom-approved-logo\.svg/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);assert.doesNotMatch(html,/advancePhoto\(|data-photo="|photoIndex\[/);assert.match(html,/p\.images\[0\]/);});
+
+test('archive retains all filter state while moving saved properties into the additional filters dialog',()=>{const dialog=html.slice(html.indexOf('<dialog id="archiveFilterDialog"'),html.indexOf('</dialog>',html.indexOf('<dialog id="archiveFilterDialog"')));assert.match(dialog,/id="savedOnly"/);assert.match(dialog,/id="dialogReset"/);assert.match(html,/id="reset" hidden/);});

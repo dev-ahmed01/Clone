@@ -102,78 +102,78 @@
 
   /* ---------- 04 Properties: genuine offers first, then other archive homes ---------- */
   const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>';
-  const citySelect = document.getElementById('offer-city');
-  const cityPill = document.getElementById('offer-city-pill');
-  const cityStatus = document.getElementById('offer-city-status');
-  const cityLink = document.getElementById('offer-city-link');
-  const cityTitle = document.getElementById('offers-title');
-  const cityEmpty = document.getElementById('offer-empty');
-  let selectedCity = '';
-  const chosenCity = () => selectedCity && selectedCity !== '*' ? selectedCity : '';
-  const cityMatches = p => !chosenCity() || cityOf(p) === chosenCity();
-  const cityOptions=document.getElementById('offer-city-options'), cityToggle=cityPill.querySelector('.offer-city-chevron');
-  let cityChoices=[], visibleCities=[], activeCity=-1;
-  const cityLabel=v=>v==='*'?'All cities':v;
-  function refreshOfferCities() {
-    cityChoices=['*',...new Set([...catalogue.map(cityOf),...GUIDE_ORDER,...ALSO_COVERED].sort((a,b)=>a.localeCompare(b)))];
-    if(!cityOptions.hidden) showCities(citySelect.value===cityLabel(selectedCity)?'':citySelect.value);
+  const universitySelect = document.getElementById('offer-university');
+  const universityPill = document.getElementById('offer-university-pill');
+  const universityStatus = document.getElementById('offer-university-status');
+  const universityLink = document.getElementById('offer-university-link');
+  const universityTitle = document.getElementById('offers-title');
+  const universityEmpty = document.getElementById('offer-empty');
+  let selectedUniversity = '';
+  const chosenUniversity = () => selectedUniversity && selectedUniversity !== '*' ? selectedUniversity : '';
+  const universityMatches = p => !chosenUniversity() || universityOf(p) === chosenUniversity();
+  const universityOptions=document.getElementById('offer-university-options'), universityToggle=universityPill.querySelector('.offer-university-chevron');
+  let universityChoices=[], visibleUniversities=[], activeUniversity=-1;
+  const universityLabel=v=>v==='*'?'All universities':v;
+  function refreshOfferUniversities() {
+    universityChoices=['*',...new Set(catalogue.map(universityOf).filter(Boolean).sort((a,b)=>a.localeCompare(b)))];
+    if(!universityOptions.hidden) showUniversities(universitySelect.value===universityLabel(selectedUniversity)?'':universitySelect.value);
   }
-  function closeCities(restore=true){
-    cityOptions.hidden=true;citySelect.setAttribute('aria-expanded','false');citySelect.removeAttribute('aria-activedescendant');activeCity=-1;
-    if(restore)citySelect.value=cityLabel(selectedCity);
+  function closeUniversities(restore=true){
+    universityOptions.hidden=true;universitySelect.setAttribute('aria-expanded','false');universitySelect.removeAttribute('aria-activedescendant');activeUniversity=-1;
+    if(restore)universitySelect.value=universityLabel(selectedUniversity);
   }
-  function showCities(query=''){
+  function showUniversities(query=''){
     const term=query.trim().toLowerCase();
-    visibleCities=cityChoices.filter(v=>cityLabel(v).toLowerCase().includes(term));
-    cityOptions.replaceChildren();
-    visibleCities.forEach((v,i)=>{const li=document.createElement('li');li.id='offer-city-option-'+i;li.setAttribute('role','option');li.setAttribute('aria-selected',String(v===selectedCity));li.dataset.value=v;li.textContent=cityLabel(v);cityOptions.append(li);});
-    if(!visibleCities.length){const li=document.createElement('li');li.className='offer-city-no-match';li.setAttribute('role','presentation');li.textContent='No matching cities';cityOptions.append(li);}
-    activeCity=-1;citySelect.removeAttribute('aria-activedescendant');cityOptions.hidden=false;citySelect.setAttribute('aria-expanded','true');
+    visibleUniversities=universityChoices.filter(v=>universityLabel(v).toLowerCase().includes(term));
+    universityOptions.replaceChildren();
+    visibleUniversities.forEach((v,i)=>{const li=document.createElement('li');li.id='offer-university-option-'+i;li.setAttribute('role','option');li.setAttribute('aria-selected',String(v===selectedUniversity));li.dataset.value=v;li.textContent=universityLabel(v);universityOptions.append(li);});
+    if(!visibleUniversities.length){const li=document.createElement('li');li.className='offer-university-no-match';li.setAttribute('role','presentation');li.textContent='No matching universities';universityOptions.append(li);}
+    activeUniversity=-1;universitySelect.removeAttribute('aria-activedescendant');universityOptions.hidden=false;universitySelect.setAttribute('aria-expanded','true');
   }
-  function highlightCity(i){
-    if(!visibleCities.length)return;
-    activeCity=(i+visibleCities.length)%visibleCities.length;
-    const options=cityOptions.querySelectorAll('[role=option]');options.forEach((el,k)=>el.classList.toggle('is-active',k===activeCity));
-    const el=options[activeCity];citySelect.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'});
+  function highlightUniversity(i){
+    if(!visibleUniversities.length)return;
+    activeUniversity=(i+visibleUniversities.length)%visibleUniversities.length;
+    const options=universityOptions.querySelectorAll('[role=option]');options.forEach((el,k)=>el.classList.toggle('is-active',k===activeUniversity));
+    const el=options[activeUniversity];universitySelect.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'});
   }
-  function selectCity(value){
-    selectedCity=value;closeCities();cityPill.classList.remove('offer-city-nudge');
+  function selectUniversity(value){
+    selectedUniversity=value;closeUniversities();universityPill.classList.remove('offer-university-nudge');
     renderProperties();document.getElementById('hm-props').scrollLeft=0;
   }
-  citySelect.addEventListener('focus',()=>{cityPill.classList.remove('offer-city-nudge');citySelect.select();showCities('');});
-  citySelect.addEventListener('input',()=>showCities(citySelect.value));
-  cityToggle.addEventListener('mousedown',e=>e.preventDefault());
-  cityToggle.addEventListener('click',()=>{if(!cityOptions.hidden){closeCities();return;}citySelect.focus();showCities('');});
-  cityOptions.addEventListener('mousedown',e=>e.preventDefault());
-  cityOptions.addEventListener('click',e=>{const opt=e.target.closest('[role=option]');if(opt)selectCity(opt.dataset.value);});
-  citySelect.addEventListener('keydown',e=>{
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(cityOptions.hidden)showCities('');highlightCity(activeCity<0?(e.key==='ArrowDown'?0:visibleCities.length-1):activeCity+(e.key==='ArrowDown'?1:-1));}
-    else if(e.key==='Enter'&&!cityOptions.hidden){e.preventDefault();const exact=visibleCities.find(v=>cityLabel(v).toLowerCase()===citySelect.value.trim().toLowerCase());if(activeCity>=0)selectCity(visibleCities[activeCity]);else if(exact)selectCity(exact);else if(visibleCities.length===1)selectCity(visibleCities[0]);}
-    else if(e.key==='Escape'){e.preventDefault();closeCities();}
+  universitySelect.addEventListener('focus',()=>{universityPill.classList.remove('offer-university-nudge');universitySelect.select();showUniversities('');});
+  universitySelect.addEventListener('input',()=>showUniversities(universitySelect.value));
+  universityToggle.addEventListener('mousedown',e=>e.preventDefault());
+  universityToggle.addEventListener('click',()=>{if(!universityOptions.hidden){closeUniversities();return;}universitySelect.focus();showUniversities('');});
+  universityOptions.addEventListener('mousedown',e=>e.preventDefault());
+  universityOptions.addEventListener('click',e=>{const opt=e.target.closest('[role=option]');if(opt)selectUniversity(opt.dataset.value);});
+  universitySelect.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(universityOptions.hidden)showUniversities('');highlightUniversity(activeUniversity<0?(e.key==='ArrowDown'?0:visibleUniversities.length-1):activeUniversity+(e.key==='ArrowDown'?1:-1));}
+    else if(e.key==='Enter'&&!universityOptions.hidden){e.preventDefault();const exact=visibleUniversities.find(v=>universityLabel(v).toLowerCase()===universitySelect.value.trim().toLowerCase());if(activeUniversity>=0)selectUniversity(visibleUniversities[activeUniversity]);else if(exact)selectUniversity(exact);else if(visibleUniversities.length===1)selectUniversity(visibleUniversities[0]);}
+    else if(e.key==='Escape'){e.preventDefault();closeUniversities();}
   });
-  citySelect.addEventListener('blur',()=>closeCities());
+  universitySelect.addEventListener('blur',()=>closeUniversities());
   if (!reduce && 'IntersectionObserver' in window) {
     const nudge=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){if(!selectedCity)cityPill.classList.add('offer-city-nudge');nudge.disconnect();}
+      if(entries.some(e=>e.isIntersecting)){if(!selectedUniversity)universityPill.classList.add('offer-university-nudge');nudge.disconnect();}
     },{threshold:.7});
-    nudge.observe(cityPill);
+    nudge.observe(universityPill);
   }
   function renderProperties() {
     const host = document.getElementById('hm-props');
-    const ranked = catalogue.filter((p) => p.name && p.url).filter(cityMatches).sort((a, b) => (offersOf(b).length - offersOf(a).length) || (Number(!!a.isDemo) - Number(!!b.isDemo)) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
-    const city=chosenCity(), offerCount=ranked.filter(p=>offersOf(p).length>0).length;
-    cityTitle.innerHTML = city && !offerCount ? 'Accommodation in <span class="hm-red">'+esc(city)+'</span>' : 'Accommodation <span class="hm-red">on offer.</span>';
-    cityStatus.textContent = !selectedCity ? 'Explore student homes and discover available offers.' :
-      !ranked.length ? 'No properties are currently listed for '+city+'.' :
-      (offerCount ? offerCount+' '+(offerCount===1?'home':'homes')+' with offers'+(city?' in '+city:'')+(ranked.length>offerCount?' · Other homes shown after offers.':'.') : 'Explore '+ranked.length+' '+(ranked.length===1?'home':'homes')+(city?' in '+city:'')+' · No offers currently listed.');
-    cityLink.href='listing-archive.html'+(city?'?city='+encodeURIComponent(city):'');
-    cityLink.hidden=!ranked.length;
-    cityEmpty.hidden=!!ranked.length;
+    const ranked = catalogue.filter((p) => p.name && p.url).filter(universityMatches).sort((a, b) => (offersOf(b).length - offersOf(a).length) || (Number(!!a.isDemo) - Number(!!b.isDemo)) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
+    const city=chosenUniversity(), offerCount=ranked.filter(p=>offersOf(p).length>0).length;
+    universityTitle.innerHTML = city && !offerCount ? 'Accommodation near <span class="hm-red">'+esc(city)+'</span>' : 'Accommodation <span class="hm-red">on offer.</span>';
+    universityStatus.textContent = !selectedUniversity ? 'Explore student homes and discover available offers.' :
+      !ranked.length ? 'No properties are currently listed near '+city+'.' :
+      (offerCount ? offerCount+' '+(offerCount===1?'home':'homes')+' with offers'+(city?' near '+city:'')+(ranked.length>offerCount?' · Other homes shown after offers.':'.') : 'Explore '+ranked.length+' '+(ranked.length===1?'home':'homes')+(city?' near '+city:'')+' · No offers currently listed.');
+    universityLink.href='listing-archive.html'+(city?'?university='+encodeURIComponent(city):'');
+    universityLink.hidden=!ranked.length;
+    universityEmpty.hidden=!!ranked.length;
     host.hidden=!ranked.length;
     host.dataset.count = String(ranked.length);
     const cards = ranked.map((p, i) => {
       const offers = offersOf(p), price = weekly(p);
-      return '<article class="pcard" data-city="'+esc(cityOf(p))+'" style="--i:' + (i % 4) + '">' +
+      return '<article class="pcard" data-university="'+esc(universityOf(p))+'" style="--i:' + (i % 4) + '">' +
         '<a class="pcard__link" ' + linkAttrs(p) + '>' +
         '<div class="pcard__img">' +
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
@@ -423,7 +423,7 @@
     if (p.currency && p.currency !== 'GBP') return null;
     return { id: 'cms-' + p.id, name: p.name, city: p.city || '', address: [p.address, p.city, p.postcode].filter(Boolean).join(', '), price: Number.isFinite(price) ? price : null, types: Array.isArray(p.room_types) ? p.room_types : [], bills: !!p.bills_included, features: Array.isArray(p.highlights) ? p.highlights : [], near: p.university || '', booking: { cashback: p.cashback && p.cashback.accom, propertyCashback: p.cashback && p.cashback.property, groupDiscount: p.cashback && p.cashback.group }, image: images[0], url: DASHBOARD + '/property/' + encodeURIComponent(p.slug), local: false };
   };
-  function renderAll() { refreshOfferCities(); renderCities(); renderProperties(); renderFilters(); }
+  function renderAll() { refreshOfferUniversities(); renderCities(); renderProperties(); renderFilters(); }
 
   /* Design preview (local only): http://localhost:4173/?design-preview=offers applies SAMPLE cashback / instalment values to genuine
      catalogue properties so the offer rail can be evaluated with a full row. The sample file is git-ignored (public/assets/dev/), is never
