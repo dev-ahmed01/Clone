@@ -111,18 +111,47 @@
   let selectedCity = '';
   const chosenCity = () => selectedCity && selectedCity !== '*' ? selectedCity : '';
   const cityMatches = p => !chosenCity() || cityOf(p) === chosenCity();
+  const cityOptions=document.getElementById('offer-city-options'), cityToggle=cityPill.querySelector('.offer-city-chevron');
+  let cityChoices=[], visibleCities=[], activeCity=-1;
+  const cityLabel=v=>v==='*'?'All cities':v;
   function refreshOfferCities() {
-    const cities = [...new Set([...catalogue.map(cityOf), ...GUIDE_ORDER, ...ALSO_COVERED])].sort((a,b)=>a.localeCompare(b));
-    const desired = selectedCity;
-    citySelect.replaceChildren(new Option('Which city are you going to?', ''),new Option('All cities','*'),...cities.map(city=>new Option(city,city)));
-    citySelect.value = desired;
+    cityChoices=['*',...new Set([...catalogue.map(cityOf),...GUIDE_ORDER,...ALSO_COVERED].sort((a,b)=>a.localeCompare(b)))];
+    if(!cityOptions.hidden) showCities(citySelect.value===cityLabel(selectedCity)?'':citySelect.value);
   }
-  citySelect.addEventListener('change',()=>{
-    selectedCity=citySelect.value;
-    cityPill.classList.remove('offer-city-nudge');
-    renderProperties();renderFilters();
-    document.getElementById('hm-props').scrollLeft=0;
+  function closeCities(restore=true){
+    cityOptions.hidden=true;citySelect.setAttribute('aria-expanded','false');citySelect.removeAttribute('aria-activedescendant');activeCity=-1;
+    if(restore)citySelect.value=cityLabel(selectedCity);
+  }
+  function showCities(query=''){
+    const term=query.trim().toLowerCase();
+    visibleCities=cityChoices.filter(v=>cityLabel(v).toLowerCase().includes(term));
+    cityOptions.replaceChildren();
+    visibleCities.forEach((v,i)=>{const li=document.createElement('li');li.id='offer-city-option-'+i;li.setAttribute('role','option');li.setAttribute('aria-selected',String(v===selectedCity));li.dataset.value=v;li.textContent=cityLabel(v);cityOptions.append(li);});
+    if(!visibleCities.length){const li=document.createElement('li');li.className='offer-city-no-match';li.setAttribute('role','presentation');li.textContent='No matching cities';cityOptions.append(li);}
+    activeCity=-1;citySelect.removeAttribute('aria-activedescendant');cityOptions.hidden=false;citySelect.setAttribute('aria-expanded','true');
+  }
+  function highlightCity(i){
+    if(!visibleCities.length)return;
+    activeCity=(i+visibleCities.length)%visibleCities.length;
+    const options=cityOptions.querySelectorAll('[role=option]');options.forEach((el,k)=>el.classList.toggle('is-active',k===activeCity));
+    const el=options[activeCity];citySelect.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'});
+  }
+  function selectCity(value){
+    selectedCity=value;closeCities();cityPill.classList.remove('offer-city-nudge');
+    renderProperties();document.getElementById('hm-props').scrollLeft=0;
+  }
+  citySelect.addEventListener('focus',()=>{cityPill.classList.remove('offer-city-nudge');citySelect.select();showCities('');});
+  citySelect.addEventListener('input',()=>showCities(citySelect.value));
+  cityToggle.addEventListener('mousedown',e=>e.preventDefault());
+  cityToggle.addEventListener('click',()=>{if(!cityOptions.hidden){closeCities();return;}citySelect.focus();showCities('');});
+  cityOptions.addEventListener('mousedown',e=>e.preventDefault());
+  cityOptions.addEventListener('click',e=>{const opt=e.target.closest('[role=option]');if(opt)selectCity(opt.dataset.value);});
+  citySelect.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(cityOptions.hidden)showCities('');highlightCity(activeCity<0?(e.key==='ArrowDown'?0:visibleCities.length-1):activeCity+(e.key==='ArrowDown'?1:-1));}
+    else if(e.key==='Enter'&&!cityOptions.hidden){e.preventDefault();const exact=visibleCities.find(v=>cityLabel(v).toLowerCase()===citySelect.value.trim().toLowerCase());if(activeCity>=0)selectCity(visibleCities[activeCity]);else if(exact)selectCity(exact);else if(visibleCities.length===1)selectCity(visibleCities[0]);}
+    else if(e.key==='Escape'){e.preventDefault();closeCities();}
   });
+  citySelect.addEventListener('blur',()=>closeCities());
   if (!reduce && 'IntersectionObserver' in window) {
     const nudge=new IntersectionObserver(entries=>{
       if(entries.some(e=>e.isIntersecting)){if(!selectedCity)cityPill.classList.add('offer-city-nudge');nudge.disconnect();}
@@ -134,7 +163,7 @@
     const ranked = catalogue.filter((p) => p.name && p.url).filter(cityMatches).sort((a, b) => (offersOf(b).length - offersOf(a).length) || (Number(!!a.isDemo) - Number(!!b.isDemo)) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
     const city=chosenCity(), offerCount=ranked.filter(p=>offersOf(p).length>0).length;
     cityTitle.innerHTML = city && !offerCount ? 'Accommodation in <span class="hm-red">'+esc(city)+'</span>' : 'Accommodation <span class="hm-red">on offer.</span>';
-    cityStatus.textContent = !selectedCity ? 'Select your city to discover relevant student homes and offers.' :
+    cityStatus.textContent = !selectedCity ? 'Explore student homes and discover available offers.' :
       !ranked.length ? 'No properties are currently listed for '+city+'.' :
       (offerCount ? offerCount+' '+(offerCount===1?'home':'homes')+' with offers'+(city?' in '+city:'')+(ranked.length>offerCount?' · Other homes shown after offers.':'.') : 'Explore '+ranked.length+' '+(ranked.length===1?'home':'homes')+(city?' in '+city:'')+' · No offers currently listed.');
     cityLink.href='listing-archive.html'+(city?'?city='+encodeURIComponent(city):'');
@@ -143,14 +172,14 @@
     host.hidden=!ranked.length;
     host.dataset.count = String(ranked.length);
     const cards = ranked.map((p, i) => {
-      const offers = offersOf(p), price = p.isDemo && !p.preview ? null : weekly(p);
+      const offers = offersOf(p), price = weekly(p);
       return '<article class="pcard" data-city="'+esc(cityOf(p))+'" style="--i:' + (i % 4) + '">' +
         '<a class="pcard__link" ' + linkAttrs(p) + '>' +
         '<div class="pcard__img">' +
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : '') +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week</i>' + '</b>') +
+        (price == null ? '' : (p.isDemo && !p.preview ? '<small>Starting from · guide price</small>' : '<small>Starting from</small>') + '<b>£' + esc(price) + '<i>/week</i></b>') +
         '</div></div></div>' +
         '<div class="pcard__details"><h3 class="pcard__name">' + esc(p.name) + '</h3>' +
         '<p class="pcard__addr"><span>' + esc(p.address || cityOf(p)) + '</span></p>' + '</div>' +
@@ -189,20 +218,18 @@
 
   /* ---------- 05 Quick filters ---------- */
   function pillDefs() {
-    const defs = [], matching = catalogue.filter(cityMatches);
-    [...new Set(matching.flatMap((p) => p.types || []))].filter((t) => ['En suite', 'Studio'].includes(t)).forEach((t) => defs.push({ key: 'type', value: t, label: t }));
-    if (matching.some((p) => p.bills === true)) defs.push({ key: 'bills', value: true, label: 'Bills included' });
-    [250, 300, 350].filter((n) => matching.some((p) => (!p.isDemo || p.preview) && weekly(p) != null && weekly(p) <= n)).forEach((n) => defs.push({ key: 'budget', value: String(n), label: 'Up to £' + n + '/week' }));
-    [...new Set(matching.map(universityOf).filter(Boolean))].forEach((u) => defs.push({ key: 'university', value: u, label: 'Near ' + u }));
+    const defs = [];
+    [...new Set(catalogue.flatMap((p) => p.types || []))].filter((t) => ['En suite', 'Studio'].includes(t)).forEach((t) => defs.push({ key: 'type', value: t, label: t }));
+    if (catalogue.some((p) => p.bills === true)) defs.push({ key: 'bills', value: true, label: 'Bills included' });
+    [250, 300, 350].filter((n) => catalogue.some((p) => weekly(p) != null && weekly(p) <= n)).forEach((n) => defs.push({ key: 'budget', value: String(n), label: 'Up to £' + n + '/week' }));
+    [...new Set(catalogue.map(universityOf).filter(Boolean))].forEach((u) => defs.push({ key: 'university', value: u, label: 'Near ' + u }));
     return defs;
   }
   function renderFilters() {
     const host = document.getElementById('hm-pills');
     const defs = pillDefs();
-    document.getElementById('find').hidden=!defs.length;
     host.innerHTML = defs.map((d) => {
       const query = new URLSearchParams();
-      if(chosenCity())query.set('city',chosenCity());
       query.set(d.key, d.key === 'bills' ? 'yes' : d.value);
       return '<a class="hm-pill" href="listing-archive.html?' + esc(query.toString()) + '">' +
         '<span>' + esc(d.label) + '</span><span class="hm-pill__chip" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></a>';

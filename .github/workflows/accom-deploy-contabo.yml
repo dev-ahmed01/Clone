@@ -177,7 +177,7 @@ jobs:
               await page.waitForFunction(()=>document.querySelector('#hn').classList.contains('is-scrolled'));
               assert.ok((await page.locator('#hn').evaluate(e=>getComputedStyle(e).backgroundImage)).includes('0.12'),'scrolled glass remains translucent');
               assert.equal(await page.locator('#offers .pcard__details').count(),report.cards.length);
-              assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));
+              assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'||c.label==='Starting from · guide price'));
               const rhythm=await page.evaluate(()=>{
                 const wrappers=[...document.querySelectorAll('#home-sections > .hm-sec:not([hidden]):not(.hm-dif) > .hm-w')].map(e=>{const section=e.parentElement,stage=section.querySelector('.hs-stage'),bounds=e.getBoundingClientRect();return {id:section.id,top:bounds.top,bottom:Math.max(bounds.bottom,stage?stage.getBoundingClientRect().bottom:bounds.bottom)};});
                 return {gaps:wrappers.slice(1).map((e,i)=>({between:wrappers[i].id+' / '+e.id,px:Math.round(e.top-wrappers[i].bottom)})),scrollbar:getComputedStyle(document.querySelector('#hm-props')).scrollbarWidth,formAlign:getComputedStyle(document.querySelector('#enquiry .hm-shell')).justifyContent};
@@ -219,12 +219,16 @@ jobs:
               assert.equal(await form.locator('#f-first').getAttribute('aria-invalid'),null);
               console.log(width,'enquiry default, dropdowns and stable validation verified');
               const cityPicker=page.locator('#offer-city');
-              await cityPicker.selectOption('Kingston');
+              const originalQuickLinks=await page.locator('#hm-pills a').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+              await cityPicker.fill('King');
+              await cityPicker.press('ArrowDown');await cityPicker.press('Enter');
               assert.ok(await page.locator('#hm-props .pcard').count()>0);
               assert.ok((await page.locator('#hm-props .pcard').evaluateAll(es=>es.map(e=>e.dataset.city))).every(c=>c==='Kingston'));
               assert.ok((await page.locator('#offer-city-link').getAttribute('href')).includes('city=Kingston'));
-              assert.ok((await page.locator('#hm-pills a').evaluateAll(es=>es.map(e=>new URL(e.href).searchParams.get('city')))).every(c=>c==='Kingston'));
-              await cityPicker.selectOption('*');
+              assert.deepEqual(await page.locator('#hm-pills a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),originalQuickLinks);
+              await cityPicker.fill('All cities');await cityPicker.press('Enter');
+              assert.equal(await page.locator('#offers .pcard__request').count(),0);
+              assert.ok((await page.locator('#offers .pcard__price b').allTextContents()).some(s=>s.includes('£202')),'stored guide rates remain visible');
               await page.locator('#offers').scrollIntoViewIfNeeded();
               await page.screenshot({path:'homepage-cards-'+width+'.png'});
               await page.evaluate(()=>{window.__BN_NOSNAP=true;});

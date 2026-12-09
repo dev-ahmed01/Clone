@@ -299,7 +299,7 @@ test('every homepage property is a single clickable card with price in the image
  assert.match(fn,/<a class="pcard__link"/);
  assert.equal((fn.match(/<a class=/g)||[]).length,1);
  assert.match(fn,/pcard__glass"><div class="pcard__price"/);
- assert.match(fn,/Price on request/);assert.doesNotMatch(fn,/Sample rent|Sample listing/);
+ assert.doesNotMatch(fn,/Price on request/);assert.doesNotMatch(fn,/Sample rent|Sample listing/);
  assert.doesNotMatch(fn,/pcard__hl|pcard__foot|View property|pcard__inst/);
  assert.match(css,/\.pcard__link:focus-visible/);
 });
@@ -310,7 +310,7 @@ test('property card price is directly over the photo with genuine offer badges a
  // markup: label + price + unit only; no arrow button anywhere
  assert.doesNotMatch(fn,/pcard__arrow/);assert.doesNotMatch(css,/pcard__arrow/);
  assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week/);
- assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/price = p\.isDemo && !p\.preview \? null : weekly\(p\)/); // unconfirmed demo prices are not advertised as live rates
+ assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/price = weekly\(p\)/);assert.match(fn,/Starting from · guide price/); // catalogue guide rates remain qualified
  // the glass hugs its content (no full-width left/right stretch) and is anchored bottom-left
  const glass=css.match(/\.pcard__glass\{[^}]*\}/g).join('');
  assert.match(glass,/width:fit-content/);assert.match(glass,/left:12px/);assert.match(glass,/bottom:12px/);
@@ -384,7 +384,7 @@ test('homepage footer matches property-page wordmark layout and indicative rate 
  assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
  assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
- assert.ok(js.includes('<small>Starting from</small>'));assert.ok(js.includes('Price on request'));assert.ok(!html.includes('id="hm-price-note"'));assert.doesNotMatch(js,/>Estimated rate<|pcard__rate-status/);assert.doesNotMatch(js,/>Indicative<\/span>/);
+ assert.ok(js.includes('<small>Starting from</small>'));assert.ok(!js.includes('Price on request'));assert.ok(!html.includes('id="hm-price-note"'));assert.doesNotMatch(js,/>Estimated rate<|pcard__rate-status/);assert.doesNotMatch(js,/>Indicative<\/span>/);
  assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
 });
 
@@ -420,4 +420,4 @@ test('benefits use the actual Workspace GSAP flip and pin',async()=>{const html=
 
 test('hero reveals highlight headings before body copy and navbar lettering stays crisp',async()=>{const css=await read('assets/accom-home-top.css');assert.ok(css.includes('min-height:max(580px,calc(100svh - 4px))'));assert.ok(css.includes('text-shadow:none;filter:none'));assert.ok(css.includes('.hn .hn__logo img{filter:none;text-shadow:none}'));});
 
-test('destination pill filters the offers and carries city into archive and quick filters',async()=>{const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),archive=await read('listing-archive.html');assert.match(html,/id="offer-city"/);assert.ok(js.includes('.filter(cityMatches)'));assert.ok(js.includes("query.set('city',chosenCity())"));assert.ok(js.includes('cityEmpty.hidden=!!ranked.length'));assert.ok(css.includes('@keyframes offer-city-shake'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(archive.includes("if(requestedCity)$('city').value=requestedCity"));});
+test('searchable destination pill filters offers while original quick filters remain independent',async()=>{const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),archive=await read('listing-archive.html');assert.match(html,/id="offer-city"/);assert.ok(js.includes('.filter(cityMatches)'));assert.ok(!js.includes("query.set('city',chosenCity())"));assert.match(html,/role="combobox"/);assert.ok(js.includes('cityEmpty.hidden=!!ranked.length'));assert.ok(css.includes('@keyframes offer-city-shake'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(archive.includes("if(requestedCity)$('city').value=requestedCity"));});

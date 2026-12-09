@@ -694,3 +694,20 @@ main{padding-bottom:0}
 #offers [hidden],#find[hidden]{display:none!important}
 @media(max-width:700px){#offers .hm-head--row{align-items:flex-start;gap:14px}#offers .offer-destination{margin-top:13px}#offers .offer-city-pill{width:min(100%,340px)}}
 @media(prefers-reduced-motion:reduce){#offers .offer-city-nudge{animation:none!important}}
+
+/* Compact city autocomplete, placed beside the description instead of above it. */
+#offers .offer-destination{flex-direction:row;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+#offers .offer-city-status{font:400 14px/1.5 var(--hm-body);color:var(--hm-ink);margin:0}
+#offers .offer-city-pill{width:190px;flex:0 0 190px;min-height:38px;border:1px solid #e5e1df;background:#fff;box-shadow:none;gap:0}
+#offers .offer-city-pin{width:17px;height:17px;left:11px}
+#offers #offer-city{min-height:38px;height:38px;padding:0 33px 0 34px;font-size:12px;cursor:text;text-overflow:ellipsis}
+#offers #offer-city::placeholder{color:#667085;opacity:1}
+#offers .offer-city-chevron{pointer-events:auto;display:grid;place-items:center;right:4px;width:28px;height:28px;padding:5px;border:0;background:transparent;cursor:pointer;border-radius:50%;color:var(--hm-red)}
+#offers .offer-city-chevron svg{width:16px;height:16px}
+#offers .offer-city-chevron:hover{background:#fff1f1}
+#offers .offer-city-options{position:absolute;z-index:12;top:calc(100% + 7px);left:0;min-width:100%;width:max-content;max-width:min(260px,80vw);max-height:240px;overflow:auto;list-style:none;margin:0;padding:5px;background:#fff;border:1px solid #e8e3e0;border-radius:14px;box-shadow:0 9px 25px rgba(16,29,51,.12);font:400 13px/1.4 var(--hm-body)}
+#offers .offer-city-options li{padding:9px 12px;border-radius:8px;cursor:pointer}
+#offers .offer-city-options li:is(:hover,.is-active,[aria-selected=true]){background:#fff2f2;color:#bd171c}
+#offers .offer-city-options .offer-city-no-match{color:var(--hm-muted);cursor:default}
+#offers .hm-head{position:relative;z-index:4}
+@media(max-width:700px){#offers .offer-destination{gap:9px;margin-top:10px}#offers .offer-city-pill{width:190px;flex-basis:190px}#offers .offer-city-status{font-size:13px}}
