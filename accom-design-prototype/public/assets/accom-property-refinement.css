@@ -57,3 +57,20 @@ html body .content-column :is(#payments,#rules) .policy-expanded ul{margin:0;pad
 html body .content-column :is(#payments,#rules) .policy-expanded li{margin:5px 0}
 html body .content-column :is(#payments,#rules) details[open] .ae-faq-a{animation:aeFaqReveal .24s ease-out both}
 @media(prefers-reduced-motion:reduce){html body dialog#aboutDetailsDialog{transition:none!important;transform:none!important}html body #roomDetailsDialog .room-detail-surface,html body .content-column :is(#payments,#rules) details[open] .ae-faq-a{animation:none!important}}
+
+/* Reserve actual logo dimensions even before the external SVG has decoded.
+   Keep the brand from shrinking to zero in the flexible header. */
+html body #top.ae-glass-header{display:flex!important;visibility:visible!important;opacity:1!important}
+html body #top.ae-glass-header .header-inner{display:flex!important;min-width:0;align-items:center}
+html body #top.ae-glass-header a.logo{display:flex!important;flex:0 0 184px!important;width:184px;min-width:184px;height:32px;align-items:center;overflow:visible;visibility:visible!important}
+html body #top.ae-glass-header a.logo img.ae-approved-property-logo{display:block!important;width:184px!important;min-width:184px;max-width:none!important;height:28px!important;object-fit:contain;opacity:1!important;visibility:visible!important}
+html body #top.ae-glass-header .header-links{margin-left:auto}
+html body #top.ae-glass-header .header-contact:hover{background:#c91b20!important;transform:none}
+@media(max-width:600px){
+ html body #top.ae-glass-header a.logo{flex-basis:155px!important;width:155px;min-width:155px}
+ html body #top.ae-glass-header a.logo img.ae-approved-property-logo{width:155px!important;min-width:155px;height:24px!important}
+}
+@media(max-width:360px){
+ html body #top.ae-glass-header a.logo{flex-basis:128px!important;width:128px;min-width:128px}
+ html body #top.ae-glass-header a.logo img.ae-approved-property-logo{width:128px!important;min-width:128px;height:20px!important}
+}

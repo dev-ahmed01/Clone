@@ -309,15 +309,20 @@ jobs:
             for(const route of ['listing-page.html','property-listing.html']){
               const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
               await page.goto('https://skillsalazar.com/'+route+'?release='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
-              assert.ok(await page.locator('#top .ae-approved-property-logo').isVisible());
+              const logo=page.locator('#top .ae-approved-property-logo');
+              console.log('property route',route,page.url(),await page.locator('#top').count(),await logo.count());
+              await logo.waitFor({state:'visible',timeout:15000});
+              await page.waitForFunction(()=>{const i=document.querySelector('#top .ae-approved-property-logo');return i&&i.complete&&i.naturalWidth>0;});
+              const logoBox=await logo.boundingBox();assert.ok(logoBox.width>=150&&logoBox.height>=20,'approved logo is visible and readable');
+              assert.equal(await page.locator('#top').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
               const action=await page.locator('#aboutViewMore').boundingBox(),pills=await page.locator('.about-feature-pills').boundingBox();assert.ok(action.y+action.height<=pills.y+1);
               await page.locator('#aboutViewMore').click();await page.locator('#aboutDetailsDialog[open]').waitFor();
               const drawer=await page.locator('#aboutDetailsDialog').boundingBox();assert.ok(drawer.x>0&&Math.abs(drawer.x+drawer.width-1280)<2);
-              await page.locator('#aboutDetailsDialog [data-about-close]').click();
+              await page.locator('#aboutDetailsDialog [data-about-close]').click();await page.locator('#aboutDetailsDialog').waitFor({state:'hidden'});
               for(const section of ['payments','rules']){const item=page.locator('#'+section+' .policy-accordion').first();await item.locator('summary').click();assert.equal(await item.getAttribute('open'),'');assert.ok(await item.locator('.ae-faq-a').isVisible());await item.locator('summary').click();}
               await page.locator('[data-room-details]').first().click();await page.locator('#roomDetailsDialog').waitFor({state:'visible'});
               const room=await page.locator('#roomDetailsDialog .room-detail-surface').boundingBox();assert.ok(room.x>0&&Math.abs(room.x+room.width-1280)<2);
-              await page.locator('#roomDetailsDialog [data-close]').click();
+              await page.locator('#roomDetailsDialog [data-close]').click();await page.locator('#roomDetailsDialog').waitFor({state:'hidden'});
               await page.screenshot({path:'property-refinement-'+route+'.png'});await page.close();
             }
           } finally { await browser.close(); }
