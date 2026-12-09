@@ -665,7 +665,7 @@ main{padding-bottom:0}
 @media(prefers-reduced-motion:reduce){#benefits .bn-row{position:relative;top:auto}}
 
 /* Property cards: inset rounded photo, consistent rhythm, no card transform that clips the rail. */
-#offers .prail{scrollbar-width:none;padding:5px 5px 12px;margin:-5px -5px -12px;overflow-y:hidden}
+#offers .prail{scrollbar-width:none;padding:5px 5px 12px;margin:-5px -5px 0;overflow-y:hidden}
 #offers .pcard{transform:none;opacity:1}
 #offers .pcard__link{padding:7px;border-radius:22px;box-shadow:none;border-color:#e8e4e0}
 #offers .pcard__img{border-radius:15px;flex:none}
