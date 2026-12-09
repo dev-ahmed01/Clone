@@ -32,4 +32,4 @@ test('archive filters require all selected amenities and exclude unknown data',(
  values.budget='300';assert.deepEqual(result(),['partial','unknown']);
 });
 
-test('archive uses shared homepage navigation and static cover images',async()=>{const html=await read('listing-archive.html');assert.match(html,/id="hn"/);assert.match(html,/accom-approved-logo\.svg/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);assert.doesNotMatch(html,/advancePhoto\(|data-photo="|photoIndex\[/);assert.match(html,/p\.images\[0\]/);});
+test('archive uses shared homepage navigation and static cover images',()=>{assert.match(html,/id="hn"/);assert.match(html,/accom-approved-logo\.svg/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);assert.doesNotMatch(html,/advancePhoto\(|data-photo="|photoIndex\[/);assert.match(html,/p\.images\[0\]/);});
