@@ -109,7 +109,7 @@
     host.dataset.count = String(ranked.length);
     const cards = ranked.map((p, i) => {
       const offers = offersOf(p), price = weekly(p);
-      return '<article class="pcard hm-reveal" style="--i:' + (i % 4) + '">' +
+      return '<article class="pcard" style="--i:' + (i % 4) + '">' +
         '<a class="pcard__link" ' + linkAttrs(p) + '>' +
         '<div class="pcard__img">' +
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
@@ -276,49 +276,6 @@
   }
   document.getElementById('hm-done-back').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.elements.firstName.focus(); });
 
-  // Adapted from Workspace One Person Office: one quote, 4s cadence, short cross-fade.
-  const voices = document.getElementById('reviews');
-  if (voices) {
-    const items = [...voices.querySelectorAll('.hm-review__quotes li')];
-    const controls = voices.querySelector('.hm-review__controls');
-    const pause = voices.querySelector('.hm-review__pause');
-    const next = voices.querySelector('.hm-review__next');
-    if (items.length > 1 && controls && pause && next) {
-      let index = 0, paused = reduce, hovering = false, timer = null;
-      function showReview(i) {
-        index = (i + items.length) % items.length;
-        items.forEach((item, n) => {
-          item.classList.toggle('is-active', n === index);
-          item.setAttribute('aria-hidden', String(n !== index));
-        });
-      }
-      function advance() { showReview(index + 1); }
-      function syncTimer() {
-        clearInterval(timer);
-        timer = null;
-        if (!paused && !hovering && !document.hidden && !voices.contains(document.activeElement)) {
-          timer = window.setInterval(advance, 4000);
-        }
-      }
-      function syncPause() {
-        pause.textContent = paused ? 'Play' : 'Pause';
-        pause.setAttribute('aria-label', paused ? 'Play review rotation' : 'Pause review rotation');
-      }
-      showReview(0);
-      voices.classList.add('is-ready');
-      controls.hidden = false;
-      syncPause();
-      pause.addEventListener('click', () => { paused = !paused; syncPause(); syncTimer(); });
-      next.addEventListener('click', () => { advance(); syncTimer(); });
-      voices.addEventListener('mouseenter', () => { hovering = true; syncTimer(); });
-      voices.addEventListener('mouseleave', () => { hovering = false; syncTimer(); });
-      voices.addEventListener('focusin', syncTimer);
-      voices.addEventListener('focusout', () => window.setTimeout(syncTimer, 0));
-      document.addEventListener('visibilitychange', syncTimer);
-      syncTimer();
-    }
-  }
-
   /* ---------- Reveal on scroll (opacity + small rise; content is never gated behind it) ---------- */
   let io = null;
   if ('IntersectionObserver' in window && !reduce) {
@@ -391,7 +348,44 @@
     sec._hsSeek = (p) => { armed = false; render(p); };     // documented test hook: jump the timeline to a progress value (0..1)
   })();
 
-  /* ---------- 08 Benefits: native CSS sticky stack, no scroll hijacking. ---------- */
+  /* ---------- 08 Benefits: pinned 3D flip, adapted from Workspace category-1.
+     Same smootherstep, rotation and scroll timing; native sticky/rAF avoids an extra animation dependency. ---------- */
+  (() => {
+    const sec=document.getElementById('benefits'),pin=sec?.querySelector('.bn-pin'),stage=sec?.querySelector('.bn-rows');
+    if(!stage||!pin)return;
+    const cards=[...stage.querySelectorAll('.bn-row')],mm=matchMedia('(min-width:901px) and (min-height:650px) and (prefers-reduced-motion: no-preference)');
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),E=t=>t*t*t*(t*(t*6-15)+10);
+    let frame=0,cur=0,last=0,enabled=false,strip=54,cardH=0,travel=0;
+    const render=p=>{
+      cards.forEach((c,i)=>{
+        const a=i===0?1:clamp(p-(i-1),0,1),e=E(a),fly=Math.sin(Math.PI*e);
+        c.style.visibility=i>0&&a<=.0005?'hidden':'visible';
+        c.style.opacity=String(i===0?1:clamp(a/.18,0,1));
+        c.style.transform='perspective(2200px) translate3d(0,'+(i*strip+(1-e)*Math.max(110,(cardH+3*strip)*.5-i*strip))+'px,0) rotateX('+(-360*(1-e))+'deg) scale('+(1+fly*.035)+')';
+      });
+      sec.dataset.stackProgress=p.toFixed(3);
+    };
+    const target=()=>{const y=-sec.querySelector('.hm-w').getBoundingClientRect().top+86;const q=clamp(y/(travel*.55/(.55*(cards.length-1)+.2)),0,cards.length-1),k=Math.floor(q);return k>=cards.length-1?k:k+clamp((q-k-.03)/.94,0,1);};
+    const tick=t=>{frame=0;if(!enabled)return;const aim=target(),dt=last?Math.min(50,t-last):16;last=t;cur+= (aim-cur)*(1-Math.exp(-dt/1000*8));if(Math.abs(aim-cur)<.001)cur=aim;render(cur);if(cur!==aim)frame=requestAnimationFrame(tick);};
+    const schedule=()=>{if(enabled&&!frame){last=0;frame=requestAnimationFrame(tick);}};
+    const reset=()=>{enabled=false;if(frame)cancelAnimationFrame(frame);frame=0;sec.classList.remove('bn-live');delete sec.dataset.stackProgress;stage.style.removeProperty('--bn-height');pin.parentElement.style.removeProperty('--bn-travel');cards.forEach(c=>{c.style.removeProperty('transform');c.style.removeProperty('opacity');c.style.removeProperty('visibility');});};
+    const measure=()=>{
+      reset();if(!mm.matches)return;
+      // Measure the actual front content instead of cropping long paragraphs.
+      sec.classList.add('bn-measure');const available=innerHeight-86-pin.querySelector('.bn-head').offsetHeight-24;
+      strip=innerWidth<1100?62:54;
+      cardH=Math.max(300,...cards.map(c=>Math.ceil(c.getBoundingClientRect().height)));
+      sec.classList.remove('bn-measure');
+      if(cardH+3*strip>available)return;
+      travel=Math.round(innerHeight*(.55*(cards.length-1)+.2));
+      stage.style.setProperty('--bn-height',(cardH+3*strip)+'px');stage.style.setProperty('--bn-card-height',cardH+'px');
+      pin.parentElement.style.setProperty('--bn-travel',travel+'px');
+      enabled=true;sec.classList.add('bn-live');cur=target();render(cur);
+    };
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure,{passive:true});mm.addEventListener('change',measure);
+    if(document.fonts?.ready)document.fonts.ready.then(measure);measure();
+  })();
+
   /* ---------- Merge published properties (same API and shape the archive uses) ---------- */
   const safeImage = (v) => { try { const u = new URL(v, DASHBOARD); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; } catch { return ''; } };
   const publishedCard = (p) => {

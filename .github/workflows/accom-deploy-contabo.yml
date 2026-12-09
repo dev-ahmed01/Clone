@@ -142,10 +142,10 @@ jobs:
               assert.equal(topDesign.radius,'999px');
               assert.ok(topDesign.height<=62,'compact navigation');
               assert.ok(topDesign.width<=1181&&topDesign.width<width-20,'floating navigation with clear outer gutters');
-              assert.ok(topDesign.blur.includes('blur(16px)'));
-              assert.ok(topDesign.background.includes('0.25'),'translucent hero glass');
+              assert.ok(topDesign.blur.includes('blur(22px)'));
+              assert.ok(topDesign.background.includes('0.52'),'translucent hero glass');
               assert.ok(topDesign.mask.includes('linear-gradient'),'true media alpha fade');
-              assert.ok(Math.abs(topDesign.overlap-(width===1440?84:48))<=2,'highlight cards overlap faded media');
+              assert.ok(Math.abs(topDesign.overlap-(width===1440?104:56))<=2,'highlight cards overlap faded media');
               assert.ok(topDesign.trustGap>=8,'no overlap with search or trust highlights');
               await page.screenshot({path:'homepage-hero-'+width+'.png'});
               if(width===390){const toggle=page.locator('.hn__toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await page.locator('#hn-nav').getByText('Book Accommodation').waitFor({state:'visible'});await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');}
@@ -171,16 +171,7 @@ jobs:
               assert.equal(await page.locator('#enquiry .hm-why__right').evaluate(e=>getComputedStyle(e).position),width===1440?'sticky':'static');
               assert.equal(await page.locator('#offers .pcard__offer').first().evaluate(e=>getComputedStyle(e).backdropFilter),'blur(22px) saturate(1.55)');
               // Exercise empty submission only: no real enquiry is sent.
-              const reviews=page.locator('#enquiry #reviews');
-              assert.equal(await reviews.count(),1);
-              assert.equal(await reviews.locator('li.is-active').count(),1);
-              assert.equal(await reviews.locator('li').count(),4);
-              const firstReview=await reviews.locator('li.is-active').innerText();
-              const reviewHeight=await reviews.evaluate(e=>Math.round(e.getBoundingClientRect().height));
-              await reviews.locator('.hm-review__next').click();
-              assert.notEqual(await reviews.locator('li.is-active').innerText(),firstReview);
-              assert.equal(await reviews.evaluate(e=>Math.round(e.getBoundingClientRect().height)),reviewHeight);
-              assert.equal(await reviews.locator('.hm-review__pause').innerText(),'Play');
+              assert.equal(await page.locator('#enquiry #reviews').count(),0);
               assert.equal(await page.locator('#hm-pprev,#hm-pnext,#hm-go').count(),0);
               assert.equal(await page.locator('#hm-filters .hm-pill[href^="listing-archive.html?"]').count(),await page.locator('#hm-filters .hm-pill').count());
               assert.equal(await page.locator('#hm-enquiry [name="promotions"]').count(),0);
@@ -211,9 +202,10 @@ jobs:
               await page.screenshot({path:'homepage-cards-'+width+'.png'});
               await page.emulateMedia({reducedMotion:'no-preference'});
               if(width===1440){
-                const stack=page.locator('#benefits .bn-row');
-                assert.equal(await stack.first().evaluate(e=>getComputedStyle(e).position),'sticky');
-                await stack.last().evaluate(e=>{const n=e.getBoundingClientRect();window.scrollTo(0,scrollY+n.top-308);});
+                await page.setViewportSize({width:1440,height:1000});
+                await page.waitForFunction(()=>document.querySelector('#benefits').classList.contains('bn-live'));
+                await page.locator('#benefits > .hm-w').evaluate(e=>window.scrollTo(0,scrollY+e.getBoundingClientRect().top-86+parseFloat(e.style.getPropertyValue('--bn-travel'))*.93));
+                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)>2.9);
                 await page.screenshot({path:'homepage-benefits-stack.png'});
               }else{assert.equal(await page.locator('#benefits .bn-row').first().evaluate(e=>getComputedStyle(e).position),'relative');}
               await page.close();

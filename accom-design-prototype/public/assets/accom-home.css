@@ -663,3 +663,54 @@ main{padding-bottom:0}
  #benefits .bn-row-points{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 @media(prefers-reduced-motion:reduce){#benefits .bn-row{position:relative;top:auto}}
+
+/* Property cards: inset rounded photo, consistent rhythm, no card transform that clips the rail. */
+#offers .prail{scrollbar-width:none;padding:5px 5px 12px;margin:-5px -5px -12px;overflow-y:hidden}
+#offers .pcard{transform:none;opacity:1}
+#offers .pcard__link{padding:7px;border-radius:22px;box-shadow:none;border-color:#e8e4e0}
+#offers .pcard__img{border-radius:15px;flex:none}
+#offers .pcard__details{border-top:0;padding:12px 7px 9px;gap:5px}
+#offers .pcard__name{min-height:0;display:block;font-size:20px;line-height:1.2;text-wrap:pretty}
+#offers .pcard__addr{margin:0;font-size:12.5px;line-height:1.5;min-height:3em}
+#offers .pcard__price b{flex-wrap:nowrap}
+#offers .pcard__rate-marker{font-size:9px;margin-left:4px}
+#offers .pcard__link:hover{border-color:#d7cec7;box-shadow:0 3px 9px rgba(16,29,51,.07)}
+/* The true Workspace flip stage: one sticky composition, not individually sticky rows. */
+#benefits .bn-pin{position:relative}
+#benefits .bn-row{position:relative;top:auto;min-height:0;display:block;padding:0;border:0;background:none;box-shadow:none;transform-style:preserve-3d}
+#benefits .bn-face{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:22px 22px 22px 30px;border:1px solid #e9e5e2;border-left:5px solid var(--stack-accent);border-radius:22px;background:linear-gradient(115deg,#fff,#faf9f8);box-shadow:0 12px 32px rgba(22,22,22,.07);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#benefits .bn-back{display:none}
+#benefits .bn-row-photo{min-height:230px}
+#benefits .bn-row-heading{min-height:0}
+#benefits .bn-live-placeholder{display:none}
+#benefits.bn-live>.hm-w{padding-bottom:var(--bn-travel)}
+#benefits.bn-live .bn-pin{position:sticky;top:86px}
+#benefits.bn-live .bn-rows{height:var(--bn-height);display:block;padding:0;perspective:2200px;isolation:auto}
+#benefits.bn-live .bn-row{position:absolute;inset:0 0 auto;height:var(--bn-card-height);z-index:calc(var(--stack-i) + 1);will-change:transform,opacity}
+#benefits.bn-live .bn-face{height:100%;position:relative}
+#benefits.bn-live .bn-back{display:flex;position:absolute;inset:0;align-items:center;padding:32px 42px;border-radius:22px;border-left:5px solid var(--stack-accent);background:radial-gradient(ellipse at left,color-mix(in srgb,var(--stack-accent) 25%,#201b1b),#161616 72%);color:white;font:700 clamp(27px,3.8vw,52px)/1.12 var(--hm-head);letter-spacing:-.035em;transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#benefits:is(.bn-measure,.bn-live) .bn-head{margin-bottom:18px}
+#benefits:is(.bn-measure,.bn-live) .bn-intro,#benefits:is(.bn-measure,.bn-live) .bn-sub{display:none}
+#benefits:is(.bn-measure,.bn-live) .bn-face{padding:16px 20px 16px 26px;gap:18px}
+#benefits:is(.bn-measure,.bn-live) .bn-row-photo{min-height:215px}
+#benefits:is(.bn-measure,.bn-live) .bn-row-text{gap:8px}
+#benefits:is(.bn-measure,.bn-live) .bn-row-desc{font-size:13px;line-height:1.5}
+#benefits:is(.bn-measure,.bn-live) .bn-row-points li{font-size:12px;line-height:1.35}
+#benefits:is(.bn-measure,.bn-live) .bn-row-points{gap:8px 12px}
+#benefits:is(.bn-measure,.bn-live) .bn-row-note{font-size:11px;line-height:1.4}
+@media(max-width:900px){#benefits .bn-face{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px}#benefits .bn-row-photo{min-height:0;aspect-ratio:3/2;height:auto}}
+/* Why Us: calm proof strip, founder message and an intentional enquiry hierarchy. */
+#enquiry .hm-why{gap:clamp(24px,4vw,56px)}
+#enquiry .hm-why__intro{max-width:45em;margin:12px 0 0}
+#enquiry .hm-stat{background:#fff;padding:15px 0;gap:0;border-block:1px solid #e9e5e2;border-radius:0;margin-top:22px}
+#enquiry .hm-stat li{background:none;border:0;border-right:1px solid #e9e5e2;border-radius:0;padding:4px 14px;gap:4px;color:var(--hm-ink)}
+#enquiry .hm-stat li:first-child{padding-left:0}#enquiry .hm-stat li:last-child{border-right:0}
+#enquiry .hm-stat b{color:var(--hm-red);font-size:clamp(23px,2.7vw,36px)}
+#enquiry .hm-stat span{color:var(--hm-muted)}
+#enquiry .hm-founder{margin-top:22px;border:1px solid #eee8e3;background:#faf8f5;padding:20px;border-radius:18px}
+#enquiry .hm-founder__head svg{display:none}
+#enquiry .hm-founder__by{padding-top:12px;border-top:1px solid #e9e5e2}
+#enquiry .hm-shell{border-radius:22px;padding:clamp(20px,2.6vw,32px)}
+#enquiry .hm-shell__head p{max-width:38em}
+#enquiry .hm-form--simple .hm-submit{width:100%;min-height:46px;border-radius:12px}
+@media(max-width:600px){#enquiry .hm-stat li{padding-inline:8px}#enquiry .hm-founder{padding:16px}}

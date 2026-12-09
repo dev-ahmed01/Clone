@@ -63,7 +63,7 @@ test('enquiry form never fakes a successful send',async()=>{
  assert.doesNotMatch(js,/localStorage/);
  for(const f of ['firstName','lastName','phone','phoneCountry','email','city','occupyingIn','connectIn','source','consent']) assert.ok(html.includes('name="'+f+'"'),f);
  for(const f of ['weeklyBudget','budget','message','roomType','university']) assert.ok(!html.slice(html.indexOf('id="hm-enquiry"')).includes('name="'+f+'"'),'removed field '+f);
- assert.match(html,/<span>Submit<\/span>/);
+ assert.ok(html.includes('<span>Request assistance</span>'));
 });
 
 test('homepage floating glass navigation and mobile controls',async()=>{
@@ -71,7 +71,7 @@ test('homepage floating glass navigation and mobile controls',async()=>{
  assert.match(html,/id="hn"/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);
  assert.match(html,/class="hn__link site-nav-login" href="login.html"/);
  assert.match(html,/aria-controls="hn-nav" aria-expanded="false"/);
- assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(16px) saturate(165%)'));assert.ok(css.includes('width:min(1180px,calc(100% - 64px))'));assert.ok(css.includes('--hn-h:60px'));
+ assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(22px) saturate(135%)'));assert.ok(css.includes('width:min(1120px,calc(100% - 64px))'));assert.ok(css.includes('--hn-h:60px'));
  assert.ok(css.includes('.uk-hero__media{-webkit-mask-image:linear-gradient'));assert.ok(css.includes('rgba(10,20,34,.68)'));
  assert.match(js,/aria-expanded/);assert.match(js,/Escape/);
 });
@@ -194,20 +194,20 @@ test('benefits retain all four original Accom benefits in the managed-office sta
  assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
  assert.match(sec,/right to work in the UK/);assert.match(sec,/availability depends on your university/);
  const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
- assert.ok(css.includes('position:sticky;top:calc(86px + var(--stack-i)*74px)'));assert.ok(css.includes('border-left:5px solid var(--stack-accent)'));
+ assert.ok(css.includes('bn-pin{position:sticky;top:86px}'));assert.ok(css.includes('border-left:5px solid var(--stack-accent)'));
  assert.ok(css.includes('prefers-reduced-motion:no-preference'));
  assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
  for(const f of ['benefit-consultant','benefit-ambassadors','benefit-cashback','benefit-careers']) assert.ok(sec.includes(f+'.webp'),f);
  assert.match(sec,/Consult an expert/);
 });
 
-test('why us: original punchline, three statistics, founder note and anonymous student voices beside a simple eight-field form',async()=>{
+test('why us: original punchline, three statistics, founder note beside a simple eight-field form',async()=>{
  const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');
  const sec=html.slice(html.indexOf('id="enquiry"'),html.indexOf('</main>'));
  assert.match(sec,/More than just<\/span> an accommodation booking platform!/);
  for(const s of ['4.9','Rated on Google','4200+','Rooms listed','100+','Students supported']) assert.ok(sec.includes('>'+s+'<'),s);
  assert.match(sec,/every 3rd student I spoke to was facing the same issues/);assert.match(sec,/M\. Amaan Mirza/);assert.match(sec,/Founder, Emlen Group/);assert.match(sec,/founder-amaan-mirza\.webp/);
- assert.equal((sec.match(/<li><q>/g)||[]).length,4);assert.match(sec,/Anonymous student feedback/);
+ assert.doesNotMatch(sec,/id="reviews"|Anonymous student feedback/);
  assert.doesNotMatch(sec,/★|rating-stars|<cite/);                                       // no invented names or star ratings
  const fields=[...sec.matchAll(/<(?:input|select)[^>]*name="(\w+)"/g)].map(m=>m[1]).filter(n=>!['intent','consent','promotions'].includes(n));
  assert.deepEqual(fields,['firstName','lastName','phoneCountry','phone','email','city','occupyingIn','connectIn','source']);
@@ -229,9 +229,9 @@ test('why us: original punchline, three statistics, founder note and anonymous s
 
 test('hero image dissolves beneath the cards into a shared white canvas',async()=>{
  const top=await read('assets/accom-home-top.css'),css=await read('assets/accom-home.css');
- assert.ok(top.includes('mask-image:linear-gradient(to bottom,#000 0%,#000 54%'));
+ assert.ok(top.includes('mask-image:linear-gradient(to bottom,#000 0%,#000 48%'));
  assert.ok(top.includes('transparent 100%)'));
- assert.ok(top.includes('--hero-overlap:84px'));assert.ok(top.includes('--hero-overlap:48px'));
+ assert.ok(top.includes('--hero-overlap:104px'));assert.ok(top.includes('--hero-overlap:56px'));
  assert.ok(css.includes('margin-top:calc(-1 * var(--hero-overlap,84px))'));
  assert.ok(css.includes('background:transparent'));
 });
@@ -335,17 +335,9 @@ test('five formerly duplicated room images use distinct property-specific source
  assert.match(js,/if \(p\.isDemo && !p\.preview\) return \[\]/);
 });
 
-test('Why Us contains the four original reviews in one Workspace-style rotating card',async()=>{
- const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
- const why=html.slice(html.indexOf('id="enquiry"'),html.indexOf('</section>',html.indexOf('id="enquiry"')));
- assert.match(why,/hm-founder[^]*id="reviews"[^]*id="hm-enquiry"/);
- assert.equal((why.match(/<li><q>/g)||[]).length,4);
- assert.doesNotMatch(html,/<section[^>]*id="reviews"/);
- assert.match(why,/hm-review__pause/);assert.match(why,/hm-review__next/);
- assert.match(css,/grid-area:1\/1;visibility:hidden/);assert.match(css,/opacity \.22s ease/);
- assert.doesNotMatch(css,/@keyframes hm-voices-scroll/);
- assert.match(js,/window\.setInterval\(advance, 4000\)/);
- assert.match(js,/paused = reduce/);assert.match(js,/document\.hidden/);
+test('Why Us removes the review carousel and retains founder and enquiry',async()=>{
+ const html=await read('index.html'),js=await read('assets/accom-home.js');
+ assert.doesNotMatch(html,/id="reviews"/);assert.ok(html.includes('hm-founder'));assert.ok(html.includes('Request assistance'));assert.doesNotMatch(js,/showReview|hm-review__next/);
 });
 
 test('enquiry form is minimal with accessible labels, unified phone control and preserved fields',async()=>{
@@ -398,7 +390,7 @@ test('homepage footer matches property-page wordmark layout and indicative rate 
 
 test('homepage uses clean section wrappers, hidden rail scrollbar and aligned enquiry columns',async()=>{
  const css=await read('assets/accom-home.css');
- assert.match(css,/#offers \.prail\{scrollbar-width:none;padding:2px;margin:-2px\}/);
+ assert.ok(css.includes('scrollbar-width:none;padding:5px 5px 12px'));
  assert.match(css,/#offers \.prail::-webkit-scrollbar\{display:none\}/);
  assert.match(css,/#home-sections>\.hm-sec>\.hm-w\{margin-block:0\}/);
  assert.match(css,/#enquiry \.hm-shell\{justify-content:flex-start/);
@@ -421,5 +413,7 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  assert.ok(css.includes('left:var(--mx,50%)'));assert.match(top,/pointerenter/);assert.match(top,/pointerleave/);
  assert.ok(css.includes('#offers .pcard__details{flex:1;min-width:0;border-top:'));assert.ok(js.includes('class="pcard__details"'));
  assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok(css.includes('#benefits{overflow:visible}'));
- assert.ok(css.includes('position:sticky;top:calc(86px + var(--stack-i)*74px)'));assert.match(js,/More cities to explore/);
+ assert.ok(css.includes('bn-pin{position:sticky;top:86px}'));assert.match(js,/More cities to explore/);
 });
+
+test('benefits use pinned flip faces and native scroll progress',async()=>{const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');assert.equal((html.match(/class="bn-back"/g)||[]).length,4);assert.ok(js.includes('rotateX('));assert.ok(js.includes('requestAnimationFrame(tick)'));assert.ok(css.includes('bn-pin{position:sticky;top:86px}'));});
