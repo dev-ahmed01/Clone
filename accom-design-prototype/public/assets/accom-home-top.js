@@ -3,9 +3,13 @@
  const nav=document.getElementById('hn'),hero=document.querySelector('.uk-hero'),toggle=nav?.querySelector('.hn__toggle');
  if(nav){
   let ticking=false;
-  const update=()=>{ticking=false;nav.classList.toggle('is-scrolled',scrollY>Math.max(hero?hero.offsetHeight-90:40,40));};
+  const update=()=>{ticking=false;nav.classList.toggle('is-scrolled',hero ? hero.getBoundingClientRect().bottom < hero.offsetHeight*.34+nav.getBoundingClientRect().bottom : scrollY>40);};
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   addEventListener('resize',update,{passive:true});update();
+  if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches){
+   nav.addEventListener('pointermove',e=>{const r=nav.getBoundingClientRect();nav.style.setProperty('--glass-x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');});
+   nav.addEventListener('pointerleave',()=>nav.style.removeProperty('--glass-x'));
+  }
   if(toggle){
    nav.classList.add('has-nav-toggle');
    const setOpen=open=>{nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');};
@@ -13,7 +17,7 @@
    nav.querySelectorAll('.hn__nav a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
    document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))setOpen(false);});
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){setOpen(false);toggle.focus();}});
-   matchMedia('(min-width:721px)').addEventListener('change',e=>{if(e.matches)setOpen(false);});
+   matchMedia('(min-width:821px)').addEventListener('change',e=>{if(e.matches)setOpen(false);});
   }
  }
  const grid=document.getElementById('hm-dif');if(!grid)return;

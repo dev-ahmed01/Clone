@@ -71,8 +71,8 @@ test('homepage floating glass navigation and mobile controls',async()=>{
  assert.match(html,/id="hn"/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);
  assert.match(html,/class="hn__link site-nav-login" href="login.html"/);
  assert.match(html,/aria-controls="hn-nav" aria-expanded="false"/);
- assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(28px) saturate(190%)'));
- assert.ok(css.includes('.uk-hero__media::after'));assert.ok(css.includes('rgba(10,20,34,.68)'));
+ assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(16px) saturate(165%)'));assert.ok(css.includes('width:min(1180px,calc(100% - 64px))'));assert.ok(css.includes('--hn-h:60px'));
+ assert.ok(css.includes('.uk-hero__media{-webkit-mask-image:linear-gradient'));assert.ok(css.includes('rgba(10,20,34,.68)'));
  assert.match(js,/aria-expanded/);assert.match(js,/Escape/);
 });
 
@@ -227,11 +227,13 @@ test('why us: original punchline, three statistics, founder note and anonymous s
  const codes=await read('assets/country-codes.js');assert.ok((codes.match(/\|/g)||[]).length>300);assert.match(codes,/GB\|United Kingdom\|44/);assert.match(codes,/IN\|India\|91/);
 });
 
-test('hero fills the first desktop screen, leaving only the card headline bands and a small overlap',async()=>{
+test('hero image dissolves beneath the cards into a shared white canvas',async()=>{
  const top=await read('assets/accom-home-top.css'),css=await read('assets/accom-home.css');
- assert.match(top,/@media\(min-width:1001px\)\{\.uk-hero\{min-height:clamp\(560px,calc\(100svh - 64px\),1020px\)/);
- assert.match(css,/\.hm-sec\.hm-dif\{position:relative;z-index:3;margin-top:-22px/);        // 22px overlap, normal flow
- assert.doesNotMatch(css.match(/\.hm-sec\.hm-dif\{[^}]*\}/)[0],/position:absolute|transform|translate/);   // overlap by negative margin only
+ assert.ok(top.includes('mask-image:linear-gradient(to bottom,#000 0%,#000 54%'));
+ assert.ok(top.includes('transparent 100%)'));
+ assert.ok(top.includes('--hero-overlap:84px'));assert.ok(top.includes('--hero-overlap:48px'));
+ assert.ok(css.includes('margin-top:calc(-1 * var(--hero-overlap,84px))'));
+ assert.ok(css.includes('background:transparent'));
 });
 
 test('city tiles show only the destination and share one right-facing chevron component',async()=>{

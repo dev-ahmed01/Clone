@@ -48,7 +48,7 @@ main{padding-bottom:0}
 /* ---------- 02 The Accom difference: five cards starting exactly at the hero's bottom edge, static grid ---------- */
 
 .hm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.hm-sec.hm-dif{position:relative;z-index:3;margin-top:-22px;padding:0 0 var(--hm-section-space)}
+.hm-sec.hm-dif{position:relative;z-index:3;margin-top:calc(-1 * var(--hero-overlap,84px));padding:0 0 var(--hm-section-space);background:transparent}
 .dif{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
 .dif__card{position:relative;min-width:0;display:flex;flex-direction:column;gap:16px;padding:12px 12px 24px;border:1px solid #eee9e5;border-radius:30px;isolation:isolate;overflow:hidden;color:#161616;background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,255,255,.86));box-shadow:0 22px 54px rgba(56,37,28,.08),inset 0 1px #fff;transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease}
 .dif__card::before{content:"";position:absolute;z-index:-1;left:var(--mx,50%);top:var(--my,100%);width:300%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#ed2024 0%,#ed2024 55%,#d11a1e 100%);transform:translate(-50%,-50%) scale(0);transition:transform .8s cubic-bezier(.65,0,.25,1),left .8s cubic-bezier(.65,0,.25,1),top .8s cubic-bezier(.65,0,.25,1);pointer-events:none}
@@ -69,7 +69,7 @@ main{padding-bottom:0}
 @media(max-width:1199px){.dif{grid-template-columns:repeat(6,minmax(0,1fr))}.dif__card{grid-column:span 2}.dif__card:nth-child(n+4){grid-column:span 3}}
 @media(max-width:899px){.dif{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.dif__card,.dif__card:nth-child(n+4){grid-column:auto}.dif__card:last-child{grid-column:1/-1}}
 @media(max-width:559px){.dif{grid-template-columns:minmax(0,1fr)}.dif__card:last-child{grid-column:auto}.dif__card h3{min-height:70px;font-size:21px}}
-@media(max-width:700px){.hm-sec.hm-dif{margin-top:-14px}}
+/* The shared overlap token is defined with the hero, including mobile. */
 @media(prefers-reduced-motion:reduce){.dif__card,.dif__card *,.dif__card::before{animation:none!important;transition:none!important}}
 
 /* ---------- 03 City discovery: static photographic grid, liquid-glass labels (Workspace .office-tile / .office-glass) ---------- */
