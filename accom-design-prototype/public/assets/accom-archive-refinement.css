@@ -123,3 +123,25 @@ html body .archive-menu-options{max-height:min(260px,38dvh);scrollbar-width:thin
 html body .archive-menu-options button{border-radius:10px;min-height:36px;padding:8px 12px;font-size:13px}
 html body .archive-menu-options button[aria-selected=false]:hover,html body .archive-menu-options button[aria-selected=false]:focus-visible{background:#f4f4f5;color:var(--navy)}
 html body .archive-menu-options button[aria-selected=true]{background:#fff2f2;color:#ed2024}
+
+/* Mobile destination menus use the toolbar width, not the narrow trigger width.
+   Keep the approved pill row intact and give real touch/keyboard access to options. */
+html body .archive-pill-row :is(.archive-pill,#reset):focus-visible{outline:2px solid #ed2024;outline-offset:2px}
+html body .archive-menu-search:focus-within{outline:2px solid #ed2024;outline-offset:1px}
+html body .archive-menu-options button:focus-visible,html body .archive-menu>[role=option]:focus-visible{outline:2px solid #ed2024;outline-offset:-2px}
+@media(max-width:560px){
+ html body.archive-page .filter-shell .archive-pill-row{position:relative}
+ html body.archive-page .archive-pill-row .archive-choice{position:static}
+ html body.archive-page .archive-pill-row .archive-choice .archive-menu,
+ html body.archive-page .archive-pill-row .archive-choice .archive-menu.align-right{left:0;right:0;top:calc(100% + 8px);width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+ html body.archive-page .archive-menu-search input{font-size:16px}
+ html body.archive-page .archive-pill-row .archive-menu [role=option]{min-height:44px;font-size:13px}
+ html body.archive-page .archive-menu-options{max-height:min(280px,40dvh)}
+ html body.archive-page .archive-pill-row .archive-menu [role=option] span{white-space:normal;overflow-wrap:anywhere;text-align:left}
+}
+@media(max-width:359px){
+ html body.archive-page .filter-shell .archive-pill-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ html body.archive-page .filter-shell .archive-pill-row .archive-choice .archive-trigger{width:100%}
+ html body.archive-page .filter-shell .archive-pill-row .archive-all{grid-column:1/3;width:100%;justify-content:center}
+ html body.archive-page .filter-shell .archive-pill-row #reset{width:100%}
+}

@@ -277,6 +277,13 @@ jobs:
               const radii=await page.locator('.archive-pill-row .archive-pill:visible,.archive-search-row .search').evaluateAll(es=>es.map(e=>({radius:parseFloat(getComputedStyle(e).borderTopLeftRadius),height:e.getBoundingClientRect().height})));assert.ok(radii.every(r=>r.radius>=r.height/2),'all archive controls are genuinely rounded pills');
               if(width>820){const image=page.locator('#cards .property .media img').first();const src=await image.getAttribute('src');await image.hover();await page.waitForTimeout(2000);assert.equal(await image.getAttribute('src'),src,'cover remains static on hover');}
               await page.locator('#cityTrigger').click();
+              if(width===390){
+                const menu=await page.locator('#cityMenu').boundingBox();
+                const toolbar=await page.locator('.archive-pill-row').boundingBox();
+                assert.ok(menu&&toolbar&&menu.x>=0&&menu.x+menu.width<=width+1,'city menu fits mobile viewport');
+                assert.ok(Math.abs(menu.width-toolbar.width)<=2,'city menu uses mobile toolbar width');
+                assert.ok(await page.locator('#cityMenu [role=option]:visible').first().evaluate(e=>e.getBoundingClientRect().height>=44),'mobile option touch target');
+              }
               await page.locator('#cityMenu input').fill('Birmingham');
               assert.equal(await page.locator('#cityMenu [role=option]:visible').count(),1);
               await page.locator('#cityMenu [role=option]:visible').click();
@@ -284,6 +291,13 @@ jobs:
               await page.locator('#reset').click();
               assert.equal(await page.locator('#city').inputValue(),'');
               await page.locator('#universityTrigger').click();
+              if(width===390){
+                const menu=await page.locator('#universityMenu').boundingBox();
+                const toolbar=await page.locator('.archive-pill-row').boundingBox();
+                assert.ok(menu&&toolbar&&menu.x>=0&&menu.x+menu.width<=width+1,'university menu fits mobile viewport');
+                assert.ok(Math.abs(menu.width-toolbar.width)<=2,'university menu uses mobile toolbar width');
+                assert.ok(await page.locator('#universityMenu [role=option]:visible').first().evaluate(e=>e.getBoundingClientRect().height>=44),'mobile option touch target');
+              }
               await page.locator('#universityMenu input').fill('Kingston');
               assert.ok(await page.locator('#universityMenu [role=option]:visible').count()>0);
               await page.locator('#universityMenu [role=option]:visible').first().click();
