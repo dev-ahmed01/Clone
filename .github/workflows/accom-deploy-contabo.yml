@@ -150,7 +150,12 @@ jobs:
               await page.screenshot({path:'homepage-hero-'+width+'.png'});
               if(width===390){const toggle=page.locator('.hn__toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await page.locator('#hn-nav').getByText('Book Accommodation').waitFor({state:'visible'});await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');}
               assert.equal(await page.locator('#difference .dif__marker').count(),5);
-              assert.equal(await page.locator('#cities .cty__more').innerText(),'Explore all cities');
+              assert.equal(await page.locator('#cities .cty__more .cty__txt').innerText(),'Explore all cities');
+              assert.ok(await page.locator('#cities .cty__more li').count()>=4);
+              assert.equal(await page.locator('#hm-price-note').count(),0);
+              assert.equal(await page.locator('#offers .prail__tools a').innerText(),'View all accommodation');
+              const alignment=await page.locator('#offers .pcard__details').evaluateAll(cards=>cards.map(c=>Math.abs(c.querySelector('.pcard__name').getBoundingClientRect().left-c.querySelector('.pcard__addr span').getBoundingClientRect().left)));assert.ok(alignment.every(v=>v<1));
+              assert.equal(await page.locator('#benefits .bn-row').count(),4);
               assert.equal(await page.locator('#offers .pcard__details').count(),report.cards.length);
               assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));
               const rhythm=await page.evaluate(()=>{
@@ -204,6 +209,13 @@ jobs:
               console.log(width,'enquiry default, dropdowns and stable validation verified');
               await page.locator('#offers').scrollIntoViewIfNeeded();
               await page.screenshot({path:'homepage-cards-'+width+'.png'});
+              await page.emulateMedia({reducedMotion:'no-preference'});
+              if(width===1440){
+                const stack=page.locator('#benefits .bn-row');
+                assert.equal(await stack.first().evaluate(e=>getComputedStyle(e).position),'sticky');
+                await stack.last().evaluate(e=>{const n=e.getBoundingClientRect();window.scrollTo(0,scrollY+n.top-308);});
+                await page.screenshot({path:'homepage-benefits-stack.png'});
+              }else{assert.equal(await page.locator('#benefits .bn-row').first().evaluate(e=>getComputedStyle(e).position),'relative');}
               await page.close();
             }
           } finally { await browser.close(); }
@@ -217,3 +229,4 @@ jobs:
           path: |
             accom-design-prototype/homepage-cards-*.png
             accom-design-prototype/homepage-hero-*.png
+            accom-design-prototype/homepage-benefits-stack.png

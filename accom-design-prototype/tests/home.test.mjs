@@ -181,12 +181,12 @@ test('how-to-book illustration uses the Workspace timing architecture, with ever
  assert.doesNotMatch(sec,/collect.{0,30}payment/i);
 });
 
-test('benefits are exactly the four original Accom benefits in alternating editorial rows with no card shells',async()=>{
+test('benefits retain all four original Accom benefits in the managed-office stack',async()=>{
  const html=await read('index.html'),css=await read('assets/accom-home.css');
  const sec=html.slice(html.indexOf('id="benefits"'),html.indexOf('id="enquiry"'));
  const rows=[...sec.matchAll(/<article class="bn-row"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
  assert.equal(rows.length,4);
- assert.deepEqual(rows.map(r=>r.match(/data-side="(\w+)"/)[1]),['left','right','left','right']);
+ assert.deepEqual(rows.map(r=>r.match(/data-accent="(\w+)"/)[1]),['red','yellow','red','yellow']);
  for(const r of rows) assert.equal((r.match(/<li>/g)||[]).length,4);
  const imgs=rows.map(r=>r.match(/<img src="([^"]+)"/)[1]);assert.equal(new Set(imgs).size,4);
  for(const h of ['Guidance by a dedicated consultant, not by a sales agent','Book here, meet us there','Earn cashback &amp; offers','Work opportunities for international students']) assert.ok(sec.includes(h),h);
@@ -194,8 +194,8 @@ test('benefits are exactly the four original Accom benefits in alternating edito
  assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
  assert.match(sec,/right to work in the UK/);assert.match(sec,/availability depends on your university/);
  const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
- assert.match(b,/gap:clamp\(24px,3\.2vw,44px\)/);assert.match(b,/gap:clamp\(40px,4\.4vw,56px\)/);assert.match(b,/aspect-ratio:3\/2/);assert.match(css,/\.bn-row-photo\{aspect-ratio:4\/3\}/);assert.match(b,/border-radius:22px/);
- assert.doesNotMatch(b,/\.bn-row\{[^}]*(box-shadow|border:|background)/);                // continuous white canvas, no shells
+ assert.ok(css.includes('position:sticky;top:calc(86px + var(--stack-i)*74px)'));assert.ok(css.includes('border-left:5px solid var(--stack-accent)'));
+ assert.ok(css.includes('prefers-reduced-motion:no-preference'));
  assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
  for(const f of ['benefit-consultant','benefit-ambassadors','benefit-cashback','benefit-careers']) assert.ok(sec.includes(f+'.webp'),f);
  assert.match(sec,/Consult an expert/);
@@ -250,7 +250,7 @@ test('offers rail has no statistic filler, aligned price rows and an isolated lo
  const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),html=await read('index.html'),ignore=await readFile(new URL('../.gitignore',import.meta.url),'utf8');
  assert.doesNotMatch(js,/pcard--all/);assert.doesNotMatch(css,/pcard--all/);
  const head=html.slice(html.indexOf('id="offers"'),html.indexOf('id="hm-props"'));
- assert.match(head,/View all homes/);assert.doesNotMatch(head,/id="hm-pprev"|id="hm-pnext"/);
+ assert.match(head,/View all accommodation/);assert.doesNotMatch(head,/id="hm-pprev"|id="hm-pnext"/);
  assert.match(css,/\.pcard__link\{[^}]*display:flex/);assert.match(css,/\.pcard__img\{[^}]*aspect-ratio:4\/3/);
  // preview mode: only on a local hostname AND an explicit query, loaded from a git-ignored file that index.html never references
  assert.match(js,/\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(location\.hostname\)/);
@@ -392,7 +392,7 @@ test('homepage footer matches property-page wordmark layout and indicative rate 
  assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
  assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
- assert.ok(js.includes('<small>Starting from</small>'));assert.match(js,/Estimated, unconfirmed price/);assert.ok(html.includes('id="hm-price-note"'));
+ assert.ok(js.includes('<small>Starting from</small>'));assert.match(js,/Estimated, unconfirmed price/);assert.ok(!html.includes('id="hm-price-note"'));assert.ok(js.includes('>Indicative</span>'));
  assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
 });
 
@@ -420,6 +420,6 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  const css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js'),top=await read('assets/accom-home-top.js');
  assert.ok(css.includes('left:var(--mx,50%)'));assert.match(top,/pointerenter/);assert.match(top,/pointerleave/);
  assert.ok(css.includes('#offers .pcard__details{flex:1;min-width:0;border-top:'));assert.ok(js.includes('class="pcard__details"'));
- assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok(css.includes('#benefits{overflow-x:clip}'));
- assert.ok(js.includes("matchMedia('(max-width:760px)').matches ? 24 : 48"));
+ assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok(css.includes('#benefits{overflow:visible}'));
+ assert.ok(css.includes('position:sticky;top:calc(86px + var(--stack-i)*74px)'));assert.match(js,/More cities to explore/);
 });

@@ -76,6 +76,7 @@
   }
 };
   const GUIDE_ORDER = ['Coventry', 'Nottingham', 'Birmingham', 'Leeds', 'Glasgow'];
+  const ALSO_COVERED = ['Edinburgh', 'London', 'Leicester', 'Cardiff', 'Sheffield'];
   const ORIGINAL = 'https://accombyemlen.com';
   const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-');
   function renderCities() {
@@ -93,7 +94,8 @@
         (g.img ? '<img src="assets/' + esc(g.img) + '" alt="' + esc(g.alt || name) + '" style="object-position:' + esc(g.pos || '50% 50%') + '" loading="lazy" decoding="async">' : '') +
         '<span class="cty__glass"><span class="cty__txt"><b>' + esc(name) + '</b></span>' + cityArrow() + '</span></a>';
     });
-    cards.push('<a class="cty__card cty__more hm-reveal" style="--i:1" href="' + ORIGINAL + '/city" target="_blank" rel="noopener noreferrer" aria-label="Explore all cities (opens accombyemlen.com in a new tab)"><span class="cty__glass"><span class="cty__txt"><b>Explore all cities</b></span>' + cityArrow() + '</span></a>');
+    const more = [...new Set([...ALSO_COVERED,...supported,...GUIDE_ORDER])].filter(n=>!names.includes(n));
+    cards.push('<a class="cty__card cty__more hm-reveal" style="--i:1" href="' + ORIGINAL + '/city" target="_blank" rel="noopener noreferrer" aria-label="Explore all cities (opens accombyemlen.com in a new tab)"><div class="cty__more-copy"><h3>More cities to explore</h3><ul>' + more.slice(0,6).map(n=>'<li>'+esc(n)+'</li>').join('') + '</ul>' + (more.length>6?'<p class="cty__more-count">+'+(more.length-6)+' more</p>':'') + '</div><span class="cty__glass"><span class="cty__txt"><b>Explore all cities</b></span>' + cityArrow() + '</span></a>');
     host.innerHTML = cards.join('');
     observe(host);
   }
@@ -113,14 +115,13 @@
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : '') +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week</i>' + (p.isDemo ? '<sup class="pcard__rate-marker" aria-label="Estimated, unconfirmed price" aria-describedby="hm-price-note">*</sup>' : '') + '</b>') +
+        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week</i>' + (p.isDemo ? '<span class="pcard__rate-marker" aria-label="Estimated, unconfirmed price" title="Estimated, unconfirmed price">Indicative</span>' : '') + '</b>') +
         '</div></div></div>' +
         '<div class="pcard__details"><h3 class="pcard__name">' + esc(p.name) + '</h3>' +
-        '<p class="pcard__addr">' + PIN + '<span>' + esc(p.address || cityOf(p)) + '</span></p></div>' +
+        '<p class="pcard__addr"><span>' + esc(p.address || cityOf(p)) + '</span></p></div>' +
         '</a></article>';
     });
     host.innerHTML = cards.join('');
-    const rateNote=document.getElementById('hm-price-note');if(rateNote)rateNote.hidden=!ranked.some(p=>p.isDemo&&weekly(p)!=null);
     // A remote image may be removed or refuse embedding. Never substitute an unrelated room.
     host.querySelectorAll('.pcard__img img').forEach((img) => {
       const unavailable = () => {
@@ -390,35 +391,7 @@
     sec._hsSeek = (p) => { armed = false; render(p); };     // documented test hook: jump the timeline to a progress value (0..1)
   })();
 
-  /* ---------- 08 Benefits: reveal adapted from Workspace one-person-approved-benefits.js (no pinning, content never gated) ---------- */
-  (() => {
-    const sec = document.getElementById('benefits');
-    if (!sec || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const prep = (el, x, y, duration, delay) => { if (!el) return null; el.style.opacity = '0'; el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; return { el, x, y, duration, delay }; };
-    const play = ({ el, x, y, duration, delay }) => {
-      const frames = Array.from({ length: 61 }, (_, i) => { const t = i / 60, q = (1 - t) ** 4; return { offset: t, opacity: 1 - q, transform: 'translate(' + x * q + 'px,' + y * q + 'px)' }; });
-      const a = el.animate(frames, { duration, delay, fill: 'both', easing: 'linear' });
-      a.onfinish = () => { el.style.removeProperty('opacity'); el.style.removeProperty('transform'); a.cancel(); };
-    };
-    const pending = [];
-    const register = (el, threshold, items) => pending.push({ el, threshold, items: items.filter(Boolean), played: false });
-    const lines = [...sec.querySelectorAll('.bn-heading-line')];
-    register(sec, 0.78, [...lines.map((el, i) => prep(el, 0, 30, 700, i * 120)), prep(sec.querySelector('.bn-sub'), 0, 20, 600, 570), prep(sec.querySelector('.bn-intro'), 0, 20, 600, 650), prep(sec.querySelector('.bn-head > .hm-cta'), 0, 20, 600, 720)]);
-    sec.querySelectorAll('.bn-row').forEach((row) => {
-      const travel = matchMedia('(max-width:760px)').matches ? 24 : 48;
-      const dx = row.dataset.side === 'right' ? travel : -travel;
-      register(row, 0.86, [prep(row.querySelector('.bn-row-photo'), -dx, 0, 750, 0), prep(row.querySelector('.bn-row-heading'), 0, 26, 600, 450), prep(row.querySelector('.bn-row-desc'), 0, 18, 600, 750), prep(row.querySelector('.bn-row-points'), 0, 18, 600, 830), prep(row.querySelector('.bn-row-note'), 0, 18, 600, 900)]);
-    });
-    let raf = 0;
-    function check() {
-      raf = 0;
-      for (const p of pending) if (!p.played && p.el.getBoundingClientRect().top <= innerHeight * p.threshold) { p.played = true; p.items.forEach(play); }
-      if (pending.every((p) => p.played)) { removeEventListener('scroll', schedule); removeEventListener('resize', schedule); }
-    }
-    function schedule() { if (!raf) raf = requestAnimationFrame(check); }
-    addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule, { passive: true }); schedule();
-  })();
-
+  /* ---------- 08 Benefits: native CSS sticky stack, no scroll hijacking. ---------- */
   /* ---------- Merge published properties (same API and shape the archive uses) ---------- */
   const safeImage = (v) => { try { const u = new URL(v, DASHBOARD); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; } catch { return ''; } };
   const publishedCard = (p) => {
