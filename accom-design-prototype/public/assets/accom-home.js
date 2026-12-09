@@ -115,10 +115,10 @@
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : '') +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week</i>' + (p.isDemo ? '<span class="pcard__rate-marker" aria-label="Estimated, unconfirmed price" title="Estimated, unconfirmed price">Indicative</span>' : '') + '</b>') +
+        (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week</i>' + '</b>') +
         '</div></div></div>' +
         '<div class="pcard__details"><h3 class="pcard__name">' + esc(p.name) + '</h3>' +
-        '<p class="pcard__addr"><span>' + esc(p.address || cityOf(p)) + '</span></p></div>' +
+        '<p class="pcard__addr"><span>' + esc(p.address || cityOf(p)) + '</span></p>' + (p.isDemo && price!=null ? '<small class="pcard__rate-status" aria-label="Estimated, unconfirmed price">Estimated rate</small>' : '') + '</div>' +
         '</a></article>';
     });
     host.innerHTML = cards.join('');
@@ -353,32 +353,32 @@
   (() => {
     const sec=document.getElementById('benefits'),pin=sec?.querySelector('.bn-pin'),stage=sec?.querySelector('.bn-rows');
     if(!stage||!pin)return;
-    const cards=[...stage.querySelectorAll('.bn-row')],mm=matchMedia('(min-width:901px) and (min-height:650px) and (prefers-reduced-motion: no-preference)');
+    const cards=[...stage.querySelectorAll('.bn-row')],mm=matchMedia('(min-width:901px) and (min-height:480px) and (prefers-reduced-motion: no-preference)');
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),E=t=>t*t*t*(t*(t*6-15)+10);
-    let frame=0,cur=0,last=0,enabled=false,strip=54,cardH=0,travel=0;
+    let frame=0,cur=0,last=0,enabled=false,strip=48,cardH=0,travel=0,stickyTop=86;
     const render=p=>{
       cards.forEach((c,i)=>{
         const a=i===0?1:clamp(p-(i-1),0,1),e=E(a),fly=Math.sin(Math.PI*e);
         c.style.visibility=i>0&&a<=.0005?'hidden':'visible';
         c.style.opacity=String(i===0?1:clamp(a/.18,0,1));
-        c.style.transform='perspective(2200px) translate3d(0,'+(i*strip+(1-e)*Math.max(110,(cardH+3*strip)*.5-i*strip))+'px,0) rotateX('+(-360*(1-e))+'deg) scale('+(1+fly*.035)+')';
+        c.style.transform='translate3d(0,'+(i*strip+(1-e)*Math.max(110,(cardH+3*strip)*.5-i*strip))+'px,0) rotateX('+(-360*(1-e))+'deg) scale('+(1+fly*.035)+')';
       });
       sec.dataset.stackProgress=p.toFixed(3);
     };
-    const target=()=>{const y=-sec.querySelector('.hm-w').getBoundingClientRect().top+86;const q=clamp(y/(travel*.55/(.55*(cards.length-1)+.2)),0,cards.length-1),k=Math.floor(q);return k>=cards.length-1?k:k+clamp((q-k-.03)/.94,0,1);};
+    const target=()=>{const y=-sec.querySelector('.hm-w').getBoundingClientRect().top+stickyTop;const q=clamp(y/(travel*.55/(.55*(cards.length-1)+.2)),0,cards.length-1),k=Math.floor(q);return k>=cards.length-1?k:k+clamp((q-k-.03)/.94,0,1);};
     const tick=t=>{frame=0;if(!enabled)return;const aim=target(),dt=last?Math.min(50,t-last):16;last=t;cur+= (aim-cur)*(1-Math.exp(-dt/1000*8));if(Math.abs(aim-cur)<.001)cur=aim;render(cur);if(cur!==aim)frame=requestAnimationFrame(tick);};
     const schedule=()=>{if(enabled&&!frame){last=0;frame=requestAnimationFrame(tick);}};
     const reset=()=>{enabled=false;if(frame)cancelAnimationFrame(frame);frame=0;sec.classList.remove('bn-live');delete sec.dataset.stackProgress;stage.style.removeProperty('--bn-height');pin.parentElement.style.removeProperty('--bn-travel');pin.parentElement.style.removeProperty('--bn-pin-height');cards.forEach(c=>{c.style.removeProperty('transform');c.style.removeProperty('opacity');c.style.removeProperty('visibility');});};
     const measure=()=>{
       reset();if(!mm.matches)return;
       // Measure the actual front content instead of cropping long paragraphs.
-      sec.classList.add('bn-measure');const available=innerHeight-86-pin.querySelector('.bn-head').offsetHeight-24;
-      strip=innerWidth<1100?62:54;
-      cardH=Math.max(300,...cards.map(c=>Math.ceil(c.getBoundingClientRect().height)));
+      sec.classList.add('bn-measure');stickyTop=Math.ceil(document.getElementById('hn').getBoundingClientRect().bottom+12);pin.style.setProperty('--bn-top',stickyTop+'px');const available=innerHeight-stickyTop-pin.querySelector('.bn-head').offsetHeight-28;
+      strip=Math.max(44,...cards.map(c=>Math.ceil(c.querySelector('.bn-row-heading').getBoundingClientRect().height+17)));
+      cardH=Math.max(240,...cards.map(c=>Math.ceil(c.getBoundingClientRect().height)));
       sec.classList.remove('bn-measure');
       if(cardH+3*strip>available)return;
       travel=Math.round(innerHeight*(.55*(cards.length-1)+.2));
-      stage.style.setProperty('--bn-height',(cardH+3*strip)+'px');stage.style.setProperty('--bn-card-height',cardH+'px');
+      stage.style.setProperty('--bn-height',(cardH+3*strip)+'px');stage.style.setProperty('--bn-strip',strip+'px');stage.style.setProperty('--bn-card-height',cardH+'px');
       pin.parentElement.style.setProperty('--bn-travel',travel+'px');
       enabled=true;sec.classList.add('bn-live');pin.parentElement.style.setProperty('--bn-pin-height',pin.offsetHeight+'px');cur=target();render(cur);
     };

@@ -714,3 +714,41 @@ main{padding-bottom:0}
 #enquiry .hm-shell__head p{max-width:38em}
 #enquiry .hm-form--simple .hm-submit{width:100%;min-height:46px;border-radius:12px}
 @media(max-width:600px){#enquiry .hm-stat li{padding-inline:8px}#enquiry .hm-founder{padding:16px}}
+
+/* Keep the transition on a shared canvas; glass card tops pick up a hint of the fading photo. */
+.dif__card{background:linear-gradient(165deg,rgba(255,255,255,.94),#fff 60%);border-color:rgba(234,230,225,.86);box-shadow:0 14px 32px rgba(56,37,28,.065),inset 0 1px #fff}
+#offers .pcard__rate-status{color:var(--hm-muted);font:400 10.5px/1.35 var(--hm-body);margin-top:1px}
+#offers .pcard__details{gap:4px;padding-bottom:8px}
+#offers .pcard__addr{min-height:0}
+/* The pinned stage follows the navbar's measured lower edge; the back face and front share a single 3D coordinate system. */
+#benefits.bn-live .bn-pin{top:var(--bn-top,86px);z-index:2}
+#benefits.bn-live .bn-rows{perspective:2200px;perspective-origin:50% 38%;overflow:visible}
+#benefits.bn-live .bn-row{transform-origin:50% 50%;transform-style:preserve-3d}
+#benefits.bn-live .bn-face{grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:hidden;background:linear-gradient(115deg,#fff,#faf9f8)}
+#benefits:is(.bn-measure,.bn-live) .bn-row-heading{font-size:clamp(19px,1.55vw,23px);line-height:1.14;letter-spacing:-.025em;text-wrap:initial}
+#benefits:is(.bn-measure,.bn-live) .bn-face{padding:12px 20px 14px 26px;gap:20px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+#benefits:is(.bn-measure,.bn-live) .bn-row-photo{min-height:200px}
+#benefits:is(.bn-measure,.bn-live) .bn-row-text{gap:7px}
+#benefits:is(.bn-measure,.bn-live) .bn-row-desc{font-size:12.5px;line-height:1.46}
+#benefits:is(.bn-measure,.bn-live) .bn-row-points{gap:6px 12px}
+#benefits:is(.bn-measure,.bn-live) .bn-row-points li{font-size:12px;line-height:1.35}
+@media(max-height:710px) and (min-width:901px){#benefits:is(.bn-measure,.bn-live) .bn-row-photo{min-height:170px}#benefits:is(.bn-measure,.bn-live) .bn-face{padding:10px 14px 12px 22px;gap:14px}#benefits:is(.bn-measure,.bn-live) .bn-row-heading{font-size:19px}#benefits:is(.bn-measure,.bn-live) .bn-row-desc{font-size:12px;line-height:1.4}#benefits:is(.bn-measure,.bn-live) .bn-row-points li{font-size:11.5px}#benefits:is(.bn-measure,.bn-live) .bn-row-note{font-size:10.5px;line-height:1.3}}
+/* Compact form: a single line of reserved validation space; expand only on a genuinely long error. */
+#enquiry .hm-form--simple{row-gap:3px;column-gap:12px}
+#enquiry .hm-form--simple .hm-fld>.hm-err{min-height:14px;line-height:13px;margin:2px 1px 0}
+#enquiry .hm-shell__head{margin-bottom:16px}
+#enquiry .hm-shell{padding:clamp(20px,2.3vw,30px);border-radius:20px}
+#enquiry .hm-form--simple .hm-fld :is(input:not([type=checkbox]),select){height:44px}
+#enquiry .hm-form--simple .hm-fld .hm-phone{height:44px}
+#enquiry .hm-form--simple .hm-fld .hm-phone input[type=tel]{height:42px}
+#enquiry .hm-form--simple .hm-consents{margin-top:1px}
+#enquiry .hm-form--simple .hm-submit{margin-top:0}
+#enquiry .hm-why__left{min-height:0}
+#enquiry .hm-why__intro{color:var(--hm-ink);margin-top:10px}
+#enquiry .hm-stat{margin-top:18px;padding:13px 0;border-color:#e8e4e0}
+#enquiry .hm-founder{margin-top:18px;padding:18px 20px;background:linear-gradient(135deg,#fff,#faf8f5);border-color:#e9e4df}
+#enquiry .hm-founder__head h3{font-size:20px}
+#enquiry .hm-founder__text p{line-height:1.55}
+#enquiry .hm-founder__by{padding-top:10px;margin-top:10px}
+@media(min-width:1001px){#enquiry .hm-why__right{position:sticky;top:86px;align-self:start}#enquiry .hm-why__left{padding-bottom:20px}}
+@media(max-width:600px){#enquiry .hm-form--simple{row-gap:3px}#enquiry .hm-founder{padding:15px}}

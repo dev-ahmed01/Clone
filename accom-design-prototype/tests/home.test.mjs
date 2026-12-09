@@ -71,7 +71,7 @@ test('homepage floating glass navigation and mobile controls',async()=>{
  assert.match(html,/id="hn"/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);
  assert.match(html,/class="hn__link site-nav-login" href="login.html"/);
  assert.match(html,/aria-controls="hn-nav" aria-expanded="false"/);
- assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(22px) saturate(135%)'));assert.ok(css.includes('width:min(1120px,calc(100% - 64px))'));assert.ok(css.includes('--hn-h:60px'));
+ assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(22px) saturate(135%)'));assert.ok(css.includes('width:min(1360px,calc(100% - 40px))'));assert.ok(css.includes('--hn-h:60px'));
  assert.ok(css.includes('.uk-hero__media{-webkit-mask-image:linear-gradient'));assert.ok(css.includes('rgba(10,20,34,.68)'));
  assert.match(js,/aria-expanded/);assert.match(js,/Escape/);
 });
@@ -229,7 +229,7 @@ test('why us: original punchline, three statistics, founder note beside a simple
 
 test('hero image dissolves beneath the cards into a shared white canvas',async()=>{
  const top=await read('assets/accom-home-top.css'),css=await read('assets/accom-home.css');
- assert.ok(top.includes('mask-image:linear-gradient(to bottom,#000 0%,#000 48%'));
+ assert.ok(top.includes('mask-image:linear-gradient(to bottom,#000 0%,#000 54%'));
  assert.ok(top.includes('transparent 100%)'));
  assert.ok(top.includes('--hero-overlap:104px'));assert.ok(top.includes('--hero-overlap:56px'));
  assert.ok(css.includes('margin-top:calc(-1 * var(--hero-overlap,84px))'));
@@ -384,7 +384,7 @@ test('homepage footer matches property-page wordmark layout and indicative rate 
  assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
  assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
- assert.ok(js.includes('<small>Starting from</small>'));assert.match(js,/Estimated, unconfirmed price/);assert.ok(!html.includes('id="hm-price-note"'));assert.ok(js.includes('>Indicative</span>'));
+ assert.ok(js.includes('<small>Starting from</small>'));assert.match(js,/Estimated, unconfirmed price/);assert.ok(!html.includes('id="hm-price-note"'));assert.ok(js.includes('>Estimated rate</small>'));assert.doesNotMatch(js,/>Indicative<\/span>/);
  assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
 });
 
