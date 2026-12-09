@@ -381,7 +381,7 @@ test('enquiry defaults to India, mirrors original dropdown choices and validates
 test('homepage footer matches property-page wordmark layout and indicative rate stays with the price',async()=>{
  const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
  assert.match(html,/<footer class="hm-footer page-footer-shell">/);
- assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
+ assert.match(html,/src="\/assets\/accom-approved-logo\.svg"/);assert.match(html,/aria-label="Student accommodation locations"/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
  assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
  assert.ok(js.includes('<small>Starting from</small>'));assert.ok(!js.includes('Price on request'));assert.ok(!html.includes('id="hm-price-note"'));assert.doesNotMatch(js,/>Estimated rate<|pcard__rate-status/);assert.doesNotMatch(js,/>Indicative<\/span>/);
@@ -423,3 +423,5 @@ test('hero reveals highlight headings before body copy and navbar lettering stay
 test('searchable destination pill filters offers while original quick filters remain independent',async()=>{const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),archive=await read('listing-archive.html');assert.match(html,/id="offer-university"/);assert.ok(js.includes('.filter(universityMatches)'));assert.ok(!js.includes("query.set('university',chosenUniversity())"));assert.ok(js.includes('catalogue.map(universityOf).filter(Boolean)'));assert.ok(js.includes("'?university='+encodeURIComponent(city)"));assert.match(html,/role="combobox"/);assert.ok(js.includes('universityEmpty.hidden=!!ranked.length'));assert.ok(css.includes('@keyframes offer-university-shake'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(archive.includes("if(requestedCity)$('city').value=requestedCity"));});
 
 test('benefit stack height is bounded by the current viewport instead of an enforced minimum card height',async()=>{const js=await read('assets/accom-benefits-workspace.js'),css=await read('assets/accom-benefits-workspace.css');assert.ok(js.includes('innerHeight-stageOffset-16'));assert.ok(js.includes('stageH-stackedStrips-8'));assert.ok(css.includes('height:100dvh!important'));});
+
+test('public pages share approved footer and location links',async()=>{const pages=await Promise.all(['index.html','listing-archive.html','property-listing.html','listing-page.html','login.html','image-sources.html'].map(read));const nav=pages[0].match(/<nav aria-label="Student accommodation locations">[\s\S]*?<\/nav>/)[0];for(const page of pages){assert.ok(page.includes(nav));assert.match(page,/accom-universal-footer\.css/);assert.match(page,/class="ae-footer-brand"/);assert.match(page,/href="\/listing-archive\.html\?city=Kingston"/);}});

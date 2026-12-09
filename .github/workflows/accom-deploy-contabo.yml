@@ -77,6 +77,8 @@ jobs:
           verify '' index.html
           verify index.html index.html
           verify listing-archive.html listing-archive.html
+          verify property-listing.html property-listing.html
+          verify assets/accom-universal-footer.css assets/accom-universal-footer.css
           verify assets/accom-archive-refinement.css assets/accom-archive-refinement.css
           for asset in accom-home.js accom-home.css accom-home-hero.css accom-home-top.css home-catalogue.js accom-benefits-workspace.js accom-benefits-workspace.css vendor/gsap-3.15.1.js vendor/scrolltrigger-3.15.1.js; do
             verify "assets/$asset" "assets/$asset"
@@ -296,8 +298,10 @@ jobs:
                 await page.waitForTimeout(150);
                 const rail=await page.evaluate(()=>{const f=document.querySelector('.filter-shell').getBoundingClientRect(),a=document.querySelector('.ae-guidance-rail'),r=a.getBoundingClientRect(),cta=a.querySelector('.ae-guidance-cta').getBoundingClientRect(),ticket=a.querySelector('.ae-savings-ticket').getBoundingClientRect();return {top:r.top,bottom:r.bottom,filterBottom:f.bottom,ctaBottom:cta.bottom,ticketTop:ticket.top,sticky:getComputedStyle(a).position};});
                 console.log('sticky guidance geometry',width,JSON.stringify(rail));
-                assert.equal(rail.sticky,'sticky');assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);assert.ok(rail.ticketTop>=rail.ctaBottom-1);assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
+                assert.equal(rail.sticky,'sticky');assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);assert.ok(rail.ticketTop>=rail.ctaBottom-30,'original ticket remains tucked beneath CTA');assert.equal(await page.locator('.ae-savings-ticket').evaluate(e=>{const m=new DOMMatrix(getComputedStyle(e).transform);return Math.round(Math.atan2(m.b,m.a)*180/Math.PI)}),8);assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
               }
+              assert.ok(await page.locator('footer .ae-footer-brand img').count());
+              assert.ok(await page.locator('footer a[href="/listing-archive.html?city=Kingston"]').count());
               await page.screenshot({path:'archive-'+width+'.png'});await page.close();
             }
           } finally { await browser.close(); }

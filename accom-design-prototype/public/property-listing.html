@@ -3259,7 +3259,7 @@ html body .content-column #rooms.rooms-redesign .room-filter button{flex:1 0 aut
 html body .content-column #rooms.rooms-redesign .room-filter::-webkit-scrollbar{display:none}
 .presentation-note{font:400 11px/1.5 var(--font-body,Arial,sans-serif);color:#667285;max-width:100%;text-align:center;padding:0 16px 15px;margin:0}
 @media(max-width:760px){html body #weGal #gDock.we-dock{max-width:calc(100% - 32px)!important}html body #lightbox #lbDock.we-dock{max-width:calc(100% - 54px)!important}html body :is(#gDock,#lbDock).we-dock button{padding-inline:12px!important}html body .content-column #rooms.rooms-redesign .room-filter button{min-width:102px!important}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/accom-universal-footer.css?v=20261209o01"></head>
 <body class="demo-loading">
 <a class="skip-link" href="#overview">Skip to listing details</a>
 <svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
@@ -3698,7 +3698,18 @@ html body .content-column #rooms.rooms-redesign .room-filter::-webkit-scrollbar{
 </aside>
 </div>
 </main>
-<footer class="page-footer-shell"><div class="page-footer"><span>accom <small>BY EMLEN</small></span><p>Student accommodation, made simpler.</p><a href="https://dashboard.skillsalazar.com/legal">Legal</a><a href="#top">Back to top ↑</a></div><p class="presentation-note">Presentation preview · Illustrative property information and imagery; no live bookings.</p></footer>
+<footer class="page-footer-shell">
+  <div class="ae-universal-footer">
+    <div class="ae-footer-grid">
+      <div class="ae-footer-brand"><a href="/" aria-label="Accom by Emlen home"><img src="/assets/accom-approved-logo.svg" alt="Accom by Emlen" width="468" height="71" loading="lazy"></a><p>Student accommodation, made simpler. Find your next home with guidance before and after booking.</p></div>
+      <nav aria-label="Explore Accom"><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="/listing-archive.html">Book accommodation</a></li><li><a href="/#offers">Accommodation on offer</a></li><li><a href="/#benefits">Benefits</a></li></ul></nav>
+      <nav aria-label="Student accommodation locations"><h2>Locations</h2><ul><li><a href="/listing-archive.html?city=Kingston">Student accommodation in Kingston</a></li><li><a href="/listing-archive.html?city=New%20Malden">Student accommodation in New Malden</a></li><li><a href="/listing-archive.html?city=London">Student accommodation in London</a></li><li><a href="/listing-archive.html?city=Coventry">Student accommodation in Coventry</a></li><li><a href="/listing-archive.html?city=Nottingham">Student accommodation in Nottingham</a></li><li><a href="/listing-archive.html?city=Birmingham">Student accommodation in Birmingham</a></li><li><a href="/listing-archive.html?city=Edinburgh">Student accommodation in Edinburgh</a></li><li><a href="/listing-archive.html?city=Leicester">Student accommodation in Leicester</a></li><li><a href="/listing-archive.html?city=Cardiff">Student accommodation in Cardiff</a></li><li><a href="/listing-archive.html?city=Sheffield">Student accommodation in Sheffield</a></li></ul><a class="ae-footer-all" href="/listing-archive.html">Explore all locations →</a></nav>
+      <nav aria-label="Support and information"><h2>Support</h2><ul><li><a href="/#enquiry">Book assistance</a></li><li><a href="/login.html">Login</a></li><li><a href="https://dashboard.skillsalazar.com/legal">Legal</a></li><li><a href="/image-sources.html">Image sources</a></li></ul></nav>
+    </div>
+    <div class="ae-footer-bottom"><small>© Accom by Emlen. All rights reserved.</small><a href="#">Back to top ↑</a></div>
+    <p class="ae-footer-preview">Presentation preview · Illustrative property information and imagery; no live bookings.</p>
+  </div>
+</footer>
 <div class="mobile-cta"><div><small>From</small><strong id="mobilePrice">£315/wk</strong></div><button class="primary-button" data-enquire="" type="button">Enquire <svg><use href="#arrow"></use></svg></button></div>
 <div class="compare-tray" hidden="" id="compareTray"><span id="compareTrayLabel">1 room selected</span><button class="primary-button" data-compare-open="" type="button">Compare</button><button class="compare-clear" id="clearCompare" type="button">Clear</button></div>
 <div class="we-lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Student accommodation photo gallery" aria-hidden="true" hidden>
@@ -3907,7 +3918,7 @@ window.demoPropertyPhotos=photoSet.map(g=>({image:g.url||window.LISTING_DEMO_MED
 const formatDate=x=>x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(2,4);
 window.demoPropertyRooms=p.rooms.map(r=>({id:r.id,name:r.name,type:labels[r.type][0],typeLabel:r.type,profile:r,pricing:{price:r.price,weeks:r.tenancies[0].weeks,availableFrom:formatDate(r.tenancies[0].start),moveOut:formatDate(r.tenancies[0].end),verified:false,illustrative:true,reference:null},size:r.size+' m²',kitchen:r.kitchen+' kitchen',bathroom:r.bathroom+' bathroom',image:window.LISTING_DEMO_MEDIA[r.imageKey],tenancies:r.tenancies.map(t=>({...t,availableFrom:formatDate(t.start),moveOut:formatDate(t.end)}))}));
 set('#galleryDialog .modal-header strong',p.name);const official=$('#officialTourLink');if(official){official.href=p.source;official.hidden=true}$$('#galleryDialog [data-photo-category]').forEach(b=>{const cat=b.dataset.photoCategory;if(cat!=='all'&&!window.demoPropertyPhotos.some(x=>x.category===cat))b.remove()});const allTab=$('#galleryDialog [data-photo-category=all] span');if(allTab)allTab.textContent=String(photoSet.length);
-const footer=$('.page-footer');if(footer)footer.insertAdjacentHTML('beforeend','<a href="listing-archive.html">All listings</a>');
+// The universal footer already contains the listings link.
 const b=$('#aeLocationViewAll'),dlg=$('#aeLandmarksDialog');b?.addEventListener('click',()=>dlg?.showModal());$('#aeLandmarksClose')?.addEventListener('click',()=>dlg?.close());dlg?.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
 document.body.classList.remove('demo-loading');
 })();
