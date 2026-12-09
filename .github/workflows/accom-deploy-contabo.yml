@@ -258,8 +258,12 @@ jobs:
               await page.locator('#cards .property').first().waitFor({state:'visible'});
               assert.equal(await page.locator('#hn .hn__link').count(),3);
               assert.equal(await page.locator('#cards [data-photo],#cards .dots').count(),0);
-              const rows=await page.locator('.archive-pill-row .archive-pill:visible,.archive-pill-row #reset:visible').evaluateAll(es=>es.map(e=>Math.round(e.getBoundingClientRect().top)));
-              assert.ok(Math.max(...rows)-Math.min(...rows)<=4,'visible filters share one row');
+              await page.evaluate(()=>document.fonts.ready);
+              const rows=await page.locator('.archive-pill-row .archive-pill:visible,.archive-pill-row #reset:visible').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {id:e.id,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};}));
+              console.log('archive filter geometry',width,JSON.stringify(rows));
+              assert.ok(rows.length>=4,'primary filters are visible');
+              assert.ok(Math.max(...rows.map(r=>r.top))-Math.min(...rows.map(r=>r.top))<=4,'visible filters share one row at '+width);
+              assert.ok(rows.every((r,i)=>r.left>=0&&r.right<=width+1&&(i===0||r.left>=rows[i-1].right-1)),'visible filters fit without overlap at '+width);
               assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'archive no horizontal overflow');
               if(width>820){const image=page.locator('#cards .property .media img').first();const src=await image.getAttribute('src');await image.hover();await page.waitForTimeout(2000);assert.equal(await image.getAttribute('src'),src,'cover remains static on hover');}
               await page.screenshot({path:'archive-'+width+'.png'});await page.close();

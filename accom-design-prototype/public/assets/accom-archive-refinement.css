@@ -39,3 +39,19 @@ html body .list .media img{transition:none;transform:none}
 /* Location name uses the same brand-red heading treatment as the homepage. */
 html body .hero h1 .heading-place{color:#ed2024;background:none!important;padding-bottom:0!important;text-decoration:none}
 html body .hero h1 .heading-place::after{display:none!important}
+
+/* All visible archive controls share the same actual height, including Clear all.
+   The mobile filter dialog exposes the remaining filters without a wrapping toolbar. */
+html body .archive-pill-row{--archive-control-height:38px;align-items:center;flex-wrap:nowrap;min-width:0}
+html body .filter-shell .archive-pill-row :is(.archive-pill,#reset){box-sizing:border-box;height:var(--archive-control-height);min-height:var(--archive-control-height);max-height:var(--archive-control-height);margin-block:0;align-self:center}
+html body .filter-shell .archive-pill-row #reset{display:inline-flex;align-items:center;justify-content:center;line-height:1.35;padding-block:0;flex:none;white-space:nowrap}
+html body .archive-pill-row .archive-choice{align-self:center}
+@media(max-width:560px){
+ html body .filter-shell{padding-inline:0}
+ html body .archive-pill-row{--archive-control-height:44px;gap:6px;padding-inline:0}
+ html body .archive-pill-row .archive-choice:not([data-archive-choice=sort]){display:none}
+ html body .archive-pill-row .archive-choice[data-archive-choice=sort]{flex:1 1 0;min-width:0}
+ html body .filter-shell .archive-pill-row :is(.archive-pill,#reset){padding-inline:8px}
+ html body .filter-shell .archive-pill-row #reset{font-size:11px;padding-inline:3px}
+ html body .filter-shell .archive-pill-row .saved-filter{gap:4px}
+}
