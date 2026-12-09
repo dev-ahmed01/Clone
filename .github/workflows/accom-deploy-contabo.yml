@@ -308,7 +308,10 @@ jobs:
             }
             for(const route of ['listing-page.html','property-listing.html']){
               const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
-              await page.goto('https://skillsalazar.com/'+route+'?release='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
+              const url=new URL('https://skillsalazar.com/'+route);url.searchParams.set('release',process.env.GITHUB_SHA);if(route==='property-listing.html')url.searchParams.set('id','arbury');
+              await page.goto(url.href,{waitUntil:'domcontentloaded'});
+              await page.locator('.property-title-row h1').waitFor({state:'visible'});
+              assert.equal((await page.locator('.property-title-row h1').innerText()).trim(),route==='property-listing.html'?'Arbury Court':'iQ Kingston');
               const logo=page.locator('#top .ae-approved-property-logo');
               console.log('property route',route,page.url(),await page.locator('#top').count(),await logo.count());
               await logo.waitFor({state:'visible',timeout:15000});
