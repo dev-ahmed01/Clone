@@ -177,3 +177,15 @@ html body .results-layout>.ae-guidance-rail{max-height:none!important;height:aut
  html body .ae-savings-ticket{min-height:112px;padding:20px 12px 10px}
  html body .ae-savings-ticket strong{font-size:43px;line-height:1.12}
 }
+
+/* Compact results toolbar: count on the left and a single segmented control on the right. */
+html body .archive-pagination{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 0;padding:12px 14px;background:#faf9f8;border:1px solid #e9e5e2;border-radius:18px}
+.archive-pagination .archive-page-summary{color:#526078;font-size:12px;text-align:left}
+.archive-pagination .archive-page-summary strong{color:#15243d;font-weight:600}
+.archive-pagination .archive-page-controls{display:flex;flex-wrap:nowrap;gap:3px;padding:4px;border:1px solid #e8e4e1;border-radius:12px;background:#fff}
+html body .archive-pagination button{min-width:40px;min-height:40px;border:0;border-radius:8px;padding:0 11px;background:transparent;font-size:12px}
+html body .archive-pagination button[aria-current=page]{background:#ed2024;color:#fff;box-shadow:0 2px 5px #ed202423}
+html body .archive-pagination button:disabled{opacity:.35}
+.archive-pagination .archive-page-position{display:none}
+@media(max-width:800px){html body .archive-pagination{justify-content:center;gap:10px}.archive-pagination .archive-page-summary{flex-basis:100%;text-align:center}}
+@media(max-width:560px){html body .archive-pagination button{min-width:40px;min-height:44px}.archive-pagination .archive-page-word{display:none}.archive-pagination.has-many-pages button:not(:first-child):not(:last-child):not([aria-current=page]),.archive-pagination.has-many-pages .archive-page-ellipsis{display:none}.archive-pagination.has-many-pages .archive-page-position{display:block;font:400 12px/1.4 var(--body);color:#526078}}

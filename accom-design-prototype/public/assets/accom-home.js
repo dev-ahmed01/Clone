@@ -171,6 +171,7 @@
     universityEmpty.hidden=!!ranked.length;
     host.hidden=!ranked.length;
     host.dataset.count = String(ranked.length);
+    const priceNote=document.getElementById('offer-price-note');if(priceNote)priceNote.hidden=!ranked.some(p=>p.isDemo&&!p.preview&&weekly(p)!=null);
     const cards = ranked.map((p, i) => {
       const offers = offersOf(p), price = weekly(p);
       return '<article class="pcard" data-university="'+esc(universityOf(p))+'" style="--i:' + (i % 4) + '">' +
@@ -179,7 +180,7 @@
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         (offers.length ? '<span class="pcard__offer" title="Offer terms on property page">' + esc(offers[0].replace(/\*$/, '')) + '</span>' : '') +
         '<div class="pcard__glass"><div class="pcard__price">' +
-        (price == null ? '' : (p.isDemo && !p.preview ? '<small>Starting from · guide price</small>' : '<small>Starting from</small>') + '<b>£' + esc(price) + '<i>/week</i></b>') +
+        (price == null ? '' : '<small>Starting from</small>' + '<b>£' + esc(price) + '<i>/week</i></b>') +
         '</div></div></div>' +
         '<div class="pcard__details"><h3 class="pcard__name">' + esc(p.name) + '</h3>' +
         '<p class="pcard__addr"><span>' + esc(p.address || cityOf(p)) + '</span></p>' + '</div>' +

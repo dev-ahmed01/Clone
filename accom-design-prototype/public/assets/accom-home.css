@@ -727,3 +727,16 @@ html body #enquiry .hm-stat li{min-width:0;padding-block:7px}
 html body #enquiry .hm-stat li:first-child{padding-left:3px}
 html body #enquiry .hm-stat b{display:block;line-height:1.3!important;padding:2px 0;min-height:1.3em;overflow:visible;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 @media(max-width:600px){html body #enquiry .hm-stat li{padding-inline:7px}html body #enquiry .hm-stat li:first-child{padding-left:2px}html body #enquiry .hm-stat b{font-size:clamp(21px,6.1vw,29px)}html body #enquiry .hm-stat span{overflow-wrap:normal}}
+
+/* Match the archive filter pill: same outline, gradient, height and focus state. */
+html body #offers .offer-university-pill{width:246px;flex:0 1 246px;min-height:46px;height:46px;max-width:100%;box-sizing:border-box;border:1px solid #e6e3e0;border-radius:999px;background:linear-gradient(145deg,#fff,#f7f8fa);box-shadow:none}
+html body #offers .offer-university-pill:is(:hover,:focus-within){border:1px solid #ed20247a;background:#fff4f4}
+html body #offers .offer-university-pill:has(#offer-university[aria-expanded=true]){border-color:#ed20247a;background:#fff4f4}
+html body #offers #offer-university{height:44px;min-height:44px;padding:0 34px 0 35px;font:400 13px/1.3 var(--hm-body);color:#15243d}
+html body #offers #offer-university::placeholder{color:#15243d}
+html body #offers .offer-university-pin,html body #offers .offer-university-chevron{color:#15243d}
+html body #offers .offer-university-pill:focus-within{outline:2px solid #ed2024;outline-offset:2px}
+html body #offers .offer-university-options{border:1px solid #e7e5e3;border-radius:18px;padding:7px;background:#fff}
+html body #offers .offer-university-options li{min-height:36px;box-sizing:border-box}
+html body #offers .offer-price-note{margin:8px 0 0;font:400 11px/1.5 var(--hm-body);color:#667085}
+@media(max-width:560px){html body #offers .offer-university-pill{height:44px;min-height:44px}html body #offers #offer-university{height:42px;min-height:42px;font-size:16px}html body #offers .offer-university-options li{min-height:44px}}

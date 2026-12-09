@@ -181,7 +181,7 @@ jobs:
               await page.waitForFunction(()=>document.querySelector('#hn').classList.contains('is-scrolled'));
               assert.ok((await page.locator('#hn').evaluate(e=>getComputedStyle(e).backgroundImage)).includes('0.12'),'scrolled glass remains translucent');
               assert.equal(await page.locator('#offers .pcard__details').count(),report.cards.length);
-              assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'||c.label==='Starting from · guide price'));
+              assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));assert.ok(await page.locator('#offer-price-note').isVisible());
               const rhythm=await page.evaluate(()=>{
                 const wrappers=[...document.querySelectorAll('#home-sections > .hm-sec:not([hidden]):not(.hm-dif) > .hm-w')].map(e=>{const section=e.parentElement,stage=section.querySelector('.hs-stage'),bounds=e.getBoundingClientRect();return {id:section.id,top:bounds.top,bottom:Math.max(bounds.bottom,stage?stage.getBoundingClientRect().bottom:bounds.bottom)};});
                 return {gaps:wrappers.slice(1).map((e,i)=>({between:wrappers[i].id+' / '+e.id,px:Math.round(e.top-wrappers[i].bottom)})),scrollbar:getComputedStyle(document.querySelector('#hm-props')).scrollbarWidth,formAlign:getComputedStyle(document.querySelector('#enquiry .hm-shell')).justifyContent};
@@ -222,7 +222,7 @@ jobs:
               await form.locator('#f-first').fill('Test');
               assert.equal(await form.locator('#f-first').getAttribute('aria-invalid'),null);
               console.log(width,'enquiry default, dropdowns and stable validation verified');
-              const universityPicker=page.locator('#offer-university');
+              const universityPicker=page.locator('#offer-university');assert.ok(await page.locator('#offer-university-pill').evaluate(e=>parseFloat(getComputedStyle(e).borderRadius)>=e.offsetHeight/2&&parseFloat(getComputedStyle(e).borderWidth)===1));
               const originalQuickLinks=await page.locator('#hm-pills a').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
               await universityPicker.fill('King');
               await universityPicker.press('ArrowDown');await universityPicker.press('Enter');
@@ -239,16 +239,16 @@ jobs:
               await page.emulateMedia({reducedMotion:'no-preference'});
               if(width===1440){
                 await page.setViewportSize({width:1280,height:670});
-                await page.locator('#benefits').scrollIntoViewIfNeeded();
-                await page.waitForFunction(()=>document.querySelector('#benefits .we-bn-card').offsetHeight>0);
-                assert.equal(await page.evaluate(()=>!!window.ScrollTrigger?.getById('accom-workspace-benefits')),false,'benefits must not pin the scroll');
-                assert.equal(await page.locator('#benefits .we-bn-copy').first().evaluate(e=>getComputedStyle(e).overflowY),'visible');
-                const first=page.locator('#benefits .we-bn-card').first(),second=page.locator('#benefits .we-bn-card').nth(1);
-                await first.scrollIntoViewIfNeeded();
-                await page.evaluate(()=>{const stage=document.querySelector('#benefits .we-bn-stage'),first=stage.querySelector('.we-bn-card'),second=stage.querySelectorAll('.we-bn-card')[1];const gap=parseFloat(getComputedStyle(stage).rowGap)||0;const top=parseFloat(second.style.getPropertyValue('--bn-top'));const h=second.offsetHeight;const start=Math.max(top+80,innerHeight-h*.08),end=Math.min(start-60,top+h*.18);window.scrollTo(0,scrollY+stage.getBoundingClientRect().top+first.offsetHeight+gap-(start+end)/2);});
-                if(await page.locator('#benefits').evaluate(e=>e.classList.contains('we-bn-native'))){await page.waitForFunction(()=>{const p=Number(document.querySelectorAll('#benefits .we-bn-card')[1].dataset.flipProgress);return p>.1&&p<.9});assert.notEqual(await second.locator('.we-bn-front').evaluate(e=>getComputedStyle(e).transform),'none');}
+                await page.waitForFunction(()=>document.querySelector('#benefits').classList.contains('we-bn-native'));
+                assert.equal(await page.locator('#benefits .we-bn-pin').evaluate(e=>getComputedStyle(e).position),'sticky');
+                assert.equal(await page.evaluate(()=>!!window.ScrollTrigger?.getById('accom-workspace-benefits')),false,'no GSAP pin/snap');
+                const second=page.locator('#benefits .we-bn-card').nth(1);
+                await page.evaluate(()=>{const wrap=document.querySelector('#benefits>.hm-w'),runway=parseFloat(wrap.style.getPropertyValue('--bn-runway'));window.scrollTo(0,scrollY+wrap.getBoundingClientRect().top+runway*.15);});
+                await page.waitForFunction(()=>{const a=Number(document.querySelectorAll('#benefits .we-bn-card')[1].dataset.flipAngle);return a< -90&&a> -270});
                 await page.screenshot({path:'homepage-benefits-flip.png'});
-                await second.scrollIntoViewIfNeeded();
+                await page.evaluate(()=>{const wrap=document.querySelector('#benefits>.hm-w'),runway=parseFloat(wrap.style.getPropertyValue('--bn-runway'));window.scrollTo(0,scrollY+wrap.getBoundingClientRect().top+runway*.94);});
+                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)===3);
+                assert.ok(await page.locator('#benefits .we-bn-card').evaluateAll(es=>es.every(e=>getComputedStyle(e).visibility==='visible')&&es[3].getBoundingClientRect().bottom<=innerHeight+2));
                 await page.screenshot({path:'homepage-benefits-stack.png'});
                 await page.locator('#enquiry').scrollIntoViewIfNeeded();
                 assert.ok(await page.locator('#enquiry').evaluate(e=>e.getBoundingClientRect().top<innerHeight),'normal scroll exits benefits');
@@ -323,7 +323,7 @@ jobs:
                 await page.waitForTimeout(150);
                 const rail=await page.evaluate(()=>{const f=document.querySelector('.filter-shell').getBoundingClientRect(),a=document.querySelector('.ae-guidance-rail'),r=a.getBoundingClientRect(),cta=a.querySelector('.ae-guidance-cta').getBoundingClientRect(),ticket=a.querySelector('.ae-savings-ticket').getBoundingClientRect();return {top:r.top,bottom:r.bottom,filterBottom:f.bottom,ctaBottom:cta.bottom,ticketTop:ticket.top,sticky:getComputedStyle(a).position};});
                 console.log('sticky guidance geometry',width,JSON.stringify(rail));
-                assert.ok(['static','sticky'].includes(rail.sticky));if(rail.sticky==='sticky'){assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);}assert.equal(await page.locator('.ae-guidance-rail').evaluate(e=>getComputedStyle(e).overflowY),'visible');assert.ok(await page.locator('.ae-guidance-rail').evaluate(e=>e.scrollHeight<=e.clientHeight+2),'no independent guidance scrollbar');assert.ok(rail.ticketTop>=rail.ctaBottom-30,'original ticket remains tucked beneath CTA');assert.equal(await page.locator('.ae-savings-ticket').evaluate(e=>{const m=new DOMMatrix(getComputedStyle(e).transform);return Math.round(Math.atan2(m.b,m.a)*180/Math.PI)}),8);assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
+                assert.ok(['static','sticky'].includes(rail.sticky));if(rail.sticky==='sticky'){assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);}assert.equal(await page.locator('.ae-guidance-rail').evaluate(e=>getComputedStyle(e).overflowY),'visible');assert.ok(await page.locator('.ae-guidance-rail').evaluate(e=>{e.scrollTop=30;const noScroll=e.scrollTop===0;return noScroll&&getComputedStyle(e).overflowY==='visible'}),'no independent guidance scrollbar; decorative rotated ticket may overflow');assert.ok(rail.ticketTop>=rail.ctaBottom-30,'original ticket remains tucked beneath CTA');assert.equal(await page.locator('.ae-savings-ticket').evaluate(e=>{const m=new DOMMatrix(getComputedStyle(e).transform);return Math.round(Math.atan2(m.b,m.a)*180/Math.PI)}),8);assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
               }
               assert.ok(await page.locator('footer .ae-footer-brand img').count());
               assert.ok(await page.locator('footer a[href="/listing-archive.html?city=Kingston"]').count());
