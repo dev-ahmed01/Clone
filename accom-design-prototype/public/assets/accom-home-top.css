@@ -86,3 +86,6 @@
  .uk-trust li{padding:6px 8px;font-size:11px;gap:5px}.uk-trust svg{width:18px;height:18px}
 }
 @supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){.hn,.hn.is-scrolled{background:#fff}}
+
+/* Preserve CTA contrast in both sticky states. */
+.hn.is-scrolled .hn__primary{color:#fff}.hn.is-scrolled .hn__primary:hover{color:#ed2024}.hn.is-scrolled .hn__link.site-nav-login:hover{color:#fff}
