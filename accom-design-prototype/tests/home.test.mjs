@@ -71,7 +71,7 @@ test('homepage floating glass navigation and mobile controls',async()=>{
  assert.match(html,/id="hn"/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);
  assert.match(html,/class="hn__link site-nav-login" href="login.html"/);
  assert.match(html,/aria-controls="hn-nav" aria-expanded="false"/);
- assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(22px) saturate(135%)'));assert.ok(css.includes('width:min(1360px,calc(100% - 40px))'));assert.ok(css.includes('--hn-h:60px'));
+ assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(9px) saturate(145%) contrast(1.04)'));assert.ok(css.includes('width:min(1360px,calc(100% - 40px))'));assert.ok(css.includes('--hn-h:60px'));
  assert.ok(css.includes('.uk-hero__media{-webkit-mask-image:linear-gradient'));assert.ok(css.includes('rgba(10,20,34,.68)'));
  assert.match(js,/aria-expanded/);assert.match(js,/Escape/);
 });
@@ -192,7 +192,7 @@ test('benefits retain all four original Accom benefits in the managed-office sta
  for(const h of ['Guidance by a dedicated consultant, not by a sales agent','Book here, meet us there','Earn cashback &amp; offers','Work opportunities for international students']) assert.ok(sec.includes(h),h);
  assert.doesNotMatch(sec,/Make informed decisions|Illustrative image/);
  assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
- assert.match(sec,/right to work in the UK/);assert.match(sec,/availability depends on your university/);
+ assert.doesNotMatch(sec,/we-bn-note|Earnings and employment are not guaranteed/);assert.match(sec,/subject to eligibility/);
  const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
  const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('.we-bn-pin{height:100vh;overflow:hidden}'));assert.ok(stack.includes('transform:scaleY(var(--bar,1))'));
  assert.ok((await read('assets/accom-benefits-workspace.js')).includes('prefers-reduced-motion: no-preference'));
@@ -310,7 +310,7 @@ test('property card price is directly over the photo with genuine offer badges a
  // markup: label + price + unit only; no arrow button anywhere
  assert.doesNotMatch(fn,/pcard__arrow/);assert.doesNotMatch(css,/pcard__arrow/);
  assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week/);
- assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/Estimated, unconfirmed price/); // only genuine offers; sample properties are labelled
+ assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/price = p\.isDemo && !p\.preview \? null : weekly\(p\)/); // unconfirmed demo prices are not advertised as live rates
  // the glass hugs its content (no full-width left/right stretch) and is anchored bottom-left
  const glass=css.match(/\.pcard__glass\{[^}]*\}/g).join('');
  assert.match(glass,/width:fit-content/);assert.match(glass,/left:12px/);assert.match(glass,/bottom:12px/);
@@ -384,7 +384,7 @@ test('homepage footer matches property-page wordmark layout and indicative rate 
  assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
  assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
- assert.ok(js.includes('<small>Starting from</small>'));assert.match(js,/Estimated, unconfirmed price/);assert.ok(!html.includes('id="hm-price-note"'));assert.ok(js.includes('>Estimated rate</small>'));assert.doesNotMatch(js,/>Indicative<\/span>/);
+ assert.ok(js.includes('<small>Starting from</small>'));assert.ok(js.includes('Price on request'));assert.ok(!html.includes('id="hm-price-note"'));assert.doesNotMatch(js,/>Estimated rate<|pcard__rate-status/);assert.doesNotMatch(js,/>Indicative<\/span>/);
  assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
 });
 
@@ -416,4 +416,4 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  assert.ok((await read('assets/accom-benefits-workspace.js')).includes('ScrollTrigger.create'));assert.match(js,/More cities to explore/);
 });
 
-test('benefits use the actual Workspace GSAP flip and pin',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js');assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.ok(js.includes('rotationX:-360*(1-e)'));assert.ok(js.includes('pin:true,anticipatePin:1'));assert.ok(js.includes('snapTo:'));assert.ok(html.includes('vendor/scrolltrigger-3.15.1.js'));});
+test('benefits use the actual Workspace GSAP flip and pin',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js');assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.ok(js.includes('rotationX:-180*(1-e)'));assert.ok(js.includes('pin:true,anticipatePin:1'));assert.ok(js.includes('snap:false'));assert.ok(html.includes('vendor/scrolltrigger-3.15.1.js'));});

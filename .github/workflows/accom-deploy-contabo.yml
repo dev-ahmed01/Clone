@@ -142,8 +142,8 @@ jobs:
               assert.equal(topDesign.radius,'999px');
               assert.ok(topDesign.height<=62,'compact navigation');
               assert.ok(topDesign.width<=1361&&topDesign.width<width-20,'floating navigation with clear outer gutters');
-              assert.ok(topDesign.blur.includes('blur(22px)'));
-              assert.ok(topDesign.background.includes('0.43'),'translucent hero glass');
+              assert.ok(topDesign.blur.includes('blur(9px)'));
+              assert.ok(topDesign.background.includes('0.14'),'translucent hero glass');
               assert.ok(topDesign.mask.includes('linear-gradient'),'true media alpha fade');
               assert.ok(Math.abs(topDesign.overlap-(width===1440?104:56))<=2,'highlight cards overlap faded media');
               assert.ok(topDesign.trustGap>=8,'no overlap with search or trust highlights');
@@ -156,6 +156,10 @@ jobs:
               assert.equal(await page.locator('#offers .prail__tools a').innerText(),'View all accommodation');
               const alignment=await page.locator('#offers .pcard__details').evaluateAll(cards=>cards.map(c=>Math.abs(c.querySelector('.pcard__name').getBoundingClientRect().left-c.querySelector('.pcard__addr span').getBoundingClientRect().left)));assert.ok(alignment.every(v=>v<1));
               assert.equal(await page.locator('#benefits .we-bn-card').count(),4);
+              assert.equal(await page.locator('#benefits .we-bn-note,#offers .pcard__rate-status').count(),0);
+              await page.evaluate(()=>window.scrollTo(0,document.querySelector('#offers').offsetTop));
+              await page.waitForFunction(()=>document.querySelector('#hn').classList.contains('is-scrolled'));
+              assert.ok((await page.locator('#hn').evaluate(e=>getComputedStyle(e).backgroundImage)).includes('0.12'),'scrolled glass remains translucent');
               assert.equal(await page.locator('#offers .pcard__details').count(),report.cards.length);
               assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));
               const rhythm=await page.evaluate(()=>{
@@ -210,6 +214,8 @@ jobs:
                 const initial=await page.locator('#benefits .we-bn-card').evaluateAll(c=>c.map(e=>getComputedStyle(e).visibility));assert.deepEqual(initial,['visible','hidden','hidden','hidden']);
                 await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.15);});
                 await page.waitForFunction(()=>{const p=Number(document.querySelector('#benefits').dataset.stackProgress);return p>.15&&p<.95;});
+                assert.equal(await page.evaluate(()=>ScrollTrigger.getById('accom-workspace-benefits').vars.snap),false);
+                assert.ok(await page.locator('#benefits .we-bn-card').nth(1).evaluate(e=>Math.abs(Number(gsap.getProperty(e,'rotationX')))<=180.01));
                 await page.screenshot({path:'homepage-benefits-flip.png'});
                 await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.93);});
                 await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)>2.99);

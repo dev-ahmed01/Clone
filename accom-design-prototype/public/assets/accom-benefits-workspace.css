@@ -11,7 +11,7 @@
 #benefits .we-bn-card{--ac:#ed2024;position:relative;border-radius:22px;transform-style:preserve-3d}
 #benefits .we-bn-card.is-yellow{--ac:#ffb900}
 #benefits .we-bn-face{position:relative;overflow:hidden;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#benefits .we-bn-front{display:flex;flex-direction:column;height:100%;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(250,249,248,.94));border:1px solid #e9e5e2;box-shadow:0 12px 32px rgba(22,22,22,.075)}
+#benefits .we-bn-front{display:flex;flex-direction:column;height:100%;background:linear-gradient(145deg,#fff,#faf9f8);border:1px solid #e9e5e2;box-shadow:0 12px 32px rgba(22,22,22,.075)}
 #benefits .we-bn-bar{position:absolute;inset:0 auto 0 0;width:6px;background:var(--ac);transform-origin:top;transform:scaleY(var(--bar,1));z-index:3}
 #benefits .we-bn-strip{position:relative;z-index:2;display:flex;align-items:center;flex:none;min-height:var(--strip);height:auto;width:60%;padding:9px 16px 4px 34px}
 #benefits .we-bn-title{margin:0;font:600 21px/1.25 var(--hm-head);letter-spacing:-.02em;color:#161616;white-space:normal;text-wrap:pretty}
@@ -20,7 +20,6 @@
 #benefits .we-bn-text{margin:0 0 12px;font:400 14px/1.65 var(--hm-body);color:#161616}
 #benefits .we-bn-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin:0;padding:0;list-style:none}
 #benefits .we-bn-points li{font:400 14px/1.45 var(--hm-body);color:#161616}
-#benefits .we-bn-note{margin:9px 0 0;font:400 11.5px/1.45 var(--hm-body);color:var(--hm-muted)}
 #benefits .we-bn-photo{position:relative;min-width:0;min-height:220px;align-self:stretch;overflow:hidden;border-radius:18px;background:#e8ded6;margin:calc(-1 * var(--strip) + 20px) 0 0}
 #benefits .we-bn-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
 #benefits .we-bn-glare{display:none}
@@ -41,7 +40,6 @@
  #benefits.we-bn-live .we-bn-text{font-size:12.5px;line-height:1.45;margin-bottom:9px}
  #benefits.we-bn-live .we-bn-points{gap:6px 14px}
  #benefits.we-bn-live .we-bn-points li{font-size:12px;line-height:1.4}
- #benefits.we-bn-live .we-bn-note{font-size:11px;line-height:1.35;margin-top:7px}
  #benefits.we-bn-live .we-bn-body{padding-bottom:12px}
 }
 @media(max-width:900px){

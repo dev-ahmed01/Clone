@@ -1,4 +1,4 @@
-/* Ported from WE public/assets/js/category-1.0d7f966bd8.js. GSAP/ScrollTrigger version 3.15.1; original timing, snap, easing and flip. */
+/* Ported from WE public/assets/js/category-1.0d7f966bd8.js. GSAP/ScrollTrigger version 3.15.1; original pinning and easing; calmer half-turn and no automatic snap for Accom. */
 (function(){
 if(!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  /* gentle in-out with a soft landing: smootherstep */
  const E=t=>t*t*t*(t*(t*6-15)+10);
  /* scroll position q -> card progress p: each card rests (reads) for the first part of its step, then flips */
- const qToP=q=>{const k=Math.floor(q);if(k>=N-1)return N-1;return k+clamp((q-k-.03)/.94,0,1)};
+ const qToP=q=>{const k=Math.floor(q);if(k>=N-1)return N-1;return k+clamp((q-k-.24)/.66,0,1)};
  const HOLD=.2,STEP=.55,SPAN=STEP*(N-1)/(STEP*(N-1)+HOLD);
  const mm=gsap.matchMedia();
  mm.add('(min-width:901px) and (min-height:600px) and (prefers-reduced-motion: no-preference)',()=>{
@@ -34,7 +34,7 @@ gsap.registerPlugin(ScrollTrigger);
     if(i>0&&a<=0.0005){ if(!pv.hidden){c.style.visibility='hidden';pv.hidden=true} return }
     if(pv.hidden){c.style.visibility='';pv.hidden=false}
     const fly=Math.sin(Math.PI*e);
-    const travel=Math.max(110,stageH*.5-rest);gsap.set(c,{transformPerspective:2200,rotationX:-360*(1-e),y:rest+(1-e)*travel,opacity:i===0?1:clamp(a/.18,0,1),scale:1+fly*.035,zIndex:i+1,force3D:true});
+    const travel=Math.max(48,Math.min(112,stageH*.28-rest*.25));gsap.set(c,{transformPerspective:2200,rotationX:-180*(1-e),y:rest+(1-e)*travel,opacity:i===0?1:clamp(a/.18,0,1),scale:1+fly*.012,zIndex:i+1,force3D:true});
     const g=+(fly*.55).toFixed(2); if(pv.g!==g){pv.g=g;c.style.setProperty('--glare-o',g)}
     const bar=i===0?1:+clamp((a-.35)/.4,0,1).toFixed(2); if(pv.b!==bar){pv.b=bar;c.style.setProperty('--bar',bar)}
     const act=Math.round(p)===i; if(pv.act!==act){pv.act=act;c.style.pointerEvents=act?'auto':'none'}
@@ -55,7 +55,7 @@ gsap.registerPlugin(ScrollTrigger);
   measure(); render(0); last=0;
   gsap.ticker.add(tick);
   const trig=ScrollTrigger.create({id:'accom-workspace-benefits',trigger:pin,start:'top top',end:()=>'+='+Math.round(innerHeight*(STEP*(N-1)+HOLD)),pin:true,anticipatePin:1,invalidateOnRefresh:true,
-   snap:window.__BN_NOSNAP?false:{snapTo:v=>Math.round(clamp(v/SPAN,0,1)*(N-1))/(N-1)*SPAN,duration:{min:.5,max:1},delay:.15,ease:'power2.inOut'},
+   snap:false, // natural scrolling: no automatic reversal or repeated flipping
    onRefreshInit:measure,
    onRefresh:s=>{target=qToP(clamp(s.progress/SPAN,0,1)*(N-1));cur=target;last=-1;render(cur);last=cur},
    onUpdate:s=>{target=qToP(clamp(s.progress/SPAN,0,1)*(N-1))}});

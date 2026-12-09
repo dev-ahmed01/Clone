@@ -108,7 +108,7 @@
     document.getElementById('offers').hidden = !ranked.length;
     host.dataset.count = String(ranked.length);
     const cards = ranked.map((p, i) => {
-      const offers = offersOf(p), price = weekly(p);
+      const offers = offersOf(p), price = p.isDemo && !p.preview ? null : weekly(p);
       return '<article class="pcard" style="--i:' + (i % 4) + '">' +
         '<a class="pcard__link" ' + linkAttrs(p) + '>' +
         '<div class="pcard__img">' +
@@ -118,7 +118,7 @@
         (price == null ? '<b class="pcard__request">Price on request</b>' : '<small>Starting from</small><b>£' + esc(price) + '<i>/week</i>' + '</b>') +
         '</div></div></div>' +
         '<div class="pcard__details"><h3 class="pcard__name">' + esc(p.name) + '</h3>' +
-        '<p class="pcard__addr"><span>' + esc(p.address || cityOf(p)) + '</span></p>' + (p.isDemo && price!=null ? '<small class="pcard__rate-status" aria-label="Estimated, unconfirmed price">Estimated rate</small>' : '') + '</div>' +
+        '<p class="pcard__addr"><span>' + esc(p.address || cityOf(p)) + '</span></p>' + '</div>' +
         '</a></article>';
     });
     host.innerHTML = cards.join('');
