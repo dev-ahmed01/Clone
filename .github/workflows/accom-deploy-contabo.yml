@@ -133,6 +133,12 @@ jobs:
               const space='40px';
               assert.ok(report.sections.every(s=>s.bottom===space&& (s.id==='difference'||s.top===space)),'consistent section rhythm');
               assert.equal(report.overflow,false,'no page-wide horizontal overflow');
+              assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).borderTopLeftRadius),'999px');
+              if(width===390){const toggle=page.locator('.hn__toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await page.locator('#hn-nav').getByText('Book Accommodation').waitFor({state:'visible'});await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');}
+              assert.equal(await page.locator('#difference .dif__marker').count(),5);
+              assert.equal(await page.locator('#cities .cty__more').innerText(),'Explore all cities');
+              assert.equal(await page.locator('#offers .pcard__details').count(),report.cards.length);
+              assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));
               const rhythm=await page.evaluate(()=>{
                 const wrappers=[...document.querySelectorAll('#home-sections > .hm-sec:not([hidden]):not(.hm-dif) > .hm-w')].map(e=>{const section=e.parentElement,stage=section.querySelector('.hs-stage'),bounds=e.getBoundingClientRect();return {id:section.id,top:bounds.top,bottom:Math.max(bounds.bottom,stage?stage.getBoundingClientRect().bottom:bounds.bottom)};});
                 return {gaps:wrappers.slice(1).map((e,i)=>({between:wrappers[i].id+' / '+e.id,px:Math.round(e.top-wrappers[i].bottom)})),scrollbar:getComputedStyle(document.querySelector('#hm-props')).scrollbarWidth,formAlign:getComputedStyle(document.querySelector('#enquiry .hm-shell')).justifyContent};

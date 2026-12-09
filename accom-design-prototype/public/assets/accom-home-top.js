@@ -1,36 +1,30 @@
-/* Homepage top: transparent text navigation over the hero (light sticky state after it) and the exact
-   alignment of the hero's lower edge with the line between each card's heading and description. */
+/* Homepage glass navigation and Workspace pointer-origin highlight motion. */
 (() => {
-  const nav = document.getElementById('hn'), hero = document.querySelector('.uk-hero');
-  if (nav) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const limit = hero ? hero.offsetHeight - 90 : 40;
-      nav.classList.toggle('is-scrolled', window.scrollY > Math.max(limit, 40));
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update, { passive: true });
-    update();
+ const nav=document.getElementById('hn'),hero=document.querySelector('.uk-hero'),toggle=nav?.querySelector('.hn__toggle');
+ if(nav){
+  let ticking=false;
+  const update=()=>{ticking=false;nav.classList.toggle('is-scrolled',scrollY>Math.max(hero?hero.offsetHeight-90:40,40));};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  addEventListener('resize',update,{passive:true});update();
+  if(toggle){
+   nav.classList.add('has-nav-toggle');
+   const setOpen=open=>{nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');};
+   toggle.addEventListener('click',()=>setOpen(!nav.classList.contains('is-open')));
+   nav.querySelectorAll('.hn__nav a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+   document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))setOpen(false);});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){setOpen(false);toggle.focus();}});
+   matchMedia('(min-width:721px)').addEventListener('change',e=>{if(e.matches)setOpen(false);});
   }
-
-  // Heading band height: equalised across the row so descriptions align, and used for the gradient's solid-red stop.
-  const grid = document.getElementById('hm-dif');
-  if (!grid) return;
-  const root = document.documentElement;
-  const align = () => {
-    const cards = [...grid.children];
-    if (!cards.length) return;
-    root.style.removeProperty('--dif-h3');                       // measure natural heading heights, then equalise them
-    const hh = Math.max(52, ...cards.map((c) => c.querySelector('h3').offsetHeight));
-    root.style.setProperty('--dif-h3', hh + 'px');
-    const c0 = cards[0].getBoundingClientRect();
-    const row = cards.filter((c) => Math.abs(c.getBoundingClientRect().top - c0.top) < 2);
-    const px = Math.max(...row.map((c) => c.querySelector('p').getBoundingClientRect().top - c.getBoundingClientRect().top));
-    if (px > 0) root.style.setProperty('--dif-ovl', px.toFixed(2) + 'px');
-  };
-  align();
-  if ('ResizeObserver' in window) new ResizeObserver(align).observe(grid);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
-  addEventListener('load', align);
+ }
+ const grid=document.getElementById('hm-dif');if(!grid)return;
+ const cards=[...grid.querySelectorAll('.dif__card')];
+ cards.forEach((c,i)=>{
+  c.style.setProperty('--i',i);
+  const point=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');};
+  c.addEventListener('pointerenter',point);c.addEventListener('pointerleave',point);
+ });
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;e.target.classList.add('is-in');io.unobserve(e.target);}}, {threshold:.14});
+  cards.forEach(c=>{c.classList.add('dif__pending');io.observe(c);});
+ }
 })();

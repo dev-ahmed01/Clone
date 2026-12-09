@@ -66,19 +66,14 @@ test('enquiry form never fakes a successful send',async()=>{
  assert.match(html,/<span>Submit<\/span>/);
 });
 
-test('homepage navigation is three plain text links over the hero, with the real logo',async()=>{
- const html=await read('index.html'),css=await read('assets/accom-home-top.css');
- assert.match(html,/id="hn"/);assert.doesNotMatch(html,/<header class="header"/);
- for(const href of ['listing-archive.html','#enquiry']) assert.ok(html.includes('class="hn__link" href="'+href),href);
- assert.ok(html.includes('class="hn__link site-nav-login" href="login.html"'),'Login keeps site-nav-login so dashboard-link.js can route it to the dashboard');
- const nav=html.slice(html.indexOf('<nav class="hn__nav"'),html.indexOf('</nav>'));
- assert.doesNotMatch(nav,/<svg/); // no navigation icons
- assert.doesNotMatch(css.slice(css.indexOf('.hn__link{'),css.indexOf('/* sticky')),/backdrop-filter|box-shadow|border:/); // no button containers
- for(const f of ['accom-logo.png','accom-logo-white.png']) await access(new URL('../public/assets/'+f,import.meta.url));
- assert.doesNotMatch(css,/drop-shadow/); // no glow around the logo
- assert.match(css,/\.uk-trust svg\{stroke:#ffb900/i);
- assert.match(css,/min-height:clamp\(540px,72svh,820px\)/);
- assert.match(css,/prefers-reduced-motion/);
+test('homepage floating glass navigation and mobile controls',async()=>{
+ const html=await read('index.html'),css=await read('assets/accom-home-top.css'),js=await read('assets/accom-home-top.js');
+ assert.match(html,/id="hn"/);assert.match(html,/Book Accommodation/);assert.match(html,/Book Assistance/);
+ assert.match(html,/class="hn__link site-nav-login" href="login.html"/);
+ assert.match(html,/aria-controls="hn-nav" aria-expanded="false"/);
+ assert.match(css,/border-radius:999px/);assert.ok(css.includes('blur(28px) saturate(190%)'));
+ assert.ok(css.includes('.uk-hero__media::after'));assert.ok(css.includes('rgba(10,20,34,.68)'));
+ assert.match(js,/aria-expanded/);assert.match(js,/Escape/);
 });
 
 test('five Accom differentiators are a static grid with the real promises and no unsupported claims',async()=>{
@@ -87,7 +82,7 @@ test('five Accom differentiators are a static grid with the real promises and no
  assert.equal((sec.match(/class="dif__card"/g)||[]).length,5);
  for(const h of ['Pay directly to accommodation','Right selection guidance','Post-occupancy</span> support','Clear cashback process','Intern &amp; Earn opportunities']) assert.ok(sec.includes(h),h);
  assert.match(sec,/We do not collect accommodation payments/);
- assert.equal((sec.match(/class="dif__star"/g)||[]).length,5); // decorative yellow stars, no illustrations
+ assert.equal((sec.match(/class="dif__marker"/g)||[]).length,5); // Workspace two-tone markers
  assert.doesNotMatch(sec,/dif__sym|dfx/);
  assert.match(sec,/work-right conditions/);
  assert.doesNotMatch(sec,/guarantee/i);
@@ -111,7 +106,7 @@ test('city discovery is a static photographic grid with real, existing routes an
  assert.doesNotMatch(js,/upload\.wikimedia|images\.unsplash/); // city photos are stored locally, not hot-linked
  assert.match(js,/listing-archive\.html\?city=/);               // cities with published homes open the archive pre-filtered
  assert.match(js,/accombyemlen\.com/);                           // other destinations use the real city pages
- assert.match(js,/Which city are you going to\?/);
+ assert.match(js,/Explore all cities/);assert.doesNotMatch(js,/Which city are you going to\?/);
  assert.match(js,/rel="noopener noreferrer"/);
 });
 
@@ -395,7 +390,7 @@ test('homepage footer matches property-page wordmark layout and indicative rate 
  assert.match(html,/<span>accom <small>BY EMLEN<\/small><\/span>/);
  assert.match(css,/\.hm-footer\.page-footer-shell\{[^}]*border:0;background:#101d33/);
  assert.doesNotMatch(html,/hm-rate-note|Indicative rates for illustrative listings/);
- assert.match(js,/p\.isDemo \? '' : '<small>Starting from/);assert.match(js,/Estimated, unconfirmed price/);
+ assert.ok(js.includes('<small>Starting from</small>'));assert.match(js,/Estimated, unconfirmed price/);assert.ok(html.includes('id="hm-price-note"'));
  assert.doesNotMatch(html,/id="hm-go"|id="hm-pprev"|id="hm-pnext"/);
 });
 
@@ -417,4 +412,12 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  assert.match(css,/#offers \.pcard__offer\{[^}]*backdrop-filter:blur\(22px\) saturate\(1\.55\)/);
  assert.ok([...css.matchAll(/--hm-section-space:(\d+)px/g)].every(m=>m[1]==='40'));
  const sources=await read('image-sources.html');assert.match(sources,/Colin Smith/);assert.match(sources,/Stinglehammer/);
+});
+
+ test('refined home cards retain pointer hover, shared city size and integrated property details',async()=>{
+ const css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js'),top=await read('assets/accom-home-top.js');
+ assert.ok(css.includes('left:var(--mx,50%)'));assert.match(top,/pointerenter/);assert.match(top,/pointerleave/);
+ assert.ok(css.includes('#offers .pcard__details{flex:1;min-width:0;border-top:'));assert.ok(js.includes('class="pcard__details"'));
+ assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok(css.includes('#benefits{overflow-x:clip}'));
+ assert.ok(js.includes("matchMedia('(max-width:760px)').matches ? 24 : 48"));
 });
