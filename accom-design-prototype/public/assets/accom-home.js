@@ -102,14 +102,49 @@
 
   /* ---------- 04 Properties: genuine offers first, then other archive homes ---------- */
   const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>';
+  const citySelect = document.getElementById('offer-city');
+  const cityPill = document.getElementById('offer-city-pill');
+  const cityStatus = document.getElementById('offer-city-status');
+  const cityLink = document.getElementById('offer-city-link');
+  const cityTitle = document.getElementById('offers-title');
+  const cityEmpty = document.getElementById('offer-empty');
+  let selectedCity = '';
+  const chosenCity = () => selectedCity && selectedCity !== '*' ? selectedCity : '';
+  const cityMatches = p => !chosenCity() || cityOf(p) === chosenCity();
+  function refreshOfferCities() {
+    const cities = [...new Set([...catalogue.map(cityOf), ...GUIDE_ORDER, ...ALSO_COVERED])].sort((a,b)=>a.localeCompare(b));
+    const desired = selectedCity;
+    citySelect.replaceChildren(new Option('Which city are you going to?', ''),new Option('All cities','*'),...cities.map(city=>new Option(city,city)));
+    citySelect.value = desired;
+  }
+  citySelect.addEventListener('change',()=>{
+    selectedCity=citySelect.value;
+    cityPill.classList.remove('offer-city-nudge');
+    renderProperties();renderFilters();
+    document.getElementById('hm-props').scrollLeft=0;
+  });
+  if (!reduce && 'IntersectionObserver' in window) {
+    const nudge=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){if(!selectedCity)cityPill.classList.add('offer-city-nudge');nudge.disconnect();}
+    },{threshold:.7});
+    nudge.observe(cityPill);
+  }
   function renderProperties() {
     const host = document.getElementById('hm-props');
-    const ranked = catalogue.filter((p) => p.name && p.url).sort((a, b) => (offersOf(b).length - offersOf(a).length) || (Number(!!a.isDemo) - Number(!!b.isDemo)) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
-    document.getElementById('offers').hidden = !ranked.length;
+    const ranked = catalogue.filter((p) => p.name && p.url).filter(cityMatches).sort((a, b) => (offersOf(b).length - offersOf(a).length) || (Number(!!a.isDemo) - Number(!!b.isDemo)) || ((weekly(a) ?? 1e9) - (weekly(b) ?? 1e9)));
+    const city=chosenCity(), offerCount=ranked.filter(p=>offersOf(p).length>0).length;
+    cityTitle.innerHTML = city && !offerCount ? 'Accommodation in <span class="hm-red">'+esc(city)+'</span>' : 'Accommodation <span class="hm-red">on offer.</span>';
+    cityStatus.textContent = !selectedCity ? 'Select your city to discover relevant student homes and offers.' :
+      !ranked.length ? 'No properties are currently listed for '+city+'.' :
+      (offerCount ? offerCount+' '+(offerCount===1?'home':'homes')+' with offers'+(city?' in '+city:'')+(ranked.length>offerCount?' · Other homes shown after offers.':'.') : 'Explore '+ranked.length+' '+(ranked.length===1?'home':'homes')+(city?' in '+city:'')+' · No offers currently listed.');
+    cityLink.href='listing-archive.html'+(city?'?city='+encodeURIComponent(city):'');
+    cityLink.hidden=!ranked.length;
+    cityEmpty.hidden=!!ranked.length;
+    host.hidden=!ranked.length;
     host.dataset.count = String(ranked.length);
     const cards = ranked.map((p, i) => {
       const offers = offersOf(p), price = p.isDemo && !p.preview ? null : weekly(p);
-      return '<article class="pcard" style="--i:' + (i % 4) + '">' +
+      return '<article class="pcard" data-city="'+esc(cityOf(p))+'" style="--i:' + (i % 4) + '">' +
         '<a class="pcard__link" ' + linkAttrs(p) + '>' +
         '<div class="pcard__img">' +
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.photoAlt || (p.name + (p.local ? ' room example' : ' accommodation photo'))) + '"' + (p.photoSource ? ' data-photo-source="' + esc(p.photoSource) + '" title="' + esc('Photo: ' + p.photoCredit) + '"' : '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
@@ -154,18 +189,20 @@
 
   /* ---------- 05 Quick filters ---------- */
   function pillDefs() {
-    const defs = [];
-    [...new Set(catalogue.flatMap((p) => p.types || []))].filter((t) => ['En suite', 'Studio'].includes(t)).forEach((t) => defs.push({ key: 'type', value: t, label: t }));
-    if (catalogue.some((p) => p.bills === true)) defs.push({ key: 'bills', value: true, label: 'Bills included' });
-    [250, 300, 350].filter((n) => catalogue.some((p) => weekly(p) != null && weekly(p) <= n)).forEach((n) => defs.push({ key: 'budget', value: String(n), label: 'Up to £' + n + '/week' }));
-    [...new Set(catalogue.map(universityOf).filter(Boolean))].forEach((u) => defs.push({ key: 'university', value: u, label: 'Near ' + u }));
+    const defs = [], matching = catalogue.filter(cityMatches);
+    [...new Set(matching.flatMap((p) => p.types || []))].filter((t) => ['En suite', 'Studio'].includes(t)).forEach((t) => defs.push({ key: 'type', value: t, label: t }));
+    if (matching.some((p) => p.bills === true)) defs.push({ key: 'bills', value: true, label: 'Bills included' });
+    [250, 300, 350].filter((n) => matching.some((p) => (!p.isDemo || p.preview) && weekly(p) != null && weekly(p) <= n)).forEach((n) => defs.push({ key: 'budget', value: String(n), label: 'Up to £' + n + '/week' }));
+    [...new Set(matching.map(universityOf).filter(Boolean))].forEach((u) => defs.push({ key: 'university', value: u, label: 'Near ' + u }));
     return defs;
   }
   function renderFilters() {
     const host = document.getElementById('hm-pills');
     const defs = pillDefs();
+    document.getElementById('find').hidden=!defs.length;
     host.innerHTML = defs.map((d) => {
       const query = new URLSearchParams();
+      if(chosenCity())query.set('city',chosenCity());
       query.set(d.key, d.key === 'bills' ? 'yes' : d.value);
       return '<a class="hm-pill" href="listing-archive.html?' + esc(query.toString()) + '">' +
         '<span>' + esc(d.label) + '</span><span class="hm-pill__chip" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></a>';
@@ -359,7 +396,7 @@
     if (p.currency && p.currency !== 'GBP') return null;
     return { id: 'cms-' + p.id, name: p.name, city: p.city || '', address: [p.address, p.city, p.postcode].filter(Boolean).join(', '), price: Number.isFinite(price) ? price : null, types: Array.isArray(p.room_types) ? p.room_types : [], bills: !!p.bills_included, features: Array.isArray(p.highlights) ? p.highlights : [], near: p.university || '', booking: { cashback: p.cashback && p.cashback.accom, propertyCashback: p.cashback && p.cashback.property, groupDiscount: p.cashback && p.cashback.group }, image: images[0], url: DASHBOARD + '/property/' + encodeURIComponent(p.slug), local: false };
   };
-  function renderAll() { renderCities(); renderProperties(); renderFilters(); }
+  function renderAll() { refreshOfferCities(); renderCities(); renderProperties(); renderFilters(); }
 
   /* Design preview (local only): http://localhost:4173/?design-preview=offers applies SAMPLE cashback / instalment values to genuine
      catalogue properties so the offer rail can be evaluated with a full row. The sample file is git-ignored (public/assets/dev/), is never

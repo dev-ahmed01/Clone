@@ -218,6 +218,13 @@ jobs:
               await form.locator('#f-first').fill('Test');
               assert.equal(await form.locator('#f-first').getAttribute('aria-invalid'),null);
               console.log(width,'enquiry default, dropdowns and stable validation verified');
+              const cityPicker=page.locator('#offer-city');
+              await cityPicker.selectOption('Kingston');
+              assert.ok(await page.locator('#hm-props .pcard').count()>0);
+              assert.ok((await page.locator('#hm-props .pcard').evaluateAll(es=>es.map(e=>e.dataset.city))).every(c=>c==='Kingston'));
+              assert.ok((await page.locator('#offer-city-link').getAttribute('href')).includes('city=Kingston'));
+              assert.ok((await page.locator('#hm-pills a').evaluateAll(es=>es.map(e=>new URL(e.href).searchParams.get('city')))).every(c=>c==='Kingston'));
+              await cityPicker.selectOption('*');
               await page.locator('#offers').scrollIntoViewIfNeeded();
               await page.screenshot({path:'homepage-cards-'+width+'.png'});
               await page.evaluate(()=>{window.__BN_NOSNAP=true;});

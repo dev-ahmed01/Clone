@@ -591,7 +591,7 @@ if(q)$('query').value=q;
 if(['En suite','Studio'].includes(type))$('type').value=type;
 if(['250','300','350','400'].includes(budget))$('budget').value=budget;
 if(params.get('bills')==='yes')$('bills').value='yes';
-if(params.get('city')==='Kingston')$('city').value='Kingston';
+{const requestedCity=(params.get('city')||'').trim().slice(0,100);if(requestedCity)$('city').value=requestedCity;}
 {const uni=params.get('university')||'';if(uni&&[...document.querySelectorAll('[data-archive-choice=university] [role=option]')].some(o=>o.dataset.value===uni))$('university').value=uni}
 syncArchiveFilters()}
 refreshCatalogueChoices();render();
