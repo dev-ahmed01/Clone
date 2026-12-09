@@ -738,5 +738,4 @@ html body #offers .offer-university-pin,html body #offers .offer-university-chev
 html body #offers .offer-university-pill:focus-within{outline:2px solid #ed2024;outline-offset:2px}
 html body #offers .offer-university-options{border:1px solid #e7e5e3;border-radius:18px;padding:7px;background:#fff}
 html body #offers .offer-university-options li{min-height:36px;box-sizing:border-box}
-html body #offers .offer-price-note{margin:8px 0 0;font:400 11px/1.5 var(--hm-body);color:#667085}
 @media(max-width:560px){html body #offers .offer-university-pill{height:44px;min-height:44px}html body #offers #offer-university{height:42px;min-height:42px;font-size:16px}html body #offers .offer-university-options li{min-height:44px}}

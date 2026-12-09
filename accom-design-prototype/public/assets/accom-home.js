@@ -171,7 +171,6 @@
     universityEmpty.hidden=!!ranked.length;
     host.hidden=!ranked.length;
     host.dataset.count = String(ranked.length);
-    const priceNote=document.getElementById('offer-price-note');if(priceNote)priceNote.hidden=!ranked.some(p=>p.isDemo&&!p.preview&&weekly(p)!=null);
     const cards = ranked.map((p, i) => {
       const offers = offersOf(p), price = weekly(p);
       return '<article class="pcard" data-university="'+esc(universityOf(p))+'" style="--i:' + (i % 4) + '">' +

@@ -181,7 +181,7 @@ jobs:
               await page.waitForFunction(()=>document.querySelector('#hn').classList.contains('is-scrolled'));
               assert.ok((await page.locator('#hn').evaluate(e=>getComputedStyle(e).backgroundImage)).includes('0.12'),'scrolled glass remains translucent');
               assert.equal(await page.locator('#offers .pcard__details').count(),report.cards.length);
-              assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));assert.ok(await page.locator('#offer-price-note').isVisible());
+              assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));assert.equal(await page.locator('#offer-price-note').count(),0);
               const rhythm=await page.evaluate(()=>{
                 const wrappers=[...document.querySelectorAll('#home-sections > .hm-sec:not([hidden]):not(.hm-dif) > .hm-w')].map(e=>{const section=e.parentElement,stage=section.querySelector('.hs-stage'),bounds=e.getBoundingClientRect();return {id:section.id,top:bounds.top,bottom:Math.max(bounds.bottom,stage?stage.getBoundingClientRect().bottom:bounds.bottom)};});
                 return {gaps:wrappers.slice(1).map((e,i)=>({between:wrappers[i].id+' / '+e.id,px:Math.round(e.top-wrappers[i].bottom)})),scrollbar:getComputedStyle(document.querySelector('#hm-props')).scrollbarWidth,formAlign:getComputedStyle(document.querySelector('#enquiry .hm-shell')).justifyContent};
@@ -239,17 +239,19 @@ jobs:
               await page.emulateMedia({reducedMotion:'no-preference'});
               if(width===1440){
                 await page.setViewportSize({width:1280,height:670});
-                await page.waitForFunction(()=>document.querySelector('#benefits').classList.contains('we-bn-native'));
-                assert.equal(await page.locator('#benefits .we-bn-pin').evaluate(e=>getComputedStyle(e).position),'sticky');
-                assert.equal(await page.evaluate(()=>!!window.ScrollTrigger?.getById('accom-workspace-benefits')),false,'no GSAP pin/snap');
-                const second=page.locator('#benefits .we-bn-card').nth(1);
-                await page.evaluate(()=>{const wrap=document.querySelector('#benefits>.hm-w'),runway=parseFloat(wrap.style.getPropertyValue('--bn-runway'));window.scrollTo(0,scrollY+wrap.getBoundingClientRect().top+runway*.15);});
+                await page.waitForFunction(()=>window.ScrollTrigger?.getById('accom-workspace-benefits'));
+                assert.equal(await page.evaluate(()=>ScrollTrigger.getById('accom-workspace-benefits').vars.snap),false);
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+2);});
+                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)<.05);
+                assert.deepEqual(await page.locator('#benefits .we-bn-card').evaluateAll(es=>es.map(e=>getComputedStyle(e).visibility)),['visible','hidden','hidden','hidden']);
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.15);});
                 await page.waitForFunction(()=>{const a=Number(document.querySelectorAll('#benefits .we-bn-card')[1].dataset.flipAngle);return a< -90&&a> -270});
                 await page.screenshot({path:'homepage-benefits-flip.png'});
-                await page.evaluate(()=>{const wrap=document.querySelector('#benefits>.hm-w'),runway=parseFloat(wrap.style.getPropertyValue('--bn-runway'));window.scrollTo(0,scrollY+wrap.getBoundingClientRect().top+runway*.94);});
-                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)===3);
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.94);});
+                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)===3&&Math.abs(Number(gsap.getProperty(document.querySelector('#benefits .we-bn-card:last-child'),'rotationX')))<.1);
                 assert.ok(await page.locator('#benefits .we-bn-card').evaluateAll(es=>es.every(e=>getComputedStyle(e).visibility==='visible')&&es[3].getBoundingClientRect().bottom<=innerHeight+2));
                 await page.screenshot({path:'homepage-benefits-stack.png'});
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.end+100);});
                 await page.locator('#enquiry').scrollIntoViewIfNeeded();
                 assert.ok(await page.locator('#enquiry').evaluate(e=>e.getBoundingClientRect().top<innerHeight),'normal scroll exits benefits');
                 assert.match(await page.locator('#benefits-title').innerText(),/More than a platform\s+to book/);

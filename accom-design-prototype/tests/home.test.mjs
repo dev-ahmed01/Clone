@@ -194,7 +194,7 @@ test('benefits retain all four original Accom benefits in the managed-office sta
  assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
  assert.doesNotMatch(sec,/we-bn-note|Earnings and employment are not guaranteed/);assert.match(sec,/subject to eligibility/);
  const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
- const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('position:sticky'));assert.ok(stack.includes('overflow:visible'));
+ const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('height:100dvh;overflow:hidden'));assert.ok(stack.includes('overflow:visible'));
  assert.ok((await read('assets/accom-benefits-workspace.js')).includes('prefers-reduced-motion: no-preference'));
  assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
  for(const f of ['benefit-consultant','benefit-ambassadors','benefit-cashback','benefit-careers']) assert.ok(sec.includes(f+'.webp'),f);
@@ -310,7 +310,7 @@ test('property card price is directly over the photo with genuine offer badges a
  // markup: label + price + unit only; no arrow button anywhere
  assert.doesNotMatch(fn,/pcard__arrow/);assert.doesNotMatch(css,/pcard__arrow/);
  assert.match(fn,/Starting from/);assert.match(fn,/<i>\/week/);
- assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/price = weekly\(p\)/);assert.doesNotMatch(fn,/Starting from · guide price/);assert.match(fn,/priceNote\.hidden/); // estimate disclosure moved outside card images
+ assert.doesNotMatch(fn,/Sample listing|Sample rent/);assert.match(fn,/offers\[0\]\.replace/);assert.match(fn,/price = weekly\(p\)/);assert.doesNotMatch(fn,/Starting from · guide price/);assert.doesNotMatch(fn,/priceNote\.hidden/);
  // the glass hugs its content (no full-width left/right stretch) and is anchored bottom-left
  const glass=css.match(/\.pcard__glass\{[^}]*\}/g).join('');
  assert.match(glass,/width:fit-content/);assert.match(glass,/left:12px/);assert.match(glass,/bottom:12px/);
@@ -413,10 +413,10 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  assert.ok(css.includes('left:var(--mx,50%)'));assert.match(top,/pointerenter/);assert.match(top,/pointerleave/);
  assert.ok(css.includes('#offers .pcard__details{flex:1;min-width:0;border-top:'));assert.ok(js.includes('class="pcard__details"'));
  assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok((await read('assets/accom-benefits-workspace.css')).includes('#benefits{overflow:visible}'));
- assert.doesNotMatch(await read('assets/accom-benefits-workspace.js'),/ScrollTrigger\.create|gsap\.ticker/);assert.match(js,/More cities to explore/);
+ assert.match(await read('assets/accom-benefits-workspace.js'),/ScrollTrigger\.create/);assert.match(js,/More cities to explore/);
 });
 
-test('benefits use a native sticky stack without scroll interception',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js'),css=await read('assets/accom-benefits-workspace.css');assert.match(html,/More than a platform<\/span> <span[^>]*>to book\./);assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.match(css,/position:sticky/);assert.doesNotMatch(js,/ScrollTrigger\.create|gsap\.ticker|scrollTo\(/);});
+test('benefits use the Workspace GSAP pinned stack without automatic snapping',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js');assert.match(html,/More than a platform<\/span> <span[^>]*>to book\./);assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.match(js,/pin:true,anticipatePin:1/);assert.match(js,/snap:false/);assert.doesNotMatch(js,/preventDefault\(/);});
 
 test('hero reveals highlight headings before body copy and navbar lettering stays crisp',async()=>{const css=await read('assets/accom-home-top.css');assert.ok(css.includes('min-height:max(580px,calc(100svh - 4px))'));assert.ok(css.includes('text-shadow:none;filter:none'));assert.ok(css.includes('.hn .hn__logo img{filter:none;text-shadow:none}'));});
 
@@ -428,4 +428,4 @@ test('public pages share approved footer and location links',async()=>{const pag
 
 test('archive pagination follows filtered and sorted results',async()=>{const html=await read('listing-archive.html');assert.match(html,/id="archivePagination"/);assert.match(html,/const ARCHIVE_PAGE_SIZE=8/);assert.match(html,/const out=selected\(\)/);assert.match(html,/out\.slice\(offset,offset\+ARCHIVE_PAGE_SIZE\)/);assert.match(html,/aria-current="page"/);});
 
-test('benefit flip uses the Workspace full 360-degree rotation without capturing scroll',async()=>{const js=await read('assets/accom-benefits-workspace.js'),css=await read('assets/accom-benefits-workspace.css');assert.match(js,/-360\*\(1-e\)/);assert.match(css,/backface-visibility:hidden/);assert.match(js,/t\*t\*t\*\(t\*\(t\*6-15\)\+10\)/);assert.match(js,/addEventListener\('scroll',schedule,\{passive:true\}\)/);assert.doesNotMatch(js,/preventDefault\(|ScrollTrigger\.create|scrollTo\(/);});
+test('benefit flip uses the actual Workspace full-turn GSAP renderer',async()=>{const js=await read('assets/accom-benefits-workspace.js'),css=await read('assets/accom-benefits-workspace.css');assert.match(js,/rotationX:-360\*\(1-e\)/);assert.match(css,/backface-visibility:hidden/);assert.match(js,/t\*t\*t\*\(t\*\(t\*6-15\)\+10\)/);assert.match(js,/gsap\.ticker\.add\(tick\)/);assert.match(js,/snap:false/);assert.doesNotMatch(js,/preventDefault\(/);});

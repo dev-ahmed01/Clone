@@ -1,4 +1,4 @@
-/* Natural document flow is the fallback. Desktop enhancement uses a native sticky stage. */
+/* Natural document flow is the fallback. Desktop uses Workspace's GSAP pinned stage. */
 #benefits{overflow:visible}
 #benefits .we-bn-pin,#benefits .we-bn-inner{position:relative;width:100%;height:auto;overflow:visible}
 #benefits .we-bn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
@@ -36,10 +36,10 @@
 @media(prefers-reduced-motion:reduce){#benefits .we-bn-card{position:relative;transform:none!important;opacity:1!important;visibility:visible!important}}
 
 
-/* Full Workspace 360-degree card flip, on a native sticky runway. */
+/* Direct Workspace full-turn stack, using ScrollTrigger pinning. */
 @media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion: no-preference){
- #benefits.we-bn-native>.hm-w{height:calc(100dvh + var(--bn-runway,0px));overflow:visible}
- #benefits.we-bn-native .we-bn-pin{position:sticky;top:0;height:100dvh;overflow:hidden}
+ #benefits.we-bn-native>.hm-w{overflow:visible}
+ #benefits.we-bn-native .we-bn-pin{height:100dvh;overflow:hidden}
  #benefits.we-bn-native .we-bn-inner{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:clamp(86px,11vh,108px) 0 16px}
  #benefits.we-bn-native .we-bn-head{flex:none;margin-bottom:14px}
  #benefits.we-bn-native .we-bn-stage{display:block;flex:1;min-height:0;width:100%}
@@ -62,3 +62,6 @@
  #benefits.we-bn-native .we-bn-points li{font-size:12px;line-height:1.35}
  #benefits.we-bn-native .we-bn-body{padding-bottom:10px}
 }
+
+/* Keep the front opaque while card stacks overlap; no bleed from underlying artwork. */
+#benefits .we-bn-front{background:#faf9f8}
