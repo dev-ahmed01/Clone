@@ -239,25 +239,19 @@ jobs:
               await page.emulateMedia({reducedMotion:'no-preference'});
               if(width===1440){
                 await page.setViewportSize({width:1280,height:670});
-                await page.waitForFunction(()=>window.ScrollTrigger&&ScrollTrigger.getById('accom-workspace-benefits'));
-                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+2);});
-                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)<.05);
-                const initial=await page.locator('#benefits .we-bn-card').evaluateAll(c=>c.map(e=>getComputedStyle(e).visibility));assert.deepEqual(initial,['visible','hidden','hidden','hidden']);
-                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.15);});
-                await page.waitForFunction(()=>{const p=Number(document.querySelector('#benefits').dataset.stackProgress);return p>.15&&p<.95;});
-                assert.equal(await page.evaluate(()=>ScrollTrigger.getById('accom-workspace-benefits').vars.snap),false);
-                assert.ok(await page.locator('#benefits .we-bn-card').nth(1).evaluate(e=>Math.abs(Number(gsap.getProperty(e,'rotationX')))<=180.01));
+                await page.locator('#benefits').scrollIntoViewIfNeeded();
+                await page.waitForFunction(()=>document.querySelector('#benefits .we-bn-card').offsetHeight>0);
+                assert.equal(await page.evaluate(()=>!!window.ScrollTrigger?.getById('accom-workspace-benefits')),false,'benefits must not pin the scroll');
+                assert.equal(await page.locator('#benefits .we-bn-copy').first().evaluate(e=>getComputedStyle(e).overflowY),'visible');
+                const first=page.locator('#benefits .we-bn-card').first(),second=page.locator('#benefits .we-bn-card').nth(1);
+                await first.scrollIntoViewIfNeeded();
                 await page.screenshot({path:'homepage-benefits-flip.png'});
-                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.93);});
-                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)===3&&Math.abs(Number(gsap.getProperty(document.querySelector('#benefits .we-bn-card:last-child'),'rotationX')))<.01);
-                const stack=await page.locator('#benefits .we-bn-card').evaluateAll(cards=>cards.map(c=>({top:c.getBoundingClientRect().top,bottom:c.getBoundingClientRect().bottom,visibility:getComputedStyle(c).visibility})));
-                assert.ok(stack.every(c=>c.visibility==='visible'));
-                assert.ok(stack.every((c,i)=>i===0||c.top>stack[i-1].top+20));
-                console.log('settled benefit stack geometry',JSON.stringify(stack));
-                assert.ok(stack[3].bottom<=670+2,'final card fits pinned viewport');
+                await second.scrollIntoViewIfNeeded();
                 await page.screenshot({path:'homepage-benefits-stack.png'});
-                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.end+100);});
-                await page.waitForFunction(()=>document.querySelector('#enquiry').getBoundingClientRect().top<innerHeight);
+                await page.locator('#enquiry').scrollIntoViewIfNeeded();
+                assert.ok(await page.locator('#enquiry').evaluate(e=>e.getBoundingClientRect().top<innerHeight),'normal scroll exits benefits');
+                assert.match(await page.locator('#benefits-title').innerText(),/More than a platform\s+to book/);
+                assert.equal(await page.locator('#how .hs-card h3').last().innerText(),'Select and book');
               }else{assert.equal(await page.locator('#benefits .we-bn-card').first().evaluate(e=>getComputedStyle(e).position),'relative');}
               await page.close();
             }
@@ -303,6 +297,19 @@ jobs:
               await page.locator('#universityMenu [role=option]:visible').first().click();
               assert.equal(await page.locator('#university').inputValue(),'Kingston University');
               await page.locator('#reset').click();
+              const pageNav=page.locator('#archivePagination');
+              if(await pageNav.isVisible()){
+                const firstIds=await page.locator('#cards .property').evaluateAll(es=>es.map(e=>e.dataset.id));
+                assert.equal(firstIds.length,8);
+                await pageNav.getByRole('button',{name:'Next page'}).click();
+                assert.equal(await pageNav.locator('[aria-current=page]').innerText(),'2');
+                const secondIds=await page.locator('#cards .property').evaluateAll(es=>es.map(e=>e.dataset.id));
+                assert.ok(secondIds.length>0&&secondIds.length<=8&&secondIds.every(id=>!firstIds.includes(id)));
+                await page.locator('#query').fill('zzzz-no-matches-zzzz');
+                assert.equal(await pageNav.isVisible(),false);
+                await page.locator('#reset').click();
+                assert.equal(await pageNav.locator('[aria-current=page]').innerText(),'1');
+              }
               await page.locator('#allFilters').click();
               assert.ok(await page.locator('#archiveFilterDialog').isVisible());
               for(const tab of ['budget','moveIn','payment','pending-5','type','bills'])assert.ok(await page.locator('#filter-tab-'+tab).isVisible());

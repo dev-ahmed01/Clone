@@ -177,7 +177,7 @@ test('how-to-book illustration uses the Workspace timing architecture, with ever
  assert.doesNotMatch(js.slice(js.indexOf('/* ---------- 07 How to book'),js.indexOf('/* ---------- 08 Benefits')),/setInterval/); // one playback for the illustration, independent review timer allowed
  assert.match(css,/--rise:30px/);assert.match(css,/margin-top:calc\(var\(--rise\)\*2\)/);
  assert.doesNotMatch(css,/\.hs-step:nth-child\(3\) \.hs-step-num\{background:var\(--hm-ink\)\}/); // third badge is red
- for(const t of ['Tell us your requirements','Find the right accommodation','Book and prepare to move','HOW TO GET STARTED','Talk with us']) assert.ok(sec.includes(t),t);
+ for(const t of ['Tell us your requirements','Find the right accommodation','Select and book','HOW TO GET STARTED','Talk with us']) assert.ok(sec.includes(t),t);
  assert.doesNotMatch(sec,/collect.{0,30}payment/i);
 });
 
@@ -194,7 +194,7 @@ test('benefits retain all four original Accom benefits in the managed-office sta
  assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
  assert.doesNotMatch(sec,/we-bn-note|Earnings and employment are not guaranteed/);assert.match(sec,/subject to eligibility/);
  const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
- const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('.we-bn-pin{height:100vh;overflow:hidden}'));assert.ok(stack.includes('transform:scaleY(var(--bar,1))'));
+ const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('position:sticky'));assert.ok(stack.includes('overflow:visible'));
  assert.ok((await read('assets/accom-benefits-workspace.js')).includes('prefers-reduced-motion: no-preference'));
  assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
  for(const f of ['benefit-consultant','benefit-ambassadors','benefit-cashback','benefit-careers']) assert.ok(sec.includes(f+'.webp'),f);
@@ -413,15 +413,17 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  assert.ok(css.includes('left:var(--mx,50%)'));assert.match(top,/pointerenter/);assert.match(top,/pointerleave/);
  assert.ok(css.includes('#offers .pcard__details{flex:1;min-width:0;border-top:'));assert.ok(js.includes('class="pcard__details"'));
  assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok((await read('assets/accom-benefits-workspace.css')).includes('#benefits{overflow:visible}'));
- assert.ok((await read('assets/accom-benefits-workspace.js')).includes('ScrollTrigger.create'));assert.match(js,/More cities to explore/);
+ assert.doesNotMatch(await read('assets/accom-benefits-workspace.js'),/ScrollTrigger\.create|gsap\.ticker/);assert.match(js,/More cities to explore/);
 });
 
-test('benefits use the actual Workspace GSAP flip and pin',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js');assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.ok(js.includes('rotationX:-180*(1-e)'));assert.ok(js.includes('pin:true,anticipatePin:1'));assert.ok(js.includes('snap:false'));assert.ok(html.includes('vendor/scrolltrigger-3.15.1.js'));});
+test('benefits use a native sticky stack without scroll interception',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js'),css=await read('assets/accom-benefits-workspace.css');assert.match(html,/More than a platform<\/span> <span[^>]*>to book\./);assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.match(css,/position:sticky/);assert.doesNotMatch(js,/ScrollTrigger\.create|gsap\.ticker|scrollTo\(/);});
 
 test('hero reveals highlight headings before body copy and navbar lettering stays crisp',async()=>{const css=await read('assets/accom-home-top.css');assert.ok(css.includes('min-height:max(580px,calc(100svh - 4px))'));assert.ok(css.includes('text-shadow:none;filter:none'));assert.ok(css.includes('.hn .hn__logo img{filter:none;text-shadow:none}'));});
 
 test('searchable destination pill filters offers while original quick filters remain independent',async()=>{const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),archive=await read('listing-archive.html');assert.match(html,/id="offer-university"/);assert.ok(js.includes('.filter(universityMatches)'));assert.ok(!js.includes("query.set('university',chosenUniversity())"));assert.ok(js.includes('catalogue.map(universityOf).filter(Boolean)'));assert.ok(js.includes("'?university='+encodeURIComponent(city)"));assert.match(html,/role="combobox"/);assert.ok(js.includes('universityEmpty.hidden=!!ranked.length'));assert.ok(css.includes('@keyframes offer-university-shake'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(archive.includes("if(requestedCity)$('city').value=requestedCity"));});
 
-test('benefit stack height is bounded by the current viewport instead of an enforced minimum card height',async()=>{const js=await read('assets/accom-benefits-workspace.js'),css=await read('assets/accom-benefits-workspace.css');assert.ok(js.includes('innerHeight-stageOffset-16'));assert.ok(js.includes('stageH-stackedStrips-8'));assert.ok(css.includes('height:100dvh!important'));});
+test('benefit stack falls back to normal flow when content does not fit',async()=>{const js=await read('assets/accom-benefits-workspace.js'),css=await read('assets/accom-benefits-workspace.css');assert.ok(js.includes('top+card.offsetHeight>innerHeight-12'));assert.ok(js.includes("classList.toggle('we-bn-native',fits)"));assert.match(css,/prefers-reduced-motion:reduce/);});
 
 test('public pages share approved footer and location links',async()=>{const pages=await Promise.all(['index.html','listing-archive.html','property-listing.html','listing-page.html','login.html','image-sources.html'].map(read));const nav=pages[0].match(/<nav aria-label="Student accommodation locations">[\s\S]*?<\/nav>/)[0];for(const page of pages){assert.ok(page.includes(nav));assert.match(page,/accom-universal-footer\.css/);assert.match(page,/class="ae-footer-brand"/);assert.match(page,/href="\/listing-archive\.html\?city=Kingston"/);}});
+
+test('archive pagination follows filtered and sorted results',async()=>{const html=await read('listing-archive.html');assert.match(html,/id="archivePagination"/);assert.match(html,/const ARCHIVE_PAGE_SIZE=8/);assert.match(html,/const out=selected\(\)/);assert.match(html,/out\.slice\(offset,offset\+ARCHIVE_PAGE_SIZE\)/);assert.match(html,/aria-current="page"/);});
