@@ -184,7 +184,7 @@ test('how-to-book illustration uses the Workspace timing architecture, with ever
 test('benefits retain all four original Accom benefits in the managed-office stack',async()=>{
  const html=await read('index.html'),css=await read('assets/accom-home.css');
  const sec=html.slice(html.indexOf('id="benefits"'),html.indexOf('id="enquiry"'));
- const rows=[...sec.matchAll(/<article class="bn-row"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
+ const rows=[...sec.matchAll(/<article class="we-bn-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
  assert.equal(rows.length,4);
  assert.deepEqual(rows.map(r=>r.match(/data-accent="(\w+)"/)[1]),['red','yellow','red','yellow']);
  for(const r of rows) assert.equal((r.match(/<li>/g)||[]).length,4);
@@ -194,7 +194,7 @@ test('benefits retain all four original Accom benefits in the managed-office sta
  assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
  assert.match(sec,/right to work in the UK/);assert.match(sec,/availability depends on your university/);
  const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
- assert.ok(css.includes('bn-pin{position:sticky;top:86px}'));assert.ok(css.includes('border-left:5px solid var(--stack-accent)'));
+ const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('.we-bn-pin{height:100vh;overflow:hidden}'));assert.ok(stack.includes('transform:scaleY(var(--bar,1))'));
  assert.ok(css.includes('prefers-reduced-motion:no-preference'));
  assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
  for(const f of ['benefit-consultant','benefit-ambassadors','benefit-cashback','benefit-careers']) assert.ok(sec.includes(f+'.webp'),f);
@@ -413,7 +413,7 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  assert.ok(css.includes('left:var(--mx,50%)'));assert.match(top,/pointerenter/);assert.match(top,/pointerleave/);
  assert.ok(css.includes('#offers .pcard__details{flex:1;min-width:0;border-top:'));assert.ok(js.includes('class="pcard__details"'));
  assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok(css.includes('#benefits{overflow:visible}'));
- assert.ok(css.includes('bn-pin{position:sticky;top:86px}'));assert.match(js,/More cities to explore/);
+ assert.ok((await read('assets/accom-benefits-workspace.js')).includes('ScrollTrigger.create'));assert.match(js,/More cities to explore/);
 });
 
-test('benefits use pinned flip faces and native scroll progress',async()=>{const html=await read('index.html'),js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css');assert.equal((html.match(/class="bn-back"/g)||[]).length,4);assert.ok(js.includes('rotateX('));assert.ok(js.includes('requestAnimationFrame(tick)'));assert.ok(css.includes('bn-pin{position:sticky;top:86px}'));});
+test('benefits use the actual Workspace GSAP flip and pin',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js');assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.ok(js.includes('rotationX:-360*(1-e)'));assert.ok(js.includes('pin:true,anticipatePin:1'));assert.ok(js.includes('snapTo:'));assert.ok(html.includes('vendor/scrolltrigger-3.15.1.js'));});

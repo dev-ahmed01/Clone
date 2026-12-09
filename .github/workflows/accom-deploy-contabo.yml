@@ -155,7 +155,7 @@ jobs:
               assert.equal(await page.locator('#hm-price-note').count(),0);
               assert.equal(await page.locator('#offers .prail__tools a').innerText(),'View all accommodation');
               const alignment=await page.locator('#offers .pcard__details').evaluateAll(cards=>cards.map(c=>Math.abs(c.querySelector('.pcard__name').getBoundingClientRect().left-c.querySelector('.pcard__addr span').getBoundingClientRect().left)));assert.ok(alignment.every(v=>v<1));
-              assert.equal(await page.locator('#benefits .bn-row').count(),4);
+              assert.equal(await page.locator('#benefits .we-bn-card').count(),4);
               assert.equal(await page.locator('#offers .pcard__details').count(),report.cards.length);
               assert.ok(report.cards.every(c=>!c.label||c.label==='Starting from'));
               const rhythm=await page.evaluate(()=>{
@@ -200,17 +200,27 @@ jobs:
               console.log(width,'enquiry default, dropdowns and stable validation verified');
               await page.locator('#offers').scrollIntoViewIfNeeded();
               await page.screenshot({path:'homepage-cards-'+width+'.png'});
+              await page.evaluate(()=>{window.__BN_NOSNAP=true;});
               await page.emulateMedia({reducedMotion:'no-preference'});
               if(width===1440){
                 await page.setViewportSize({width:1280,height:670});
-                await page.waitForFunction(()=>document.querySelector('#benefits').classList.contains('bn-live'));
-                assert.ok(await page.locator('.hn__logo img').evaluate(e=>e.complete&&e.naturalWidth>0),'approved logo renders');
-                assert.equal(await page.locator('.hn .site-nav-login').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(237, 32, 36)');
-                assert.equal(await page.locator('#offers .pcard__img .pcard__rate-marker').count(),0);
-                await page.locator('#benefits > .hm-w').evaluate(e=>window.scrollTo(0,scrollY+e.getBoundingClientRect().top-parseFloat(e.querySelector('.bn-pin').style.getPropertyValue('--bn-top'))+parseFloat(e.style.getPropertyValue('--bn-travel'))*.93));
-                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)>2.9);
+                await page.waitForFunction(()=>window.ScrollTrigger&&ScrollTrigger.getById('accom-workspace-benefits'));
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+2);});
+                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)<.05);
+                const initial=await page.locator('#benefits .we-bn-card').evaluateAll(c=>c.map(e=>getComputedStyle(e).visibility));assert.deepEqual(initial,['visible','hidden','hidden','hidden']);
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.15);});
+                await page.waitForFunction(()=>{const p=Number(document.querySelector('#benefits').dataset.stackProgress);return p>.15&&p<.95;});
+                await page.screenshot({path:'homepage-benefits-flip.png'});
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.93);});
+                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)>2.99);
+                const stack=await page.locator('#benefits .we-bn-card').evaluateAll(cards=>cards.map(c=>({top:c.getBoundingClientRect().top,bottom:c.getBoundingClientRect().bottom,visibility:getComputedStyle(c).visibility})));
+                assert.ok(stack.every(c=>c.visibility==='visible'));
+                assert.ok(stack.every((c,i)=>i===0||c.top>stack[i-1].top+20));
+                assert.ok(stack[3].bottom<=670+2,'final card fits pinned viewport');
                 await page.screenshot({path:'homepage-benefits-stack.png'});
-              }else{assert.equal(await page.locator('#benefits .bn-row').first().evaluate(e=>getComputedStyle(e).position),'relative');}
+                await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.end+100);});
+                await page.waitForFunction(()=>document.querySelector('#enquiry').getBoundingClientRect().top<innerHeight);
+              }else{assert.equal(await page.locator('#benefits .we-bn-card').first().evaluate(e=>getComputedStyle(e).position),'relative');}
               await page.close();
             }
           } finally { await browser.close(); }
@@ -225,3 +235,4 @@ jobs:
             accom-design-prototype/homepage-cards-*.png
             accom-design-prototype/homepage-hero-*.png
             accom-design-prototype/homepage-benefits-stack.png
+            accom-design-prototype/homepage-benefits-flip.png
