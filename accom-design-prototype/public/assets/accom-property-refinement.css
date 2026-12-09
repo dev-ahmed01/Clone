@@ -1,0 +1,59 @@
+
+/* Consistent property-page navigation, with the approved artwork and clean type. */
+html body #top.ae-glass-header{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid #eeeae6!important;height:60px;min-height:60px}
+html body #top.ae-glass-header::before,html body #top.ae-glass-header::after{display:none}
+html body #top.ae-glass-header .header-inner{padding:6px 10px 6px 22px}
+html body #top.ae-glass-header .logo{display:flex;align-items:center;min-width:0;flex:0 1 auto}
+html body #top.ae-glass-header .ae-approved-property-logo{display:block;width:184px;max-width:100%;height:auto;filter:none}
+html body #top.ae-glass-header .header-links{justify-content:flex-end;gap:8px}
+html body #top.ae-glass-header .header-links a{color:#161616!important;text-shadow:none!important;box-shadow:none!important;transform:none}
+html body #top.ae-glass-header .header-links a:hover{color:#ed2024!important}
+html body #top.ae-glass-header .header-contact{display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:100px;border:0;border-radius:14px;background:#ed2024!important;color:#fff!important;box-shadow:none!important;text-decoration:none;text-shadow:none}
+html body #top.ae-glass-header .ae-header-toggle{box-shadow:none}
+html body > #scrollNav.section-nav.ae-nav-ready{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid #ebe7e3!important;box-shadow:none!important}
+html body > #scrollNav.section-nav.ae-nav-ready .section-nav-track a{color:#15243d!important;text-shadow:none!important}
+html body > #scrollNav.section-nav.ae-nav-ready .section-nav-track a:is(:hover,.active){color:#ed2024!important}
+html body > #scrollNav.section-nav.ae-nav-ready .ae-nav-liquid-thumb{background:#fff0ef!important;box-shadow:none!important}
+@media(max-width:900px){
+ html body #top.ae-glass-header:not(.is-menu-open) .header-links{display:none!important}
+ html body #top.ae-glass-header.is-menu-open .header-links{display:flex!important;background:#fff;box-shadow:0 10px 24px #15243d14}
+ html body #top.ae-glass-header.is-menu-open .header-links a{display:flex!important;justify-content:flex-start}
+}
+@media(max-width:600px){html body #top.ae-glass-header{height:58px;min-height:58px}html body #top.ae-glass-header .header-inner{padding:5px 8px 5px 12px}html body #top.ae-glass-header .ae-approved-property-logo{width:155px}html body #top.ae-glass-header .header-contact{min-width:62px;min-height:40px;padding-inline:10px}}
+/* The description action belongs to the description, not the feature list. */
+html body .content-column #about.about-editorial .about-editorial-actions{display:flex;justify-content:flex-start;margin:8px 0 18px!important;padding:0}
+html body .content-column #about #aboutViewMore{min-width:0;min-height:32px;padding:2px 0;border:0!important;background:transparent!important;color:#ed2024!important;box-shadow:none!important;transform:none;font-weight:600}
+html body .content-column #about #aboutViewMore:hover{text-decoration:underline;text-underline-offset:3px}
+html body .content-column #about #aboutViewMore:hover svg{transform:translateX(3px)}
+/* Right-side drawers: keep native dialog focus/escape behaviour for the description. */
+html body dialog#aboutDetailsDialog{inset:0 0 0 auto!important;margin:0!important;width:min(680px,100vw)!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:22px 0 0 22px!important;transform:translate3d(105%,0,0);transform-origin:right center;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+html body dialog#aboutDetailsDialog.is-visible{transform:translate3d(0,0,0);opacity:1}
+html body dialog#aboutDetailsDialog .about-detail-content{padding:24px 28px!important}
+html body dialog#aboutDetailsDialog .about-detail-room-grid{grid-template-columns:1fr}
+html body #roomDetailsDialog.modal-layer:not([hidden]){display:flex!important;justify-content:flex-end!important;align-items:stretch!important;padding:0!important}
+html body #roomDetailsDialog .room-detail-surface{width:min(760px,100vw)!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:22px 0 0 22px!important;animation:ae-property-drawer-in .36s cubic-bezier(.2,.8,.2,1) both}
+html body #roomDetailsDialog .rd-scroll{min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}
+html body #roomDetailsDialog .rd-photo{height:clamp(120px,17vw,190px)}
+html body #roomDetailsDialog .rd-tenancy-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #roomDetailsDialog .rd-book{grid-column:1/-1}
+@keyframes ae-property-drawer-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(max-width:600px){html body dialog#aboutDetailsDialog,html body #roomDetailsDialog .room-detail-surface{border-radius:0!important}html body dialog#aboutDetailsDialog .about-detail-content{padding:18px!important}}
+/* Same plus/minus and disclosure layout as the existing FAQ cards. */
+html body .content-column :is(#payments,#rules) .policy-list{display:grid;gap:10px;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body .content-column :is(#payments,#rules) .policy-accordion{display:block;min-width:0;border:1px solid #e8e4e1;border-radius:20px;background:#fff;overflow:hidden}
+html body .content-column :is(#payments,#rules) .policy-accordion[open]{border-color:#edd7d4}
+html body .content-column :is(#payments,#rules) .ae-faq-q{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:14px 20px;cursor:pointer;list-style:none;color:#101d33;font:600 var(--ae-subheading,16px)/1.45 var(--font-body)}
+html body .content-column :is(#payments,#rules) .ae-faq-q::-webkit-details-marker{display:none}
+html body .content-column :is(#payments,#rules) .ae-faq-q::marker{content:""}
+html body .content-column :is(#payments,#rules) .ae-faq-q:focus-visible{outline:2px solid #ed2024;outline-offset:-3px}
+html body .content-column :is(#payments,#rules) .ae-faq-plus{position:relative;flex:0 0 34px;height:34px;border-radius:50%;background:#fff2f1;color:#ed2024}
+html body .content-column :is(#payments,#rules) .ae-faq-plus::before,html body .content-column :is(#payments,#rules) .ae-faq-plus::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+html body .content-column :is(#payments,#rules) .ae-faq-plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .22s,opacity .22s}
+html body .content-column :is(#payments,#rules) details[open] .ae-faq-plus{background:#ed2024;color:#fff}
+html body .content-column :is(#payments,#rules) details[open] .ae-faq-plus::after{transform:translate(-50%,-50%);opacity:0}
+html body .content-column :is(#payments,#rules) .ae-faq-answer-inner{padding:0 20px 18px;color:#526078;font:400 14px/1.65 var(--font-body)}
+html body .content-column :is(#payments,#rules) .ae-faq-answer-inner p{margin:0 0 9px}
+html body .content-column :is(#payments,#rules) .policy-expanded ul{margin:0;padding-left:20px;list-style:disc}
+html body .content-column :is(#payments,#rules) .policy-expanded li{margin:5px 0}
+html body .content-column :is(#payments,#rules) details[open] .ae-faq-a{animation:aeFaqReveal .24s ease-out both}
+@media(prefers-reduced-motion:reduce){html body dialog#aboutDetailsDialog{transition:none!important;transform:none!important}html body #roomDetailsDialog .room-detail-surface,html body .content-column :is(#payments,#rules) details[open] .ae-faq-a{animation:none!important}}

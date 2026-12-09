@@ -114,3 +114,12 @@ html body.archive-page .filter-shell .archive-pill-row #reset{border-radius:999p
  html body .results-layout>.ae-guidance-rail{position:sticky;top:calc(var(--archive-header-bottom,86px) + var(--archive-filter-height,62px) + 16px);align-self:start;max-height:calc(100dvh - var(--archive-header-bottom,86px) - var(--archive-filter-height,62px) - 32px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;border-radius:28px}
 }
 @media(max-width:850px){html body .results-layout>.ae-guidance-rail{position:static;top:auto;max-height:none;overflow:visible}}
+
+/* A compact, clean destination menu: one selected state and alphabetic options. */
+html body .archive-pill-row .archive-menu{background:#fff;border:1px solid #e7e5e3;border-radius:18px;padding:7px;box-shadow:0 12px 30px #15243d14}
+html body .archive-menu-search{margin:0 0 6px;padding:8px 12px;background:#f5f5f6}
+html body .archive-menu-search:focus-within{background:#efeff1}
+html body .archive-menu-options{max-height:min(260px,38dvh);scrollbar-width:thin}
+html body .archive-menu-options button{border-radius:10px;min-height:36px;padding:8px 12px;font-size:13px}
+html body .archive-menu-options button[aria-selected=false]:hover,html body .archive-menu-options button[aria-selected=false]:focus-visible{background:#f4f4f5;color:var(--navy)}
+html body .archive-menu-options button[aria-selected=true]{background:#fff2f2;color:#ed2024}

@@ -78,6 +78,8 @@ jobs:
           verify index.html index.html
           verify listing-archive.html listing-archive.html
           verify property-listing.html property-listing.html
+          verify listing-page.html listing-page.html
+          verify assets/accom-property-refinement.css assets/accom-property-refinement.css
           verify assets/accom-universal-footer.css assets/accom-universal-footer.css
           verify assets/accom-archive-refinement.css assets/accom-archive-refinement.css
           for asset in accom-home.js accom-home.css accom-home-hero.css accom-home-top.css home-catalogue.js accom-benefits-workspace.js accom-benefits-workspace.css vendor/gsap-3.15.1.js vendor/scrolltrigger-3.15.1.js; do
@@ -304,6 +306,20 @@ jobs:
               assert.ok(await page.locator('footer a[href="/listing-archive.html?city=Kingston"]').count());
               await page.screenshot({path:'archive-'+width+'.png'});await page.close();
             }
+            for(const route of ['listing-page.html','property-listing.html']){
+              const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
+              await page.goto('https://skillsalazar.com/'+route+'?release='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
+              assert.ok(await page.locator('#top .ae-approved-property-logo').isVisible());
+              const action=await page.locator('#aboutViewMore').boundingBox(),pills=await page.locator('.about-feature-pills').boundingBox();assert.ok(action.y+action.height<=pills.y+1);
+              await page.locator('#aboutViewMore').click();await page.locator('#aboutDetailsDialog[open]').waitFor();
+              const drawer=await page.locator('#aboutDetailsDialog').boundingBox();assert.ok(drawer.x>0&&Math.abs(drawer.x+drawer.width-1280)<2);
+              await page.locator('#aboutDetailsDialog [data-about-close]').click();
+              for(const section of ['payments','rules']){const item=page.locator('#'+section+' .policy-accordion').first();await item.locator('summary').click();assert.equal(await item.getAttribute('open'),'');assert.ok(await item.locator('.ae-faq-a').isVisible());await item.locator('summary').click();}
+              await page.locator('[data-room-details]').first().click();await page.locator('#roomDetailsDialog').waitFor({state:'visible'});
+              const room=await page.locator('#roomDetailsDialog .room-detail-surface').boundingBox();assert.ok(room.x>0&&Math.abs(room.x+room.width-1280)<2);
+              await page.locator('#roomDetailsDialog [data-close]').click();
+              await page.screenshot({path:'property-refinement-'+route+'.png'});await page.close();
+            }
           } finally { await browser.close(); }
           JS
 
@@ -318,3 +334,4 @@ jobs:
             accom-design-prototype/homepage-benefits-stack.png
             accom-design-prototype/homepage-benefits-flip.png
             accom-design-prototype/archive-*.png
+            accom-design-prototype/property-refinement-*.png

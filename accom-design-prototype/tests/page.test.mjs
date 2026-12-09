@@ -84,3 +84,5 @@ test('hero search uses a custom accessible listbox with no native datalist arrow
  assert.match(css,/\.uk-suggestions\[hidden\]\{display:none\}/);
  assert.match(js,/aria-activedescendant/);assert.match(js,/e\.key==='Escape'/);
 });
+
+test('property routes use approved navigation, description-first action and inline policy accordions',async()=>{for(const file of ['listing-page.html','property-listing.html']){const html=await readFile(new URL('../public/'+file,import.meta.url),'utf8');assert.match(html,/class="ae-approved-property-logo"/);assert.ok(html.indexOf('id="aboutViewMore"')<html.indexOf('<ul class="about-feature-pills"'));assert.equal((html.match(/<details class="policy-accordion ae-faq-item"/g)||[]).length,8);assert.doesNotMatch(html,/<dialog id="policyDetailsDialog"/);assert.match(html,/accom-property-refinement\.css/);}});
