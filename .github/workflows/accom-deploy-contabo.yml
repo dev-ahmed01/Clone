@@ -265,11 +265,24 @@ jobs:
               await page.evaluate(()=>document.fonts.ready);
               const rows=await page.locator('.archive-pill-row .archive-pill:visible,.archive-pill-row #reset:visible').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {id:e.id,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};}));
               console.log('archive filter geometry',width,JSON.stringify(rows));
-              assert.deepEqual(rows.map(r=>r.id),['sortTrigger','cityTrigger','universityTrigger','allFilters'],'only the requested four filter buttons are visible');
+              assert.deepEqual(rows.map(r=>r.id),['sortTrigger','cityTrigger','universityTrigger','allFilters','reset'],'primary filters and clear all are visible');
               assert.ok(Math.max(...rows.map(r=>r.top))-Math.min(...rows.map(r=>r.top))<=4,'visible filters share one row at '+width);
               assert.ok(rows.every((r,i)=>r.left>=0&&r.right<=width+1&&(i===0||r.left>=rows[i-1].right-1)),'visible filters fit without overlap at '+width);
               assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'archive no horizontal overflow');
               if(width>820){const image=page.locator('#cards .property .media img').first();const src=await image.getAttribute('src');await image.hover();await page.waitForTimeout(2000);assert.equal(await image.getAttribute('src'),src,'cover remains static on hover');}
+              await page.locator('#cityTrigger').click();
+              await page.locator('#cityMenu input').fill('Birmingham');
+              assert.equal(await page.locator('#cityMenu [role=option]:visible').count(),1);
+              await page.locator('#cityMenu [role=option]:visible').click();
+              assert.equal(await page.locator('#city').inputValue(),'Birmingham');
+              await page.locator('#reset').click();
+              assert.equal(await page.locator('#city').inputValue(),'');
+              await page.locator('#universityTrigger').click();
+              await page.locator('#universityMenu input').fill('Kingston');
+              assert.ok(await page.locator('#universityMenu [role=option]:visible').count()>0);
+              await page.locator('#universityMenu [role=option]:visible').first().click();
+              assert.equal(await page.locator('#university').inputValue(),'Kingston University');
+              await page.locator('#reset').click();
               await page.locator('#allFilters').click();
               assert.ok(await page.locator('#archiveFilterDialog').isVisible());
               for(const tab of ['budget','moveIn','payment','pending-5','type','bills'])assert.ok(await page.locator('#filter-tab-'+tab).isVisible());
@@ -281,7 +294,7 @@ jobs:
                 await page.waitForTimeout(150);
                 const rail=await page.evaluate(()=>{const f=document.querySelector('.filter-shell').getBoundingClientRect(),a=document.querySelector('.ae-guidance-rail'),r=a.getBoundingClientRect(),cta=a.querySelector('.ae-guidance-cta').getBoundingClientRect(),ticket=a.querySelector('.ae-savings-ticket').getBoundingClientRect();return {top:r.top,bottom:r.bottom,filterBottom:f.bottom,ctaBottom:cta.bottom,ticketTop:ticket.top,sticky:getComputedStyle(a).position};});
                 console.log('sticky guidance geometry',width,JSON.stringify(rail));
-                assert.equal(rail.sticky,'sticky');assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);assert.ok(rail.ticketTop>=rail.ctaBottom+5);
+                assert.equal(rail.sticky,'sticky');assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);assert.ok(rail.ticketTop>=rail.ctaBottom-1);assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
               }
               await page.screenshot({path:'archive-'+width+'.png'});await page.close();
             }

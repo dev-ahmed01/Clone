@@ -99,3 +99,48 @@ html body .ae-guidance-card.is-playing .ae-savings-ticket{animation:ae-ticket-se
 }
 @media(max-width:850px){html body .results-layout>.ae-guidance-rail{position:static;top:auto}html body .ae-guidance-card{max-height:none}}
 @media(prefers-reduced-motion:reduce){html body .ae-guidance-card.is-playing .ae-savings-ticket{animation:none!important}}
+
+/* Archive-specific solid header: no moving image or offer strips behind text. */
+body.archive-page::before{content:"";position:fixed;inset:0 0 auto;height:var(--archive-header-bottom,86px);background:#fff;z-index:50;pointer-events:none}
+body.archive-page #hn,body.archive-page #hn.is-scrolled{background:#fff;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+body.archive-page #hn::before{display:none}
+html body.archive-page .filter-shell{top:var(--archive-header-bottom,86px);background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body .filter-shell .archive-search-row .search{border-radius:999px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,#e7e9ee 4%,#ed20247a 32%,#ffb90080 52%,#e7e9ee 100%) border-box;box-shadow:none}
+html body .filter-shell .archive-search-row .search:focus-within{border-color:transparent;box-shadow:none;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#ed2024,#ffb900) border-box}
+html body .filter-shell .archive-pill-row .archive-pill{border-radius:999px;background:#fff}
+html body .filter-shell .archive-pill-row .archive-pill:is(:hover,.is-active,[aria-expanded=true]){border-color:#ed20247a;background:#fff4f4;color:var(--red)}
+html body .archive-pill-row #reset{display:inline-flex!important;align-items:center;justify-content:center;margin:0;flex:none;padding:0 7px;font-size:12px}
+html body .filter-shell .filters{grid-template-columns:minmax(200px,1.25fr) minmax(0,1.75fr)}
+html body .hero h1 .heading-place{white-space:normal}
+.archive-menu-search{display:flex;align-items:center;gap:7px;padding:7px 10px;margin:2px 2px 5px;background:#f1f3f5;border-radius:999px}
+.archive-menu-search svg{width:15px;height:15px;flex:none;color:var(--muted)}
+.archive-menu-search input{width:100%;min-width:0;border:0;outline:none;background:transparent;font:400 12px/1.4 var(--body);color:var(--navy)}
+.archive-menu-search:focus-within{background:#e8ecf0}
+.archive-menu-options{max-height:min(285px,42dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.archive-menu-options [hidden],.archive-menu-empty[hidden]{display:none!important}
+.archive-menu-empty{padding:10px;font:400 12px/1.4 var(--body);color:var(--muted)}
+html body .archive-pill-row :is([data-archive-choice=city],[data-archive-choice=university]) .archive-menu{min-width:min(215px,calc(100vw - 32px));max-width:min(310px,calc(100vw - 32px))}
+@media(max-width:850px){html body .filter-shell .filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){html body.archive-page .filter-shell{top:auto}html body .archive-pill-row{gap:4px}html body .filter-shell .archive-pill-row .archive-pill{padding-inline:6px;font-size:10.5px}html body .archive-pill-row #reset{font-size:10.5px;padding-inline:3px}}
+/* Restore the original tilted, falling savings ticket with its own reserved space. */
+html body .ae-guidance-card{gap:18px;padding:24px 20px;overflow:hidden}
+html body .ae-guidance-pills{gap:10px}
+html body .ae-guidance-offer{gap:0}
+html body .ae-ticket-slot{height:auto;margin:0;padding:5px 12px 19px 8px;perspective:800px}
+html body .ae-savings-ticket{padding:15px 14px 12px;transform:translate(1px,3px) rotate(5deg);transform-origin:12% 0}
+html body .ae-guidance-card.is-playing .ae-savings-ticket{animation:ae-ticket-restored 1.05s cubic-bezier(.22,.8,.25,1) 2.85s backwards}
+@keyframes ae-ticket-restored{0%{opacity:0;transform:translate(1px,-25px) rotate(-4deg) scale(.96)}30%{opacity:1}75%{opacity:1;transform:translate(1px,6px) rotate(7deg)}100%{opacity:1;transform:translate(1px,3px) rotate(5deg)}}
+@media(min-width:851px){
+ html body .results-layout>.ae-guidance-rail{--rail-top:calc(var(--archive-header-bottom,86px) + var(--archive-filter-height,62px) + 16px)}
+}
+@media(min-width:851px) and (max-height:800px){
+ html body .ae-guidance-card{gap:10px;padding:14px 16px}
+ html body .ae-guidance-intro h2{font-size:21px!important;margin-bottom:5px}
+ html body .ae-guidance-pills{gap:5px}
+ html body .ae-guidance-pills li{min-height:32px;padding:4px 9px}
+ html body .ae-guidance-offer .ae-guidance-cta{min-height:39px}
+ html body .ae-ticket-slot{padding:5px 10px 13px 7px}
+ html body .ae-savings-ticket{padding:10px 12px 8px}
+ html body .ae-savings-ticket strong{font-size:37px}
+}
+@media(prefers-reduced-motion:reduce){html body .ae-guidance-card.is-playing .ae-savings-ticket{animation:none!important}}
