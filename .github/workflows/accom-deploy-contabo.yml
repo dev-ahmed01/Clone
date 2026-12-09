@@ -143,6 +143,7 @@ jobs:
               assert.ok(topDesign.height<=62,'compact navigation');
               assert.ok(topDesign.width<=1361&&topDesign.width<width-20,'floating navigation with clear outer gutters');
               assert.ok(topDesign.blur.includes('blur(9px)'));
+              const crispNav=await page.locator('#hn .hn__link,#hn .hn__logo img').evaluateAll(nodes=>nodes.every(e=>getComputedStyle(e).textShadow==='none'&&getComputedStyle(e).filter==='none'));assert.ok(crispNav,'navbar text and artwork must have no shadow or glow');
               assert.ok(topDesign.background.includes('0.14'),'translucent hero glass');
               assert.ok(topDesign.mask.includes('linear-gradient'),'true media alpha fade');
               assert.ok(Math.abs(topDesign.overlap-(width===1440?104:56))<=2,'highlight cards overlap faded media');

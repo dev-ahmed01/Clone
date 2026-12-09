@@ -77,7 +77,11 @@
 .hn,.hn.is-scrolled{border-color:rgba(255,255,255,.55);box-shadow:0 5px 20px rgba(16,29,51,.10),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(255,255,255,.48)}
 .hn::before{z-index:0;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 16%,transparent 83%,rgba(255,255,255,.13)),radial-gradient(ellipse 140px 28px at var(--glass-x,12%) 0%,rgba(255,255,255,.28),transparent 100%);box-shadow:none}
 .hn__in{position:relative;z-index:1}
-.hn .hn__link:not(.site-nav-login){text-shadow:0 0 7px rgba(255,255,255,.85),0 1px 1px rgba(255,255,255,.7)}
-.hn .hn__logo .c{filter:drop-shadow(0 0 3px rgba(255,255,255,.85))}
+/* Keep foreground lettering and approved artwork crisp; glass highlights belong only to the shell. */
+.hn .hn__link,.hn.is-scrolled .hn__link,.hn .hn__link:hover,.hn .hn__link:focus-visible{color:inherit;text-shadow:none;filter:none}
+.hn .hn__link:not(.site-nav-login){color:#161616}
+.hn .hn__link:not(.site-nav-login):hover,.hn .hn__link:not(.site-nav-login):focus-visible{color:#ed2024}
+.hn .hn__link.site-nav-login,.hn.is-scrolled .hn__link.site-nav-login{color:#fff}
+.hn .hn__logo img{filter:none;text-shadow:none}
 @media(prefers-contrast:more){.hn,.hn.is-scrolled{--glass-fill:rgba(255,255,255,.92)}}
 @supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){.hn,.hn.is-scrolled{background:#fff}}
