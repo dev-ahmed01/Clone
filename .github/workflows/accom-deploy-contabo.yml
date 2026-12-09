@@ -245,10 +245,11 @@ jobs:
                 assert.ok(await page.locator('#benefits .we-bn-card').nth(1).evaluate(e=>Math.abs(Number(gsap.getProperty(e,'rotationX')))<=180.01));
                 await page.screenshot({path:'homepage-benefits-flip.png'});
                 await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.start+(t.end-t.start)*.93);});
-                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)>2.99);
+                await page.waitForFunction(()=>Number(document.querySelector('#benefits').dataset.stackProgress)===3&&Math.abs(Number(gsap.getProperty(document.querySelector('#benefits .we-bn-card:last-child'),'rotationX')))<.01);
                 const stack=await page.locator('#benefits .we-bn-card').evaluateAll(cards=>cards.map(c=>({top:c.getBoundingClientRect().top,bottom:c.getBoundingClientRect().bottom,visibility:getComputedStyle(c).visibility})));
                 assert.ok(stack.every(c=>c.visibility==='visible'));
                 assert.ok(stack.every((c,i)=>i===0||c.top>stack[i-1].top+20));
+                console.log('settled benefit stack geometry',JSON.stringify(stack));
                 assert.ok(stack[3].bottom<=670+2,'final card fits pinned viewport');
                 await page.screenshot({path:'homepage-benefits-stack.png'});
                 await page.evaluate(()=>{const t=ScrollTrigger.getById('accom-workspace-benefits');window.scrollTo(0,t.end+100);});
@@ -269,6 +270,7 @@ jobs:
               assert.ok(Math.max(...rows.map(r=>r.top))-Math.min(...rows.map(r=>r.top))<=4,'visible filters share one row at '+width);
               assert.ok(rows.every((r,i)=>r.left>=0&&r.right<=width+1&&(i===0||r.left>=rows[i-1].right-1)),'visible filters fit without overlap at '+width);
               assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'archive no horizontal overflow');
+              const radii=await page.locator('.archive-pill-row .archive-pill:visible,.archive-search-row .search').evaluateAll(es=>es.map(e=>({radius:parseFloat(getComputedStyle(e).borderTopLeftRadius),height:e.getBoundingClientRect().height})));assert.ok(radii.every(r=>r.radius>=r.height/2),'all archive controls are genuinely rounded pills');
               if(width>820){const image=page.locator('#cards .property .media img').first();const src=await image.getAttribute('src');await image.hover();await page.waitForTimeout(2000);assert.equal(await image.getAttribute('src'),src,'cover remains static on hover');}
               await page.locator('#cityTrigger').click();
               await page.locator('#cityMenu input').fill('Birmingham');

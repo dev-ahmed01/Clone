@@ -22,10 +22,15 @@ gsap.registerPlugin(ScrollTrigger);
    stage.style.removeProperty('--strip');
    strip=Math.max(44,...cards.map(c=>c.querySelector('.we-bn-strip').offsetHeight));
    stage.style.setProperty('--strip',strip+'px');
-   stageH=stage.clientHeight;
-   cardH=Math.round(clamp(stageH-3*strip,250,480));
+   // The pin may still carry its previous inline dimensions during a resize refresh.
+   // Limit the stack to the actual current viewport, not the previous pinned height.
+   const stageRect=stage.getBoundingClientRect(), pinRect=pin.getBoundingClientRect();
+   const stageOffset=Math.max(0,stageRect.top-pinRect.top);
+   stageH=Math.max(0,Math.min(stage.clientHeight,innerHeight-stageOffset-16));
+   const stackedStrips=(N-1)*strip;
+   cardH=Math.max(1,Math.floor(Math.min(480,stageH-stackedStrips-8)));
    stage.style.setProperty('--cardh',cardH+'px');
-   top0=Math.max(0,Math.round((stageH-(cardH+3*strip))*.35));
+   top0=Math.max(0,Math.floor((stageH-cardH-stackedStrips)*.35));
    last=-1;
   }
   function render(p){

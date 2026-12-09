@@ -144,3 +144,18 @@ html body .ae-guidance-card.is-playing .ae-savings-ticket{animation:ae-ticket-re
  html body .ae-savings-ticket strong{font-size:37px}
 }
 @media(prefers-reduced-motion:reduce){html body .ae-guidance-card.is-playing .ae-savings-ticket{animation:none!important}}
+
+/* Keep the toolbar unchanged in structure: gradient search on the left, rounded
+   individual filter pills grouped on the right, then the existing Clear all link. */
+html body.archive-page .filter-shell .filters{grid-template-columns:minmax(200px,1.25fr) minmax(0,1.75fr);gap:10px}
+html body.archive-page .filter-shell .archive-search-row .search{border-radius:999px!important;min-height:46px}
+html body.archive-page .filter-shell .archive-pill-row{justify-content:flex-end;align-items:center;gap:8px}
+html body.archive-page .filter-shell .archive-pill-row .archive-pill{border-radius:999px!important;background:linear-gradient(145deg,#fff,#f7f8fa);height:46px;min-height:46px;max-height:46px}
+html body.archive-page .filter-shell .archive-pill-row .archive-pill:is(:hover,.is-active,[aria-expanded=true]){background:#fff4f4;border-color:#ed20247a;color:var(--red)}
+html body.archive-page .filter-shell .archive-pill-row #reset{border-radius:999px;white-space:nowrap}
+@media(max-width:850px){html body.archive-page .filter-shell .filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ html body.archive-page .filter-shell .archive-pill-row{gap:4px}
+ html body.archive-page .filter-shell .archive-pill-row .archive-pill{height:44px;min-height:44px;max-height:44px;font-size:10.5px;padding-inline:6px}
+ html body.archive-page .filter-shell .archive-pill-row #reset{padding-inline:3px;font-size:10.5px}
+}

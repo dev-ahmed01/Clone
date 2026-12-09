@@ -51,3 +51,9 @@
  #benefits .we-bn-points{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){#benefits .we-bn-card{transform:none!important;opacity:1!important;visibility:visible!important}}
+
+/* ScrollTrigger must not retain a stale taller inline pin height after resizing. */
+#benefits.we-bn-live .we-bn-pin{height:100dvh!important;max-height:100dvh;box-sizing:border-box}
+#benefits.we-bn-live .we-bn-inner{height:100%;min-height:0;box-sizing:border-box}
+#benefits.we-bn-live .we-bn-head{flex-shrink:0}
+#benefits.we-bn-live .we-bn-stage{flex:1 1 0;min-height:0}
