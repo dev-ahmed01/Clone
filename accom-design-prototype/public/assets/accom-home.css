@@ -683,7 +683,7 @@ main{padding-bottom:0}
 #benefits .bn-row-photo{min-height:230px}
 #benefits .bn-row-heading{min-height:0}
 #benefits .bn-live-placeholder{display:none}
-#benefits.bn-live>.hm-w{padding-bottom:var(--bn-travel)}
+#benefits.bn-live>.hm-w{min-height:calc(var(--bn-pin-height) + var(--bn-travel));padding-bottom:0}
 #benefits.bn-live .bn-pin{position:sticky;top:86px}
 #benefits.bn-live .bn-rows{height:var(--bn-height);display:block;padding:0;perspective:2200px;isolation:auto}
 #benefits.bn-live .bn-row{position:absolute;inset:0 0 auto;height:var(--bn-card-height);z-index:calc(var(--stack-i) + 1);will-change:transform,opacity}

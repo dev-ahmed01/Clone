@@ -266,7 +266,7 @@
     } catch {
       banner.textContent = 'Sorry, we could not send your enquiry. Please try again in a moment.'; banner.hidden = false;
     } finally {
-      btn.removeAttribute('aria-busy'); btn.disabled = false; label.textContent = 'Submit';
+      btn.removeAttribute('aria-busy'); btn.disabled = false; label.textContent = 'Request assistance';
     }
   });
   function showDone(title, text) {
@@ -368,7 +368,7 @@
     const target=()=>{const y=-sec.querySelector('.hm-w').getBoundingClientRect().top+86;const q=clamp(y/(travel*.55/(.55*(cards.length-1)+.2)),0,cards.length-1),k=Math.floor(q);return k>=cards.length-1?k:k+clamp((q-k-.03)/.94,0,1);};
     const tick=t=>{frame=0;if(!enabled)return;const aim=target(),dt=last?Math.min(50,t-last):16;last=t;cur+= (aim-cur)*(1-Math.exp(-dt/1000*8));if(Math.abs(aim-cur)<.001)cur=aim;render(cur);if(cur!==aim)frame=requestAnimationFrame(tick);};
     const schedule=()=>{if(enabled&&!frame){last=0;frame=requestAnimationFrame(tick);}};
-    const reset=()=>{enabled=false;if(frame)cancelAnimationFrame(frame);frame=0;sec.classList.remove('bn-live');delete sec.dataset.stackProgress;stage.style.removeProperty('--bn-height');pin.parentElement.style.removeProperty('--bn-travel');cards.forEach(c=>{c.style.removeProperty('transform');c.style.removeProperty('opacity');c.style.removeProperty('visibility');});};
+    const reset=()=>{enabled=false;if(frame)cancelAnimationFrame(frame);frame=0;sec.classList.remove('bn-live');delete sec.dataset.stackProgress;stage.style.removeProperty('--bn-height');pin.parentElement.style.removeProperty('--bn-travel');pin.parentElement.style.removeProperty('--bn-pin-height');cards.forEach(c=>{c.style.removeProperty('transform');c.style.removeProperty('opacity');c.style.removeProperty('visibility');});};
     const measure=()=>{
       reset();if(!mm.matches)return;
       // Measure the actual front content instead of cropping long paragraphs.
@@ -380,7 +380,7 @@
       travel=Math.round(innerHeight*(.55*(cards.length-1)+.2));
       stage.style.setProperty('--bn-height',(cardH+3*strip)+'px');stage.style.setProperty('--bn-card-height',cardH+'px');
       pin.parentElement.style.setProperty('--bn-travel',travel+'px');
-      enabled=true;sec.classList.add('bn-live');cur=target();render(cur);
+      enabled=true;sec.classList.add('bn-live');pin.parentElement.style.setProperty('--bn-pin-height',pin.offsetHeight+'px');cur=target();render(cur);
     };
     addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure,{passive:true});mm.addEventListener('change',measure);
     if(document.fonts?.ready)document.fonts.ready.then(measure);measure();
