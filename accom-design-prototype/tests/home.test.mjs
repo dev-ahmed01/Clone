@@ -195,7 +195,7 @@ test('benefits retain all four original Accom benefits in the managed-office sta
  assert.match(sec,/right to work in the UK/);assert.match(sec,/availability depends on your university/);
  const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
  const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('.we-bn-pin{height:100vh;overflow:hidden}'));assert.ok(stack.includes('transform:scaleY(var(--bar,1))'));
- assert.ok(css.includes('prefers-reduced-motion:no-preference'));
+ assert.ok((await read('assets/accom-benefits-workspace.js')).includes('prefers-reduced-motion: no-preference'));
  assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
  for(const f of ['benefit-consultant','benefit-ambassadors','benefit-cashback','benefit-careers']) assert.ok(sec.includes(f+'.webp'),f);
  assert.match(sec,/Consult an expert/);
@@ -412,7 +412,7 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
  const css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js'),top=await read('assets/accom-home-top.js');
  assert.ok(css.includes('left:var(--mx,50%)'));assert.match(top,/pointerenter/);assert.match(top,/pointerleave/);
  assert.ok(css.includes('#offers .pcard__details{flex:1;min-width:0;border-top:'));assert.ok(js.includes('class="pcard__details"'));
- assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok(css.includes('#benefits{overflow:visible}'));
+ assert.ok(css.includes('#cities .cty__more{grid-column:auto;height:300px'));assert.ok((await read('assets/accom-benefits-workspace.css')).includes('#benefits{overflow:visible}'));
  assert.ok((await read('assets/accom-benefits-workspace.js')).includes('ScrollTrigger.create'));assert.match(js,/More cities to explore/);
 });
 

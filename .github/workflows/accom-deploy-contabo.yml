@@ -76,7 +76,7 @@ jobs:
           }
           verify '' index.html
           verify index.html index.html
-          for asset in accom-home.js accom-home.css accom-home-hero.css accom-home-top.css home-catalogue.js; do
+          for asset in accom-home.js accom-home.css accom-home-hero.css accom-home-top.css home-catalogue.js accom-benefits-workspace.js accom-benefits-workspace.css vendor/gsap-3.15.1.js vendor/scrolltrigger-3.15.1.js; do
             verify "assets/$asset" "assets/$asset"
           done
           # Compare the actual versioned URLs in the deployed HTML, not only a fresh release query.
@@ -92,7 +92,7 @@ jobs:
                       u = urlsplit(val)
                       if u.scheme or u.netloc:
                           continue
-                      if u.path.startswith('assets/') and (u.path.split('/')[-1].startswith('accom-home') or u.path.endswith('/home-catalogue.js')):
+                      if u.path.startswith('assets/') and (u.path.split('/')[-1].startswith(('accom-home','accom-benefits-workspace')) or u.path.endswith('/home-catalogue.js') or u.path.startswith('assets/vendor/gsap-') or u.path.startswith('assets/vendor/scrolltrigger-')):
                           print(val, u.path, sep='\t')
           Assets().feed(open(sys.argv[1]).read())
           PY
