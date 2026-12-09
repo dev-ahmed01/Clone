@@ -672,3 +672,7 @@ main{padding-bottom:0}
 #enquiry .hm-founder__by{padding-top:10px;margin-top:10px}
 @media(min-width:1001px){#enquiry .hm-why__right{position:sticky;top:86px;align-self:start}#enquiry .hm-why__left{padding-bottom:20px}}
 @media(max-width:600px){#enquiry .hm-form--simple{row-gap:3px}#enquiry .hm-founder{padding:15px}}
+
+/* Compact first-fold highlight headers; descriptions remain in normal document flow. */
+@media(min-width:1200px){.dif__card h3{min-height:70px;padding-block:10px}.dif__card{gap:16px}}
+@media(min-width:821px) and (max-width:1199px){.dif__card h3{min-height:70px;padding-block:10px}}

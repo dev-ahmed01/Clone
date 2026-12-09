@@ -76,6 +76,8 @@ jobs:
           }
           verify '' index.html
           verify index.html index.html
+          verify listing-archive.html listing-archive.html
+          verify assets/accom-archive-refinement.css assets/accom-archive-refinement.css
           for asset in accom-home.js accom-home.css accom-home-hero.css accom-home-top.css home-catalogue.js accom-benefits-workspace.js accom-benefits-workspace.css vendor/gsap-3.15.1.js vendor/scrolltrigger-3.15.1.js; do
             verify "assets/$asset" "assets/$asset"
           done
@@ -146,7 +148,7 @@ jobs:
               const crispNav=await page.locator('#hn .hn__link,#hn .hn__logo img').evaluateAll(nodes=>nodes.every(e=>getComputedStyle(e).textShadow==='none'&&getComputedStyle(e).filter==='none'));assert.ok(crispNav,'navbar text and artwork must have no shadow or glow');
               assert.ok(topDesign.background.includes('0.14'),'translucent hero glass');
               assert.ok(topDesign.mask.includes('linear-gradient'),'true media alpha fade');
-              assert.ok(Math.abs(topDesign.overlap-(width===1440?104:56))<=2,'highlight cards overlap faded media');
+              assert.ok(Math.abs(topDesign.overlap-(width===1440?86:56))<=2,'highlight cards overlap faded media');
               assert.ok(topDesign.trustGap>=8,'no overlap with search or trust highlights');
               const lettering=await page.locator('#hn .hn__link').evaluateAll(links=>links.map(e=>({shadow:getComputedStyle(e).textShadow,filter:getComputedStyle(e).filter})));
               assert.ok(lettering.every(s=>s.shadow==='none'&&s.filter==='none'),'no text glow on navigation');
@@ -243,6 +245,18 @@ jobs:
               }else{assert.equal(await page.locator('#benefits .we-bn-card').first().evaluate(e=>getComputedStyle(e).position),'relative');}
               await page.close();
             }
+            for(const width of [1440,1280,390]){
+              const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+              await page.goto('https://skillsalazar.com/listing-archive.html?release='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
+              await page.locator('#cards .property').first().waitFor({state:'visible'});
+              assert.equal(await page.locator('#hn .hn__link').count(),3);
+              assert.equal(await page.locator('#cards [data-photo],#cards .dots').count(),0);
+              const rows=await page.locator('.archive-pill-row .archive-pill:visible,.archive-pill-row #reset:visible').evaluateAll(es=>es.map(e=>Math.round(e.getBoundingClientRect().top)));
+              assert.ok(Math.max(...rows)-Math.min(...rows)<=4,'visible filters share one row');
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'archive no horizontal overflow');
+              if(width>820){const image=page.locator('#cards .property .media img').first();const src=await image.getAttribute('src');await image.hover();await page.waitForTimeout(2000);assert.equal(await image.getAttribute('src'),src,'cover remains static on hover');}
+              await page.screenshot({path:'archive-'+width+'.png'});await page.close();
+            }
           } finally { await browser.close(); }
           JS
 
@@ -256,3 +270,4 @@ jobs:
             accom-design-prototype/homepage-hero-*.png
             accom-design-prototype/homepage-benefits-stack.png
             accom-design-prototype/homepage-benefits-flip.png
+            accom-design-prototype/archive-*.png

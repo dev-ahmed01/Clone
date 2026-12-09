@@ -231,7 +231,7 @@ test('hero image dissolves beneath the cards into a shared white canvas',async()
  const top=await read('assets/accom-home-top.css'),css=await read('assets/accom-home.css');
  assert.ok(top.includes('mask-image:linear-gradient(to bottom,#000 0%,#000 54%'));
  assert.ok(top.includes('transparent 100%)'));
- assert.ok(top.includes('--hero-overlap:104px'));assert.ok(top.includes('--hero-overlap:56px'));
+ assert.ok(top.includes('--hero-overlap:86px'));assert.ok(top.includes('--hero-overlap:56px'));
  assert.ok(css.includes('margin-top:calc(-1 * var(--hero-overlap,84px))'));
  assert.ok(css.includes('background:transparent'));
 });
