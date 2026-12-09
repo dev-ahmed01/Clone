@@ -74,3 +74,11 @@ html body #top.ae-glass-header .header-contact:hover{background:#c91b20!importan
  html body #top.ae-glass-header a.logo{flex-basis:128px!important;width:128px;min-width:128px}
  html body #top.ae-glass-header a.logo img.ae-approved-property-logo{width:128px!important;min-width:128px;height:20px!important}
 }
+
+/* Unified intro has higher specificity than generic About rules. Keep
+   View more directly below the description, before the feature highlights. */
+html body .content-column #overview.ae-unified-intro #about.about-editorial .about-editorial-surface{display:flex;flex-direction:column;gap:0!important}
+html body .content-column #overview.ae-unified-intro #about.about-editorial .about-editorial-lede{margin:0!important;max-width:none}
+html body .content-column #overview.ae-unified-intro #about.about-editorial .about-editorial-actions{justify-content:flex-start!important;align-items:center;margin:3px 0 12px!important;min-height:0!important;padding:0!important}
+html body .content-column #overview.ae-unified-intro #about #aboutViewMore{min-height:34px;padding:4px 0;line-height:1.35;gap:6px}
+html body .content-column #overview.ae-unified-intro #about.about-editorial .about-feature-pills{margin:0!important}

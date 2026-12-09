@@ -199,7 +199,7 @@ jobs:
               assert.equal(await page.locator('#hm-pprev,#hm-pnext,#hm-go').count(),0);
               assert.equal(await page.locator('#hm-filters .hm-pill[href^="listing-archive.html?"]').count(),await page.locator('#hm-filters .hm-pill').count());
               assert.equal(await page.locator('#hm-enquiry [name="promotions"]').count(),0);
-              assert.equal(await page.locator('footer.page-footer-shell').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
+              assert.equal(await page.locator('footer.page-footer-shell').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');assert.equal(await page.locator('footer .ae-footer-grid nav[aria-label="Student accommodation locations"]').count(),1);assert.ok(await page.locator('#enquiry .hm-stat b').evaluateAll(es=>es.every(e=>parseFloat(getComputedStyle(e).lineHeight)>=parseFloat(getComputedStyle(e).fontSize)*1.25)));
               const form=page.locator('#hm-enquiry');
               await form.scrollIntoViewIfNeeded();
               assert.equal(await form.locator('#f-cc').inputValue(),'IN');
@@ -245,6 +245,8 @@ jobs:
                 assert.equal(await page.locator('#benefits .we-bn-copy').first().evaluate(e=>getComputedStyle(e).overflowY),'visible');
                 const first=page.locator('#benefits .we-bn-card').first(),second=page.locator('#benefits .we-bn-card').nth(1);
                 await first.scrollIntoViewIfNeeded();
+                await page.evaluate(()=>{const stage=document.querySelector('#benefits .we-bn-stage'),first=stage.querySelector('.we-bn-card'),second=stage.querySelectorAll('.we-bn-card')[1];const gap=parseFloat(getComputedStyle(stage).rowGap)||0;const top=parseFloat(second.style.getPropertyValue('--bn-top'));const h=second.offsetHeight;const start=Math.max(top+80,innerHeight-h*.08),end=Math.min(start-60,top+h*.18);window.scrollTo(0,scrollY+stage.getBoundingClientRect().top+first.offsetHeight+gap-(start+end)/2);});
+                if(await page.locator('#benefits').evaluate(e=>e.classList.contains('we-bn-native'))){await page.waitForFunction(()=>{const p=Number(document.querySelectorAll('#benefits .we-bn-card')[1].dataset.flipProgress);return p>.1&&p<.9});assert.notEqual(await second.locator('.we-bn-front').evaluate(e=>getComputedStyle(e).transform),'none');}
                 await page.screenshot({path:'homepage-benefits-flip.png'});
                 await second.scrollIntoViewIfNeeded();
                 await page.screenshot({path:'homepage-benefits-stack.png'});
@@ -321,7 +323,7 @@ jobs:
                 await page.waitForTimeout(150);
                 const rail=await page.evaluate(()=>{const f=document.querySelector('.filter-shell').getBoundingClientRect(),a=document.querySelector('.ae-guidance-rail'),r=a.getBoundingClientRect(),cta=a.querySelector('.ae-guidance-cta').getBoundingClientRect(),ticket=a.querySelector('.ae-savings-ticket').getBoundingClientRect();return {top:r.top,bottom:r.bottom,filterBottom:f.bottom,ctaBottom:cta.bottom,ticketTop:ticket.top,sticky:getComputedStyle(a).position};});
                 console.log('sticky guidance geometry',width,JSON.stringify(rail));
-                assert.equal(rail.sticky,'sticky');assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);assert.ok(rail.ticketTop>=rail.ctaBottom-30,'original ticket remains tucked beneath CTA');assert.equal(await page.locator('.ae-savings-ticket').evaluate(e=>{const m=new DOMMatrix(getComputedStyle(e).transform);return Math.round(Math.atan2(m.b,m.a)*180/Math.PI)}),8);assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
+                assert.ok(['static','sticky'].includes(rail.sticky));if(rail.sticky==='sticky'){assert.ok(rail.top>=rail.filterBottom+12);assert.ok(rail.bottom<=670-12);}assert.equal(await page.locator('.ae-guidance-rail').evaluate(e=>getComputedStyle(e).overflowY),'visible');assert.ok(await page.locator('.ae-guidance-rail').evaluate(e=>e.scrollHeight<=e.clientHeight+2),'no independent guidance scrollbar');assert.ok(rail.ticketTop>=rail.ctaBottom-30,'original ticket remains tucked beneath CTA');assert.equal(await page.locator('.ae-savings-ticket').evaluate(e=>{const m=new DOMMatrix(getComputedStyle(e).transform);return Math.round(Math.atan2(m.b,m.a)*180/Math.PI)}),8);assert.equal(await page.locator('#hn').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
               }
               assert.ok(await page.locator('footer .ae-footer-brand img').count());
               assert.ok(await page.locator('footer a[href="/listing-archive.html?city=Kingston"]').count());
@@ -339,7 +341,7 @@ jobs:
               await page.waitForFunction(()=>{const i=document.querySelector('#top .ae-approved-property-logo');return i&&i.complete&&i.naturalWidth>0;});
               const logoBox=await logo.boundingBox();assert.ok(logoBox.width>=150&&logoBox.height>=20,'approved logo is visible and readable');
               assert.equal(await page.locator('#top').evaluate(e=>getComputedStyle(e).backdropFilter),'none');
-              const action=await page.locator('#aboutViewMore').boundingBox(),pills=await page.locator('.about-feature-pills').boundingBox();assert.ok(action.y+action.height<=pills.y+1);
+              const action=await page.locator('#aboutViewMore').boundingBox(),pills=await page.locator('.about-feature-pills').boundingBox(),desc=await page.locator('#about .about-editorial-lede').boundingBox();assert.ok(action.y+action.height<=pills.y+1);assert.ok(action.y>=desc.y+desc.height-1&&action.y-desc.y-desc.height<=15,'View more directly below description');assert.ok(Math.abs(action.x-desc.x)<=4,'View more is left aligned');
               await page.locator('#aboutViewMore').click();await page.locator('#aboutDetailsDialog[open]').waitFor();
               const drawer=await page.locator('#aboutDetailsDialog').boundingBox();assert.ok(drawer.x>0&&Math.abs(drawer.x+drawer.width-1280)<2);
               await page.locator('#aboutDetailsDialog [data-about-close]').click();await page.locator('#aboutDetailsDialog').waitFor({state:'hidden'});

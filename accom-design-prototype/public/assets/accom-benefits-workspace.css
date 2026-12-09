@@ -35,3 +35,13 @@
  #benefits .we-bn-points{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){#benefits .we-bn-card{position:relative;transform:none!important;opacity:1!important;visibility:visible!important}}
+
+/* Genuine two-face 3D flip, driven by natural page scrolling. The outer
+   sticky article never rotates, so its layout and scroll geometry remain stable. */
+@media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion: no-preference){
+ #benefits.we-bn-native .we-bn-card{perspective:1800px;isolation:isolate}
+ #benefits.we-bn-native .we-bn-front,#benefits.we-bn-native .we-bn-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 50%;will-change:transform}
+ #benefits.we-bn-native .we-bn-front{transform:rotateX(var(--bn-front-angle,0deg))}
+ #benefits.we-bn-native .we-bn-back{display:flex;position:absolute;inset:0;align-items:center;padding:clamp(24px,4vw,56px);box-sizing:border-box;background:linear-gradient(125deg,#25252b,#141419);border-left:6px solid var(--ac);color:#fff;font:700 clamp(25px,3vw,42px)/1.18 var(--hm-head);letter-spacing:-.025em;transform:rotateX(var(--bn-back-angle,180deg));pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){#benefits .we-bn-front{transform:none!important}#benefits .we-bn-back{display:none!important}}
