@@ -417,3 +417,5 @@ test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and
 });
 
 test('benefits use the actual Workspace GSAP flip and pin',async()=>{const html=await read('index.html'),js=await read('assets/accom-benefits-workspace.js');assert.equal((html.match(/class="we-bn-face we-bn-back"/g)||[]).length,4);assert.ok(js.includes('rotationX:-180*(1-e)'));assert.ok(js.includes('pin:true,anticipatePin:1'));assert.ok(js.includes('snap:false'));assert.ok(html.includes('vendor/scrolltrigger-3.15.1.js'));});
+
+test('hero reveals highlight headings before body copy and navbar lettering stays crisp',async()=>{const css=await read('assets/accom-home-top.css');assert.ok(css.includes('min-height:max(580px,calc(100svh - 4px))'));assert.ok(css.includes('text-shadow:none;filter:none'));assert.ok(css.includes('.hn .hn__logo img{filter:none;text-shadow:none}'));});

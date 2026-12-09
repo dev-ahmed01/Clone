@@ -148,6 +148,19 @@ jobs:
               assert.ok(topDesign.mask.includes('linear-gradient'),'true media alpha fade');
               assert.ok(Math.abs(topDesign.overlap-(width===1440?104:56))<=2,'highlight cards overlap faded media');
               assert.ok(topDesign.trustGap>=8,'no overlap with search or trust highlights');
+              const lettering=await page.locator('#hn .hn__link').evaluateAll(links=>links.map(e=>({shadow:getComputedStyle(e).textShadow,filter:getComputedStyle(e).filter})));
+              assert.ok(lettering.every(s=>s.shadow==='none'&&s.filter==='none'),'no text glow on navigation');
+              if(width===1440){
+                for(const viewport of [{width:1440,height:900},{width:1280,height:670}]){
+                  await page.setViewportSize(viewport);
+                  await page.evaluate(()=>window.scrollTo(0,0));
+                  const peek=await page.locator('#difference .dif__card').evaluateAll(cards=>cards.map(e=>({heading:e.querySelector('h3').getBoundingClientRect().bottom,body:e.querySelector('p').getBoundingClientRect().top})));
+                  console.log('hero title-only preview',viewport,peek);
+                  assert.ok(peek.every(c=>c.heading<=viewport.height+1&&c.body>=viewport.height-1),'first fold shows titles only');
+                }
+                await page.setViewportSize({width,height:900});
+                await page.evaluate(()=>window.scrollTo(0,0));
+              }
               await page.screenshot({path:'homepage-hero-'+width+'.png'});
               if(width===390){const toggle=page.locator('.hn__toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await page.locator('#hn-nav').getByText('Book Accommodation').waitFor({state:'visible'});await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');}
               assert.equal(await page.locator('#difference .dif__marker').count(),5);

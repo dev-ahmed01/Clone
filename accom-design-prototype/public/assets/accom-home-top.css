@@ -28,7 +28,8 @@
 /* One white canvas: dissolve the entire photograph/grade, rather than paint a white strip.
    Multi-stop alpha approximates an eased fade; the cards overlap its translucent tail. */
 .uk-hero{min-height:clamp(580px,78svh,860px);padding-top:100px;padding-bottom:clamp(186px,25svh,240px);background:#fff}
-@media(min-width:1001px){.uk-hero{min-height:clamp(580px,calc(100svh - 40px),1000px)}}
+/* First-screen composition: expose the card title strips, not their body copy. */
+@media(min-width:821px){.uk-hero{min-height:max(580px,calc(100svh - 4px))}}
 .uk-hero__media{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 54%,rgba(0,0,0,.98) 60%,rgba(0,0,0,.88) 68%,rgba(0,0,0,.66) 76%,rgba(0,0,0,.36) 84%,rgba(0,0,0,.11) 92%,rgba(0,0,0,.015) 98%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 54%,rgba(0,0,0,.98) 60%,rgba(0,0,0,.88) 68%,rgba(0,0,0,.66) 76%,rgba(0,0,0,.36) 84%,rgba(0,0,0,.11) 92%,rgba(0,0,0,.015) 98%,transparent 100%);mask-repeat:no-repeat;mask-size:100% 100%}
 @supports not ((-webkit-mask-image:linear-gradient(#000,transparent)) or (mask-image:linear-gradient(#000,transparent))){.uk-hero__media::after{content:"";position:absolute;inset:54% 0 0;background:linear-gradient(transparent,rgba(255,255,255,.16) 35%,rgba(255,255,255,.75) 78%,#fff);pointer-events:none}}
 .uk-trust{gap:8px 18px;margin-top:22px}
