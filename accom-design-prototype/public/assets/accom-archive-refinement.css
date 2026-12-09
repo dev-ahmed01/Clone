@@ -35,3 +35,7 @@ html body .list .media img{transition:none;transform:none}
  html body .filter-shell .archive-pill-row .archive-pill{min-height:44px;font-size:12px}
  html body .filter-shell #reset{font-size:11px}
 }
+
+/* Location name uses the same brand-red heading treatment as the homepage. */
+html body .hero h1 .heading-place{color:#ed2024;background:none!important;padding-bottom:0!important;text-decoration:none}
+html body .hero h1 .heading-place::after{display:none!important}
