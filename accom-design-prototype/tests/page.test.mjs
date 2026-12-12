@@ -99,3 +99,12 @@ test('student account modal uses native dialog, secure frame and no public crede
  assert.match(css,/border-radius:28px/);
  assert.match(css,/::backdrop\{[^}]*blur\(6px\)/);
 });
+
+test('account dialog waits for its measured size and animates later height changes',async()=>{
+ const [js,css]=await Promise.all(['dashboard-link.js','account-dialog.css'].map(read));
+ assert.doesNotMatch(js,/frame\.style\.height = '570px'/);
+ assert.match(js,/settleTimer = setTimeout\(revealFrame,90\)/);
+ assert.match(js,/frame\.getBoundingClientRect\(\)/);
+ assert.match(css,/ae-account-ready iframe\{transition:height \.36s/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+});
