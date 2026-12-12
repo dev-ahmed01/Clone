@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - '.github/ops/accom-dashboard-release.txt'
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
 
 permissions:
   contents: read
@@ -17,20 +19,44 @@ concurrency:
 jobs:
   deploy-dashboard:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    outputs:
+      deployed_sha: ${{ steps.deploy.outputs.deployed_sha }}
     steps:
-      # Only the immutable release marker is needed; do not check out unrelated
-      # prototypes or submodules in this multi-project repository.
-      - name: Read pinned dashboard release marker
-        if: github.event_name == 'push'
+      - name: Select CI-green dashboard main revision
+        id: release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/contents/.github/ops/accom-dashboard-release.txt?ref=$GITHUB_SHA" --jq .content | base64 -d > /tmp/accom-dashboard-release.txt
-          grep -Ex '[a-f0-9]{40}' /tmp/accom-dashboard-release.txt
+          api=https://api.github.com/repos/dev-ahmed01/AE-dashboard
+          expected=$(curl -fsS --retry 3 "$api/git/ref/heads/main" | jq -er .object.sha)
+          [[ "$expected" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            requested=$(gh api "repos/$GITHUB_REPOSITORY/contents/.github/ops/accom-dashboard-release.txt?ref=$GITHUB_SHA" --jq .content | base64 -d)
+            [[ "$requested" == "$expected" ]] || { echo 'STOP: requested revision is no longer dashboard main'; exit 1; }
+          fi
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/contents/.github/ops/accom-dashboard-deployed.txt?ref=main" --jq .content | base64 -d)
+          [[ "$previous" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$previous" == "$expected" ]]; then
+            echo 'Production already recorded at dashboard main; no deployment needed.'
+            exit 0
+          fi
+          runs=$(curl -fsS --retry 3 "$api/actions/runs?head_sha=$expected&branch=main&event=push&per_page=100")
+          if ! jq -e --arg sha "$expected" '
+            .workflow_runs as $runs |
+            ["CI","Contabo production recovery rehearsal"] |
+            all(. as $name | ([$runs[] | select(.name == $name and .head_sha == $sha)] |
+              sort_by(.created_at) | last | .status == "completed" and .conclusion == "success"))
+          ' <<<"$runs" >/dev/null; then
+            echo 'Dashboard main does not yet have both successful production checks.'
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then exit 0; else exit 1; fi
+          fi
+          echo "sha=$expected" >> "$GITHUB_OUTPUT"
+          echo 'deploy=true' >> "$GITHUB_OUTPUT"
       - name: Configure existing restricted SSH access
+        if: steps.release.outputs.deploy == 'true'
         shell: bash
         env:
           DEPLOY_KEY: ${{ secrets.ACCOM_DEPLOY_SSH_KEY }}
@@ -43,18 +69,45 @@ jobs:
           printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/accom_deploy_key"
           printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/accom_deploy_key" "$HOME/.ssh/known_hosts"
-
       - name: Deploy and verify dashboard code
+        id: deploy
+        if: steps.release.outputs.deploy == 'true'
         shell: bash
+        env:
+          EXPECTED_SHA: ${{ steps.release.outputs.sha }}
         run: |
           set -euo pipefail
+          trap 'rm -f "$HOME/.ssh/accom_deploy_key"' EXIT
+          current=$(curl -fsS --retry 3 https://api.github.com/repos/dev-ahmed01/AE-dashboard/git/ref/heads/main | jq -er .object.sha)
+          [[ "$current" == "$EXPECTED_SHA" ]] || { echo 'STOP: dashboard main advanced during validation; next run will recheck'; exit 1; }
           ssh -T -i "$HOME/.ssh/accom_deploy_key" \
             -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
             deploy@91.90.83.21 deploy-accom-dashboard | tee /tmp/dashboard-release.log
-          grep -E '^SUCCESS: dashboard release [a-f0-9]{40}, database revision ' /tmp/dashboard-release.log
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            expected=$(cat /tmp/accom-dashboard-release.txt)
-            [[ "$expected" =~ ^[a-f0-9]{40}$ ]]
-            grep -F "SUCCESS: dashboard release $expected, database revision " /tmp/dashboard-release.log
-          fi
+          grep -F "SUCCESS: dashboard release $EXPECTED_SHA, database revision " /tmp/dashboard-release.log
+          curl -fsS --retry 3 https://dashboard.skillsalazar.com/api/health/ready | jq -e '.status == "ready"'
+          echo "deployed_sha=$EXPECTED_SHA" >> "$GITHUB_OUTPUT"
+
+  record-deployment:
+    needs: deploy-dashboard
+    if: needs.deploy-dashboard.outputs.deployed_sha != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Record verified production revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYED_SHA: ${{ needs.deploy-dashboard.outputs.deployed_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOYED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          endpoint="repos/$GITHUB_REPOSITORY/contents/.github/ops/accom-dashboard-deployed.txt"
+          entry=$(gh api "$endpoint?ref=main")
+          old=$(jq -r .content <<<"$entry" | base64 -d)
+          if [[ "$old" == "$DEPLOYED_SHA" ]]; then exit 0; fi
+          blob=$(jq -er .sha <<<"$entry")
+          encoded=$(printf '%s\n' "$DEPLOYED_SHA" | base64 -w0)
+          gh api --method PUT "$endpoint" -f branch=main -f sha="$blob" \
+            -f content="$encoded" -f message="Record verified Accom dashboard deployment" --jq .commit.sha
