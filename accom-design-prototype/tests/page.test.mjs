@@ -94,8 +94,8 @@ test('student account modal uses native dialog, secure frame and no public crede
  assert.match(js,/event\.origin !== origin/);
  assert.match(js,/event\.source !== frame\.contentWindow/);
  assert.match(js,/\['\/student','\/admin'\]\.includes\(event\.data\.destination\)/);
- assert.match(js,/new URL\('\/account-dialog\?mode=' \+ mode, origin\)/);
+ assert.match(js,/new URL\('\/account-dialog\?mode=' \+ 'login', origin\)/);
  assert.doesNotMatch(js,/<input|sessionStorage|localStorage|\/api\/auth\//);
- assert.match(css,/border-radius:999px/);
+ assert.match(css,/border-radius:28px/);
  assert.match(css,/::backdrop\{[^}]*blur\(6px\)/);
 });
