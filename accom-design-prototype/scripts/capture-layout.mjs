@@ -7,6 +7,19 @@ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-
 const base='http://127.0.0.1:4173';
 const results=[];
 try {
+ const account=await browser.newPage({viewport:{width:1440,height:900}});
+ await account.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+ await account.locator('.site-nav-login').first().click();
+ const accountDialog=account.locator('dialog.ae-account-dialog');
+ await accountDialog.waitFor({state:'visible'});
+ assert.equal(await accountDialog.locator('input').count(),0,'Public website must not collect login details');
+ assert.equal(await accountDialog.getByRole('heading',{name:'Log in or sign up'}).count(),1);
+ assert.equal(await accountDialog.locator('.ae-account-email').evaluate(el=>getComputedStyle(el).borderRadius),'999px');
+ await account.screenshot({path:new URL('student-account-modal-desktop.png',output).pathname});
+ await account.keyboard.press('Escape');
+ await accountDialog.waitFor({state:'hidden'});
+ assert.ok(await account.locator('.site-nav-login').first().evaluate(el=>el===document.activeElement));
+ await account.close();
  for(const [label,width,height] of [['wide',1920,1080],['desktop-large',1536,864],['desktop',1440,900],['laptop',1280,800],['short-desktop',1366,600],['very-short-desktop',1280,480],['tablet-wide',1024,768],['tablet',768,1024],['mobile-large',430,932],['mobile',390,844],['small-mobile',360,800]]){
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
