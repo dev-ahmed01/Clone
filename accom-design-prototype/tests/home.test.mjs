@@ -114,7 +114,7 @@ test('property cards are built from the catalogue and only show genuine offers a
  const js=await read('assets/accom-home.js');
  const fn=js.slice(js.indexOf('function renderProperties'),js.indexOf('function setupPropRail'));
  assert.match(fn,/offersOf\(b\)\.length - offersOf\(a\)\.length/); // genuine offers first, followed by other homes
- assert.match(fn,/p\.isDemo/);assert.doesNotMatch(fn,/Sample rent|Sample listing/);assert.match(fn,/pcard__glass/);
+ assert.match(fn,/Number\(!!a\.isDemo\) - Number\(!!b\.isDemo\)/);assert.doesNotMatch(fn,/Sample rent|Sample listing/);assert.match(fn,/pcard__glass/);
  assert.doesNotMatch(fn,/instalmentNote|pcard__hl|View property/); // clean price-only photo overlay
  assert.doesNotMatch(fn,/in [0-9] instalments|3 instalments|4 instalments/i);
  for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','Starting from']) assert.ok(fn.includes(field),field);
@@ -400,7 +400,7 @@ test('homepage uses clean section wrappers, hidden rail scrollbar and aligned en
 test('homepage has 80px section rhythm, sticky desktop enquiry, glass offers and separate image attribution',async()=>{
  const html=await read('index.html'),css=await read('assets/accom-home.css'),js=await read('assets/accom-home.js');
  assert.doesNotMatch(html,/Photo credits|Image credits:|id="hm-credits-text"/);
- assert.match(html,/href="image-sources.html"/);
+ assert.match(html,/href="\/image-sources\.html"/);
  assert.doesNotMatch(js,/Indicative rate|hm-credits-text/);
  assert.match(css,/#enquiry \.hm-why__right\{position:sticky;top:96px/);
  assert.match(css,/#offers \.pcard__offer\{[^}]*backdrop-filter:blur\(22px\) saturate\(1\.55\)/);
