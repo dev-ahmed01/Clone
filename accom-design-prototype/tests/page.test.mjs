@@ -86,3 +86,16 @@ test('hero search uses a custom accessible listbox with no native datalist arrow
 });
 
 test('property routes use approved navigation, description-first action and inline policy accordions',async()=>{for(const file of ['listing-page.html','property-listing.html']){const html=await readFile(new URL('../public/'+file,import.meta.url),'utf8');assert.match(html,/class="ae-approved-property-logo"/);assert.ok(html.indexOf('id="aboutViewMore"')<html.indexOf('<ul class="about-feature-pills"'));assert.equal((html.match(/<details class="policy-accordion ae-faq-item"/g)||[]).length,8);assert.doesNotMatch(html,/<dialog id="policyDetailsDialog"/);assert.match(html,/accom-property-refinement\.css/);}});
+
+test('student account modal uses native dialog, secure frame and no public credential inputs',async()=>{
+ const [js,css]=await Promise.all(['dashboard-link.js','account-dialog.css'].map(read));
+ assert.match(js,/createElement\('dialog'\)/);
+ assert.match(js,/dialog\.showModal\(\)/);
+ assert.match(js,/event\.origin !== origin/);
+ assert.match(js,/event\.source !== frame\.contentWindow/);
+ assert.match(js,/\['\/student','\/admin'\]\.includes\(event\.data\.destination\)/);
+ assert.match(js,/new URL\('\/account-dialog\?mode=' \+ mode, origin\)/);
+ assert.doesNotMatch(js,/<input|sessionStorage|localStorage|\/api\/auth\//);
+ assert.match(css,/border-radius:999px/);
+ assert.match(css,/::backdrop\{[^}]*blur\(6px\)/);
+});
