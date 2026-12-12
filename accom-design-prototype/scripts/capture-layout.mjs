@@ -8,14 +8,17 @@ const base='http://127.0.0.1:4173';
 const results=[];
 try {
  const account=await browser.newPage({viewport:{width:1440,height:900}});
+ // Local shell test: production frame has a strict frame-ancestors policy.
+ await account.route('https://dashboard.skillsalazar.com/account-dialog?mode=login',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Account test fixture</title><h1>Log in or sign up</h1>'}));
  await account.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
  await account.locator('.site-nav-login').first().click();
  const accountDialog=account.locator('dialog.ae-account-dialog');
  await accountDialog.waitFor({state:'visible'});
  assert.equal(await accountDialog.locator('input').count(),0,'Public website must not collect login details');
- assert.equal(await accountDialog.getByRole('heading',{name:'Log in or sign up'}).count(),1);
- assert.equal(await accountDialog.locator('.ae-account-email').evaluate(el=>getComputedStyle(el).borderRadius),'999px');
- await account.screenshot({path:new URL('student-account-modal-desktop.png',output).pathname});
+ assert.match(await accountDialog.locator('iframe').getAttribute('src'),/\/account-dialog\?mode=login$/);
+ assert.equal(await accountDialog.evaluate(el=>getComputedStyle(el).borderRadius),'28px');
+ await accountDialog.frameLocator('iframe').getByRole('heading',{name:'Log in or sign up'}).waitFor();
+ await account.locator('dialog.ae-account-dialog').focus();
  await account.keyboard.press('Escape');
  await accountDialog.waitFor({state:'hidden'});
  assert.ok(await account.locator('.site-nav-login').first().evaluate(el=>el===document.activeElement));
