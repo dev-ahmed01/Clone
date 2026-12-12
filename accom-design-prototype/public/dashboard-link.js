@@ -1,4 +1,4 @@
-/* Navigate to the actual AE dashboard app's existing /login page.
+/* Navigate to the actual AE dashboard app's student account creation page.
    The AE app itself authenticates users and routes staff to /admin,
    students to /student; this public site must not handle credentials. */
 (function () {
@@ -15,10 +15,10 @@
     origin = url.origin;
   } catch (_) { return; }
 
-  var loginUrl = new URL('/login', origin).href;
+  var loginUrl = new URL('/register', origin).href;
   document.querySelectorAll('.site-nav-login').forEach(function (anchor) {
     anchor.setAttribute('href', loginUrl);
-    anchor.setAttribute('aria-label', 'Log in to Accom by Emlen dashboard');
+    anchor.setAttribute('aria-label', 'Create or access your Accom by Emlen student account');
   });
   var bridge = document.querySelector('.auth-dashboard-link');
   if (bridge) {
@@ -26,6 +26,6 @@
     bridge.removeAttribute('hidden');
     var notice = document.getElementById('login-availability');
     if (notice) notice.textContent =
-      'Continue to the secure Accom by Emlen dashboard sign-in. Your password is never entered on this public listing website.';
+      'Continue to the secure Accom by Emlen student account page. Your password is never entered on this public listing website.';
   }
 }());
