@@ -13,7 +13,7 @@
   var loginUrl = new URL('/login', origin).href;
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/account-dialog.css?v=20261212b';
+  css.href = '/account-dialog.css?v=20261212c';
   document.head.appendChild(css);
   var dialog = document.createElement('dialog');
   dialog.className = 'ae-account-dialog';
@@ -24,7 +24,19 @@
   var fallback = dialog.querySelector('.ae-account-frame-fallback');
   fallback.querySelector('a').href = loginUrl;
   fallback.querySelector('button').addEventListener('click',function(){dialog.close()});
-  var previousFocus = null, previousOverflow = '', timer = null;
+  var previousFocus = null, previousOverflow = '', timer = null, settleTimer = null;
+  var measuredHeight = 0;
+  function revealFrame() {
+    if (!dialog.open || !measuredHeight) return;
+    clearTimeout(timer);
+    fallback.hidden = true;
+    frame.style.height = measuredHeight + 'px';
+    // Commit the measured dimensions before the first visible animation.
+    frame.getBoundingClientRect();
+    dialog.classList.remove('ae-account-loading');
+    dialog.classList.add('ae-account-ready');
+    frame.focus({preventScroll:true});
+  }
   function openDialog(event) {
     if (!dialog.showModal || (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey))) return;
     if (event) event.preventDefault();
@@ -32,12 +44,19 @@
     previousFocus = document.activeElement;
     previousOverflow = document.body.style.overflow;
     fallback.hidden = true;
-    frame.style.height = '570px';
+    measuredHeight = 0;
+    dialog.classList.remove('ae-account-ready');
+    dialog.classList.add('ae-account-loading');
+    frame.style.height = '1px';
     frame.src = new URL('/account-dialog?mode=' + 'login', origin).href;
     dialog.showModal();
     document.body.style.overflow = 'hidden';
-    frame.focus();
-    timer = setTimeout(function(){if(dialog.open)fallback.hidden=false},7000);
+    timer = setTimeout(function(){
+      if (!dialog.open || dialog.classList.contains('ae-account-ready')) return;
+      dialog.classList.remove('ae-account-loading');
+      fallback.hidden = false;
+      fallback.querySelector('a').focus({preventScroll:true});
+    },7000);
   }
   dialog.addEventListener('click',function(event) {
     if (event.target === dialog) {
@@ -47,6 +66,9 @@
   });
   dialog.addEventListener('close',function(){
     clearTimeout(timer);
+    clearTimeout(settleTimer);
+    dialog.classList.remove('ae-account-ready','ae-account-loading');
+    measuredHeight = 0;
     frame.removeAttribute('src');
     fallback.hidden = true;
     document.body.style.overflow = previousOverflow;
@@ -56,8 +78,15 @@
     if (!dialog.open || event.origin !== origin || event.source !== frame.contentWindow || !event.data || typeof event.data !== 'object') return;
     if (event.data.type === 'accom-account-close') dialog.close();
     if (event.data.type === 'accom-account-height' && typeof event.data.height === 'number' && Number.isFinite(event.data.height)) {
-      clearTimeout(timer);fallback.hidden=true;
-      frame.style.height = Math.min(800,Math.max(200,event.data.height)) + 'px';
+      measuredHeight = Math.min(1400,Math.max(120,Math.ceil(event.data.height)));
+      if (dialog.classList.contains('ae-account-ready')) {
+        frame.style.height = measuredHeight + 'px';
+      } else {
+        // Fonts and the initial React layout can report successive measurements.
+        // Keep the backdrop visible but reveal the card only after sizing settles.
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(revealFrame,90);
+      }
     }
     if (event.data.type === 'accom-account-signed-in' && ['/student','/admin'].includes(event.data.destination)) window.location.assign(new URL(event.data.destination,origin).href);
   });

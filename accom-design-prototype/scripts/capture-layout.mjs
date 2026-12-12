@@ -9,7 +9,7 @@ const results=[];
 try {
  const account=await browser.newPage({viewport:{width:1440,height:900}});
  // Local shell test: production frame has a strict frame-ancestors policy.
- await account.route('https://dashboard.skillsalazar.com/account-dialog?mode=login',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Account test fixture</title><h1>Log in or sign up</h1>'}));
+ await account.route('https://dashboard.skillsalazar.com/account-dialog?mode=login',route=>route.fulfill({status:200,contentType:'text/html',body:`<!doctype html><title>Account test fixture</title><h1>Log in or sign up</h1><button id="signup">Sign up</button><script>const send=h=>parent.postMessage({type:'accom-account-height',height:h},'*');setTimeout(()=>send(570),50);setTimeout(()=>send(330),100);document.querySelector('#signup').onclick=()=>send(580);</script>`}));
  await account.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
  await account.locator('.site-nav-login').first().click();
  const accountDialog=account.locator('dialog.ae-account-dialog');
@@ -18,6 +18,12 @@ try {
  assert.match(await accountDialog.locator('iframe').getAttribute('src'),/\/account-dialog\?mode=login$/);
  assert.equal(await accountDialog.evaluate(el=>getComputedStyle(el).borderRadius),'28px');
  await accountDialog.frameLocator('iframe').getByRole('heading',{name:'Log in or sign up'}).waitFor();
+ await account.locator('.ae-account-dialog.ae-account-ready').waitFor();
+ assert.equal(await accountDialog.locator('iframe').evaluate(el=>el.style.height),'330px','First reveal uses the settled measurement, not the initial guess');
+ await accountDialog.frameLocator('iframe').getByRole('button',{name:'Sign up'}).click();
+ await account.waitForFunction(()=>{const h=document.querySelector('.ae-account-dialog iframe').getBoundingClientRect().height;return h>340&&h<570});
+ await account.waitForFunction(()=>Math.abs(document.querySelector('.ae-account-dialog iframe').getBoundingClientRect().height-580)<1);
+ assert.equal(await accountDialog.locator('iframe').evaluate(el=>getComputedStyle(el).transitionProperty),'height');
  await account.locator('dialog.ae-account-dialog').focus();
  await account.keyboard.press('Escape');
  await accountDialog.waitFor({state:'hidden'});
