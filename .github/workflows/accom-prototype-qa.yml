@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
       - name: Check module syntax and tests
         run: |
           for f in public/*.js public/assets/*.js; do node --check "$f"; done

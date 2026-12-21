@@ -116,7 +116,7 @@ test('property cards are built from the catalogue and only show genuine offers a
  assert.match(fn,/offersOf\(b\)\.length - offersOf\(a\)\.length/); // genuine offers first, followed by other homes
  assert.match(fn,/Number\(!!a\.isDemo\) - Number\(!!b\.isDemo\)/);assert.doesNotMatch(fn,/Sample rent|Sample listing/);assert.match(fn,/pcard__glass/);
  assert.doesNotMatch(fn,/instalmentNote|pcard__hl|View property/); // clean price-only photo overlay
- assert.doesNotMatch(fn,/in [0-9] instalments|3 instalments|4 instalments/i);
+ assert.doesNotMatch(fn,/\bin [0-9] instalments|3 instalments|4 instalments/i);
  for(const field of ['p.name','p.address','p.image','weekly(p)','linkAttrs(p)','Starting from']) assert.ok(fn.includes(field),field);
  assert.doesNotMatch(fn,/rating|heart|favourite|compare/i);
 });
@@ -193,7 +193,6 @@ test('benefits retain all four original Accom benefits in the managed-office sta
  assert.doesNotMatch(sec,/Make informed decisions|Illustrative image/);
  assert.doesNotMatch(sec,/£\d/);                                                          // unverified cashback / stipend figures are not published
  assert.doesNotMatch(sec,/we-bn-note|Earnings and employment are not guaranteed/);assert.match(sec,/subject to eligibility/);
- const b=css.slice(css.indexOf('08 Benefits'),css.indexOf('09 Why us'));
  const stack=await read('assets/accom-benefits-workspace.css');assert.ok(stack.includes('height:100dvh;overflow:hidden'));assert.ok(stack.includes('overflow:visible'));
  assert.ok((await read('assets/accom-benefits-workspace.js')).includes('prefers-reduced-motion: no-preference'));
  assert.match(css,/\.hm-ticks li::before\{[^}]*background:var\(--hm-red\)/);
