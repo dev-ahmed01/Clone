@@ -2,6 +2,13 @@
 
 <!-- impeccable:product-schema 1 -->
 
+> **Historical.** This document describes the project's original
+> single-property prototype (one fictionalised iQ Kingston page, local-only
+> enquiry/save state). The live production site has since grown into a
+> multi-page, 11-property platform with a CMS catalogue bridge and a
+> separate dashboard app — see `ARCHITECTURE.md` at the repo root for the
+> current, accurate picture.
+
 ## Platform
 
 web

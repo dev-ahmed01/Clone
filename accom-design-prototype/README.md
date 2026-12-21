@@ -1,5 +1,15 @@
 # Accom by Emlen — property-detail prototype
 
+> **Historical.** This README describes the project's original single-page
+> prototype. The site has since grown into a live, multi-page production
+> deployment at https://skillsalazar.com (marketing homepage, an 11-property
+> searchable archive, 10 property-detail pages, a login/account bridge to a
+> separate dashboard app, and a CMS catalogue sync) — see `ARCHITECTURE.md`
+> at the repo root for what's actually live today and how it's deployed. The
+> paragraphs below are kept for history but are no longer fully accurate
+> (e.g. the "approved property detail" page is `listing-page.html`, not
+> `listing-page-2.html`, which is now a redirect like the other two).
+
 A high-fidelity, student-first property-detail concept for iQ Kingston. It is deliberately limited to one local front-end page: no production booking, authentication, payment, database, or live enquiry submission is included.
 
 ## Run
@@ -8,9 +18,9 @@ A high-fidelity, student-first property-detail concept for iQ Kingston. It is de
 npm start
 ```
 
-Open **http://127.0.0.1:4173/listing-page-2.html** for the approved property detail.
+Open **http://127.0.0.1:4173/listing-page.html** for the approved property detail (corrected — see the historical note above; this file, not `listing-page-2.html`, is the maintained template today).
 
-`listing-page-2.html` is the sole maintained property-detail template. `listing.html` and `listing-page-3.html` are compatibility redirects only; they preserve query strings and fragments and contain no independent layout. The homepage, listing archive and login remain separate site routes.
+`listing-page.html` is the sole maintained property-detail template for iQ Kingston; `property-listing.html?id=<slug>` serves the other properties from `listing-demo-data.js`. `listing.html`, `listing-page-2.html` and `listing-page-3.html` are all compatibility redirects only; they preserve query strings and fragments and contain no independent layout. The homepage, listing archive and login remain separate site routes.
 
 If Windows PowerShell blocks the `npm.ps1` shim, use `npm.cmd start` or `node server.mjs`.
 
