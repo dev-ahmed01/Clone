@@ -20,8 +20,7 @@ jobs:
           node-version: "22"
       - name: Check module syntax and tests
         run: |
-          node --check public/app.js
-          node --check public/data.js
+          for f in public/*.js public/assets/*.js; do node --check "$f"; done
           npm test
 
   lighthouse:
