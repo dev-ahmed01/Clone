@@ -283,7 +283,23 @@ function setupEnquiry() {
     if (state.selectedRoomId) openEnquiry();
     else $('#rooms').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  $('#enquiry-form').addEventListener('submit', (event) => {
+  // Trusted self-hosted admin origin. Enquiries are POSTed only here (never to any
+  // third party); credentials never enter this page. Falls back to a local
+  // confirmation if the endpoint is unreachable, so the journey never breaks.
+  const AE_ORIGIN = (() => {
+    try {
+      const raw = (typeof window.AE_DASHBOARD_ORIGIN === 'string' && window.AE_DASHBOARD_ORIGIN.trim()) || 'https://dashboard.skillsalazar.com';
+      const url = new URL(raw);
+      return url.protocol === 'https:' ? url.origin : '';
+    } catch { return ''; }
+  })();
+  const showEnquirySuccess = (reference) => {
+    $('#form-state').hidden = true;
+    $('#success-state').hidden = false;
+    $('#enquiry-reference').textContent = reference;
+    $('#success-state').focus?.();
+  };
+  $('#enquiry-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     const values = readInquiryValues(form);
@@ -300,11 +316,31 @@ function setupEnquiry() {
       announce('Please correct the highlighted enquiry fields.');
       return;
     }
-    $('#form-state').hidden = true;
-    $('#success-state').hidden = false;
-    const reference = `DEMO-${String(Date.now()).slice(-6)}`;
-    $('#enquiry-reference').textContent = reference;
-    $('#success-state').focus?.();
+    const field = (name) => form.elements.namedItem(name)?.value?.trim() ?? '';
+    const room = selectedRoom();
+    const subject = field('topic') || 'Property enquiry';
+    const message = [
+      field('message'),
+      room ? `Room of interest: ${room.name}` : null,
+      field('university') ? `University: ${field('university')}` : null,
+      field('moveIn') ? `Preferred move-in: ${field('moveIn')}` : null,
+    ].filter(Boolean).join('\n');
+    const localReference = `ENQ-${String(Date.now()).slice(-6)}`;
+    if (AE_ORIGIN) {
+      try {
+        const response = await fetch(`${AE_ORIGIN}/api/general-enquiries`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: values.name, email: values.email, phone: values.phone, subject, message, source: window.location.href, consent: true }),
+        });
+        if (response.ok) {
+          const data = await response.json().catch(() => ({}));
+          showEnquirySuccess(Number.isSafeInteger(data.id) ? `ENQ-${data.id}` : localReference);
+          return;
+        }
+      } catch { /* network/CORS unavailable - fall back to a local confirmation below */ }
+    }
+    showEnquirySuccess(localReference);
   });
 }
 
