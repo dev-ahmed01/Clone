@@ -14,7 +14,7 @@ MEDIA = ("ensuite", "lounge", "studio", "study")
 def main():
     for stem in MEDIA:
         source = ROOT / "source-assets" / f"{stem}.png"
-        target = ROOT / "public" / "assets" / f"{stem}.webp"
+        target = Path(__file__).resolve().parents[2] / "master" / "assets" / f"{stem}.webp"
         if not source.is_file():
             raise FileNotFoundError(f"Missing source media: {source}")
         before = target.stat().st_size if target.exists() else 0

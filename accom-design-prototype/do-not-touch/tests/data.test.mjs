@@ -8,7 +8,7 @@ import {
   rooms,
   totalRent,
   validateInquiry,
-} from '../public/data.js';
+} from '../../public/data.js';
 
 test('totalRent multiplies weekly rent by tenancy duration', () => {
   assert.equal(totalRent(289, 51), 14739);

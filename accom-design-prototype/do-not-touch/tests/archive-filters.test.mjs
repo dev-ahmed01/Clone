@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-const html=await readFile(new URL('../public/listing-archive.html',import.meta.url),'utf8');
+const html=await readFile(new URL('../../public/listing-archive.html',import.meta.url),'utf8');
 test('archive additional filters precede main bar filters',()=>{
  const ids=[...html.matchAll(/<input type="hidden" id="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(new Set(ids).size,ids.length);

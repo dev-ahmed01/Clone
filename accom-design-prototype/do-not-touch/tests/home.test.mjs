@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
 import vm from 'node:vm';
-const read=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
+const read=f=>readFile(new URL('../../public/'+f,import.meta.url),'utf8');
 
 /** Pull the inline `properties` array out of the archive without evaluating the page. */
 function archiveProperties(html){
@@ -44,8 +44,8 @@ test('homepage catalogue mirrors the archive catalogue',async()=>{
 
 test('homepage images, links and archive handoff resolve to real things',async()=>{
  const home=await homeCatalogue(),html=await read('index.html'),css=await read('assets/accom-home.css');
- for(const p of home) if(!/^https:/.test(p.image)) await access(new URL('../public/'+p.image,import.meta.url));
- for(const m of html.matchAll(/(?:src|href)="(assets\/[^"?]+)/g)) await access(new URL('../public/'+m[1],import.meta.url));
+ for(const p of home) if(!/^https:/.test(p.image)) await access(new URL('../../public/'+p.image,import.meta.url));
+ for(const m of html.matchAll(/(?:src|href)="(assets\/[^"?]+)/g)) await access(new URL('../../public/'+m[1],import.meta.url));
  assert.match(css,/\.hm-/);
  // every filter parameter the homepage sends is read by the archive
  const [js,archive]=[await read('assets/accom-home.js'),await read('listing-archive.html')];
@@ -89,7 +89,7 @@ test('five Accom differentiators are a static grid with the real promises and no
  const block=css.slice(css.indexOf('02 The Accom difference'),css.indexOf('03 City discovery'));
  assert.match(block,/repeat\(5,minmax\(0,1fr\)\)/);
  assert.doesNotMatch(block,/scroll-snap|overflow-x|min-width:\s*[1-9]\d*px/); // no carousel, no fixed minimum widths
- await assert.rejects(access(new URL('../public/_proto-dif.html',import.meta.url)),'temporary prototype removed');
+ await assert.rejects(access(new URL('../../public/_proto-dif.html',import.meta.url)),'temporary prototype removed');
 });
 
 test('city discovery is a static photographic grid with real, existing routes and local licensed photos',async()=>{
@@ -102,7 +102,7 @@ test('city discovery is a static photographic grid with real, existing routes an
  assert.match(block,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
  assert.match(block,/\.cty__card--wide\{grid-column:span 2\}/);
  assert.doesNotMatch(block,/scroll-snap|overflow-x/);
- for(const c of ['coventry','nottingham','birmingham','leeds','glasgow']) await access(new URL('../public/assets/city-'+c+'.webp',import.meta.url));
+ for(const c of ['coventry','nottingham','birmingham','leeds','glasgow']) await access(new URL('../../public/assets/city-'+c+'.webp',import.meta.url));
  assert.doesNotMatch(js,/upload\.wikimedia|images\.unsplash/); // city photos are stored locally, not hot-linked
  assert.match(js,/listing-archive\.html\?city=/);               // cities with published homes open the archive pre-filtered
  assert.match(js,/accombyemlen\.com/);                           // other destinations use the real city pages
@@ -247,7 +247,7 @@ test('city tiles show only the destination and share one right-facing chevron co
 });
 
 test('offers rail has no statistic filler, aligned price rows and an isolated local-only design preview',async()=>{
- const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),html=await read('index.html'),ignore=await readFile(new URL('../.gitignore',import.meta.url),'utf8');
+ const js=await read('assets/accom-home.js'),css=await read('assets/accom-home.css'),html=await read('index.html'),ignore=await readFile(new URL('../../.gitignore',import.meta.url),'utf8');
  assert.doesNotMatch(js,/pcard--all/);assert.doesNotMatch(css,/pcard--all/);
  const head=html.slice(html.indexOf('id="offers"'),html.indexOf('id="hm-props"'));
  assert.match(head,/View all accommodation/);assert.doesNotMatch(head,/id="hm-pprev"|id="hm-pnext"/);
