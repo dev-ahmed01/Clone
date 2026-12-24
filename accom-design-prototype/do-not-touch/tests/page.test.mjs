@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
-const read = f => readFile(new URL('../public/'+f,import.meta.url),'utf8');
+const read = f => readFile(new URL('../../public/'+f,import.meta.url),'utf8');
 test('only the approved listing page is a property layout',async()=>{
  const page=await read('listing-page.html');
- const files=await readdir(new URL('../public/',import.meta.url));
+ const files=await readdir(new URL('../../public/',import.meta.url));
  assert.ok(!files.includes('listing-page-3-glass.css'),'obsolete Page 3 stylesheet');
  for(const file of files.filter(f=>/^listing(?:-page(?:-\d+)?)?\.html$/.test(f)&&f!=='listing-page.html')){
   const legacy=await read(file);assert.match(legacy,/location\.replace\('listing-page\.html'/);assert.doesNotMatch(legacy,/id="rooms"/);
@@ -85,7 +85,7 @@ test('hero search uses a custom accessible listbox with no native datalist arrow
  assert.match(js,/aria-activedescendant/);assert.match(js,/e\.key==='Escape'/);
 });
 
-test('property routes use approved navigation, description-first action and inline policy accordions',async()=>{for(const file of ['listing-page.html','property-listing.html']){const html=await readFile(new URL('../public/'+file,import.meta.url),'utf8');assert.match(html,/class="ae-approved-property-logo"/);assert.ok(html.indexOf('id="aboutViewMore"')<html.indexOf('<ul class="about-feature-pills"'));assert.equal((html.match(/<details class="policy-accordion ae-faq-item"/g)||[]).length,8);assert.doesNotMatch(html,/<dialog id="policyDetailsDialog"/);assert.match(html,/accom-property-refinement\.css/);}});
+test('property routes use approved navigation, description-first action and inline policy accordions',async()=>{for(const file of ['listing-page.html','property-listing.html']){const html=await readFile(new URL('../../public/'+file,import.meta.url),'utf8');assert.match(html,/class="ae-approved-property-logo"/);assert.ok(html.indexOf('id="aboutViewMore"')<html.indexOf('<ul class="about-feature-pills"'));assert.equal((html.match(/<details class="policy-accordion ae-faq-item"/g)||[]).length,8);assert.doesNotMatch(html,/<dialog id="policyDetailsDialog"/);assert.match(html,/accom-property-refinement\.css/);}});
 
 test('student account modal uses native dialog, secure frame and no public credential inputs',async()=>{
  const [js,css]=await Promise.all(['dashboard-link.js','account-dialog.css'].map(read));

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Script,runInNewContext} from 'node:vm';
-const read=n=>readFileSync(new URL('../public/'+n,import.meta.url),'utf8');
+const read=n=>readFileSync(new URL('../../public/'+n,import.meta.url),'utf8');
 const data=read('listing-demo-data.js'),media=read('listing-demo-media.js'),detail=read('property-listing.html'),archive=read('listing-archive.html');
 const ctx={window:{}};runInNewContext(data,ctx);runInNewContext(media,ctx);const rows=JSON.parse(JSON.stringify(ctx.window.LISTING_DEMO));
 const scripts=h=>[...h.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(Boolean);

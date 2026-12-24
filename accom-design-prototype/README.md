@@ -24,13 +24,30 @@ Open **http://127.0.0.1:4173/listing-page.html** for the approved property detai
 
 If Windows PowerShell blocks the `npm.ps1` shim, use `npm.cmd start` or `node server.mjs`.
 
+## Project layout
+
+The site is edited as source and assembled into the served folder:
+
+| Folder | Role |
+| --- | --- |
+| `master/` | Shared design — stylesheets, scripts and `assets/` (images, vendor libraries) used across pages |
+| `pages/` | One HTML file per page |
+| `public/` | **Generated** served site — `npm run build` assembles `master/` + `pages/` here. Do not edit by hand; it is kept flat so the existing host and deploy keep working |
+| `do-not-touch/` | Tooling and docs not part of the site — build/QA/image scripts, tests, screenshots, source PNGs, and the design briefs |
+
+Edit `master/` and `pages/`, then rebuild and commit the regenerated `public/`:
+
+```powershell
+npm run build
+```
+
+`npm run verify-build` rebuilds and fails if the committed `public/` is out of sync with the source (CI runs this).
+
 Run the automated checks with:
 
 ```powershell
 npm test
 ```
-
-The direct test command is `node --test`.
 
 ## What is implemented
 

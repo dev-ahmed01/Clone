@@ -4,9 +4,11 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test",
+    "test": "node --test do-not-touch/tests/*.test.mjs",
     "lint": "eslint .",
-    "typecheck": "tsc -p jsconfig.json"
+    "typecheck": "tsc -p jsconfig.json",
+    "build": "node do-not-touch/scripts/build.mjs",
+    "verify-build": "node do-not-touch/scripts/build.mjs && git diff --quiet -- public || (echo \"public/ is out of sync with master/+pages/ \u2014 run npm run build and commit\" && exit 1)"
   },
   "engines": {
     "node": ">=20"

@@ -10,12 +10,12 @@
   },
   "include": [
     "types/**/*.d.ts",
-    "public/dashboard-config.js",
-    "public/catalogue-bridge.js",
-    "public/listing-demo-data.js",
-    "public/listing-demo-media.js",
-    "public/assets/home-catalogue.js",
-    "public/assets/country-codes.js"
+    "master/dashboard-config.js",
+    "master/catalogue-bridge.js",
+    "master/listing-demo-data.js",
+    "master/listing-demo-media.js",
+    "master/assets/home-catalogue.js",
+    "master/assets/country-codes.js"
   ],
-  "exclude": ["node_modules", "public/assets/vendor/**"]
+  "exclude": ["node_modules", "public/**", "master/assets/vendor/**"]
 }

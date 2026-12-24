@@ -24,9 +24,10 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
-      - name: Check module syntax and tests
+      - name: Check module syntax, build and tests
         run: |
-          for f in public/*.js public/assets/*.js; do node --check "$f"; done
+          for f in master/*.js master/assets/*.js; do node --check "$f"; done
+          npm run verify-build
           npm test
 
   lighthouse:

@@ -3,25 +3,28 @@ import globals from 'globals';
 
 // Flat ESLint config for the Accom by Emlen static site.
 //
-// This is a vanilla HTML/CSS/JS site with no bundler and no build step, so
-// every file under public/ runs directly in the browser exactly as checked
-// in — this config lints for correctness (unused vars, undefined globals,
-// etc.) only. It intentionally does not enable stylistic/formatting rules
-// or `--fix`, to avoid any risk of rewriting live, production-deployed
-// markup/behavior.
+// This is a vanilla HTML/CSS/JS site with no bundler/no build-time
+// transform: master/ is the editable source, and public/ is a generated
+// artifact assembled byte-for-byte from master/+pages/ by
+// do-not-touch/scripts/build.mjs (see package.json's "build"/"verify-build").
+// We lint master/ (the source of truth) only — linting the generated copy
+// in public/ too would just duplicate the same findings. This config checks
+// for correctness (unused vars, undefined globals, etc.) only; it
+// intentionally does not enable stylistic/formatting rules or `--fix`, to
+// avoid any risk of rewriting live, production-deployed markup/behavior.
 export default [
   js.configs.recommended,
   {
-    ignores: ['public/assets/vendor/**', 'node_modules/**', 'screenshots/**', 'qa-results/**'],
+    ignores: ['public/**', 'master/assets/vendor/**', 'node_modules/**', 'do-not-touch/screenshots/**', 'qa-results/**'],
   },
   {
-    files: ['public/**/*.js'],
+    files: ['master/**/*.js'],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'script',
       globals: {
         ...globals.browser,
-        // Vendored GSAP/ScrollTrigger (public/assets/vendor/*) attach these
+        // Vendored GSAP/ScrollTrigger (master/assets/vendor/*) attach these
         // as real globals; they are never imported as modules.
         gsap: 'readonly',
         ScrollTrigger: 'readonly',
@@ -38,19 +41,19 @@ export default [
     // catalogue-bridge.js and accom-we-gallery.js are plain (non-module)
     // <script> tags that intentionally read globals set by another inline
     // or external <script> on the same page — not a reference error.
-    files: ['public/catalogue-bridge.js'],
+    files: ['master/catalogue-bridge.js'],
     languageOptions: {
       globals: { properties: 'writable', refreshCatalogueChoices: 'readonly', render: 'readonly' },
     },
   },
   {
-    files: ['public/assets/accom-we-gallery.js'],
+    files: ['master/assets/accom-we-gallery.js'],
     languageOptions: {
       globals: { embeddedAssets: 'readonly' },
     },
   },
   {
-    files: ['server.mjs', 'scripts/**/*.mjs'],
+    files: ['server.mjs', 'do-not-touch/scripts/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',
@@ -64,7 +67,7 @@ export default [
     },
   },
   {
-    files: ['tests/**/*.mjs'],
+    files: ['do-not-touch/tests/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',

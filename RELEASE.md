@@ -8,26 +8,42 @@ mechanics; this doc is the short "how do I ship a change" version.
 
 ## Shipping a change to the site (`accom-design-prototype/`)
 
-1. **Branch from `main`.** Make your change under `accom-design-prototype/`.
+The editable source is `master/` (shared stylesheets/scripts/assets) and
+`pages/` (one HTML file per page). **`public/` is a generated artifact** —
+`do-not-touch/scripts/build.mjs` assembles it byte-for-byte from
+`master/`+`pages/`, and it's kept flat so the existing host and the
+deploy's page checks keep working unchanged. Never hand-edit `public/`
+directly; edit `master/`/`pages/` and rebuild. Everything else that isn't
+the site itself (tests, the layout-capture/image-optimize scripts,
+screenshots, source PNGs, and the historical design docs) lives under
+`do-not-touch/`.
+
+1. **Branch from `main`.** Edit files under `master/` and/or `pages/`.
 2. **Run the checks locally before opening a PR:**
    ```bash
    cd accom-design-prototype
    npm ci
-   npm run lint        # ESLint — correctness rules, no autofix
-   npm run typecheck    # tsc --checkJs over the pure data/logic modules
-   npm test             # node --test, the full unit/integration suite
-   npm start &           # then, separately:
-   node scripts/capture-layout.mjs   # Playwright layout/behavior assertions
+   npm run lint          # ESLint over master/ — correctness rules, no autofix
+   npm run typecheck     # tsc --checkJs over the pure data/logic modules
+   npm run build         # regenerate public/ from master/+pages/
+   npm run verify-build  # fails if public/ is now out of sync — commit the rebuild if so
+   npm test              # node --test do-not-touch/tests/*.test.mjs
+   npm start &            # then, separately:
+   node do-not-touch/scripts/capture-layout.mjs   # Playwright layout/behavior assertions
    ```
 3. **Open a PR.** Three workflows run automatically:
-   - **`accom-prototype-qa.yml`** — lint, typecheck, syntax-check every live
-     `.js` file, run the unit test suite, then a Lighthouse pass
-     (performance/accessibility/best-practices/SEO, desktop + mobile).
-   - **`accom-visual-preview.yml`** — runs `scripts/capture-layout.mjs`
-     against a local server and uploads screenshots as a PR artifact, for a
-     human to actually look at before approving.
-   - **`accom-optimize-images.yml`** — only if `scripts/optimize_webp.py`
-     itself changed; re-encodes the 4 source images and pushes the diff
+   - **`accom-prototype-qa.yml`** — lint, typecheck, syntax-check every
+     `master/*.js`/`master/assets/*.js` file, `npm run verify-build` (fails
+     if `public/` wasn't rebuilt and committed), the unit test suite, then a
+     Lighthouse pass (performance/accessibility/best-practices/SEO, desktop
+     + mobile).
+   - **`accom-visual-preview.yml`** — runs
+     `do-not-touch/scripts/capture-layout.mjs` against a local server and
+     uploads screenshots as a PR artifact, for a human to actually look at
+     before approving.
+   - **`accom-optimize-images.yml`** — only if
+     `do-not-touch/scripts/optimize_webp.py` or its source PNGs changed;
+     re-encodes the images, rebuilds `public/`, and pushes the diff
      straight back onto your PR branch.
 4. **Get it reviewed and merged to `main`.** This is the only approval gate
    today — see "Known gap" below.
@@ -76,4 +92,4 @@ the one-time setup those scripts handle.
   GitHub Actions.
 - `accom-visual-preview.yml` uploads screenshots for a human to look at;
   it does not itself fail the build on a visual regression. Look at the
-  artifact before approving a PR that touches `public/`.
+  artifact before approving a PR that touches `master/`/`pages/`.
