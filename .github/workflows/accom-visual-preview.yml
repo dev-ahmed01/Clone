@@ -3,8 +3,10 @@ on:
   pull_request:
     paths:
       - "accom-design-prototype/public/**"
-      - "accom-design-prototype/tests/**"
-      - "accom-design-prototype/scripts/capture-layout.mjs"
+      - "accom-design-prototype/pages/**"
+      - "accom-design-prototype/master/**"
+      - "accom-design-prototype/do-not-touch/tests/**"
+      - "accom-design-prototype/do-not-touch/scripts/capture-layout.mjs"
       - ".github/workflows/accom-visual-preview.yml"
   workflow_dispatch:
 
@@ -29,11 +31,11 @@ jobs:
           sleep 3
           curl -fsS http://127.0.0.1:4173/ >/dev/null
       - name: Capture and verify gallery / always-present CTA
-        run: node scripts/capture-layout.mjs
+        run: node do-not-touch/scripts/capture-layout.mjs
       - name: Upload layout previews
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: accom-visual-hero-preview
           path: |
-            accom-design-prototype/screenshots/client-*.png
+            accom-design-prototype/do-not-touch/screenshots/client-*.png

@@ -1,0 +1,191 @@
+/* Archive shares the homepage pill, artwork, CTA and responsive navigation. */
+html{scroll-padding-top:156px}
+html body .hero{padding-top:104px;padding-bottom:22px}
+html body #hn .hn__link[aria-current=page]{color:#ed2024}
+html body .filter-shell{top:86px;padding-block:8px!important;z-index:35;background:rgba(255,255,255,.96);border-bottom:1px solid #eceae8}
+html body .filter-shell .filters{gap:9px}
+html body .archive-search-row{display:block;width:100%}
+html body .filter-shell .archive-search-row .search{width:100%;min-height:46px;border-radius:14px;border:1px solid #e5e2df;background:#fff;box-shadow:none}
+html body .archive-pill-row{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;padding:0 0 3px;overflow:visible}
+html body .archive-pill-row .archive-choice{flex:1 1 auto;min-width:0}
+html body .filter-shell .archive-pill-row .archive-pill{min-height:38px;font-size:11.5px;gap:4px;padding-inline:8px;border:1px solid #e6e3e0;border-radius:10px;background:#fff;box-shadow:none}
+html body .archive-pill-row .archive-trigger{padding-inline:8px;min-width:0}
+html body .archive-pill-row .archive-trigger span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body .archive-pill-row .archive-trigger svg{width:12px;height:12px}
+html body .filter-shell .saved-filter.archive-pill{min-height:38px;padding-inline:8px;flex:none}
+html body .filter-shell #reset{margin-left:0;font-size:11.5px;padding-inline:3px}
+html body .archive-pill-row .archive-all{flex:none}
+html body .archive-pill-row .archive-choice[data-archive-choice=bills] .archive-menu{left:auto;right:0}
+html body .results-layout>.ae-guidance-rail{top:calc(86px + var(--archive-filter-height,100px) + 14px)}
+/* Static cover image: no arrows, paging dots, swiping or automatic switching. */
+html body .list .media img{transition:none;transform:none}
+@media(max-width:1100px){
+ html body .archive-pill-row :is([data-archive-choice=payment],.archive-guarantor,[data-archive-choice=bills],.archive-move-in){display:none}
+}
+@media(max-width:820px){
+ html body .hero{padding-top:92px}
+ html body .filter-shell{top:76px}
+ html body .archive-pill-row :is([data-archive-choice=university],[data-archive-choice=budget],[data-archive-choice=type]){display:none}
+ html body .archive-pill-row .archive-choice{flex:1 1 0}
+}
+@media(max-width:560px){
+ html body .hero{padding-top:86px;padding-bottom:14px}
+ html body .filter-shell{position:relative;top:auto}
+ html body .archive-pill-row .archive-choice[data-archive-choice=city]{display:none}
+ html body .filter-shell .archive-pill-row .archive-pill{min-height:44px;font-size:12px}
+ html body .filter-shell #reset{font-size:11px}
+}
+
+/* Location name uses the same brand-red heading treatment as the homepage. */
+html body .hero h1 .heading-place{color:#ed2024;background:none!important;padding-bottom:0!important;text-decoration:none}
+html body .hero h1 .heading-place::after{display:none!important}
+
+/* All visible archive controls share the same actual height, including Clear all.
+   The mobile filter dialog exposes the remaining filters without a wrapping toolbar. */
+html body .archive-pill-row{--archive-control-height:38px;align-items:center;flex-wrap:nowrap;min-width:0}
+html body .filter-shell .archive-pill-row :is(.archive-pill,#reset){box-sizing:border-box;height:var(--archive-control-height);min-height:var(--archive-control-height);max-height:var(--archive-control-height);margin-block:0;align-self:center}
+html body .filter-shell .archive-pill-row #reset{display:inline-flex;align-items:center;justify-content:center;line-height:1.35;padding-block:0;flex:none;white-space:nowrap}
+html body .archive-pill-row .archive-choice{align-self:center}
+@media(max-width:560px){
+ html body .filter-shell{padding-inline:0}
+ html body .archive-pill-row{--archive-control-height:44px;gap:6px;padding-inline:0}
+ html body .archive-pill-row .archive-choice:not([data-archive-choice=sort]){display:none}
+ html body .archive-pill-row .archive-choice[data-archive-choice=sort]{flex:1 1 0;min-width:0}
+ html body .filter-shell .archive-pill-row :is(.archive-pill,#reset){padding-inline:8px}
+ html body .filter-shell .archive-pill-row #reset{font-size:11px;padding-inline:3px}
+ html body .filter-shell .archive-pill-row .saved-filter{gap:4px}
+}
+
+/* Primary archive toolbar: search, sort, city, university, filters. The existing
+   filter state and mirrors remain intact; all other options live in the dialog. */
+html body .filter-shell .filters{display:grid;grid-template-columns:minmax(220px,1.55fr) minmax(0,1.45fr);align-items:center;gap:8px}
+html body .archive-pill-row{--archive-control-height:46px;gap:8px;padding:0;overflow:visible}
+html body .archive-pill-row .archive-choice:not([data-archive-choice=sort]):not([data-archive-choice=city]):not([data-archive-choice=university]),html body .archive-pill-row #reset{display:none!important}
+html body .archive-pill-row .archive-choice:is([data-archive-choice=sort],[data-archive-choice=city],[data-archive-choice=university]){display:block;flex:1 1 0;min-width:0}
+html body .filter-shell .archive-pill-row .archive-pill{min-height:46px;height:46px;max-height:46px;font-size:13px;border-radius:12px;padding-inline:11px}
+html body .archive-pill-row .archive-all{flex:0 0 auto}
+html body .archive-pill-row .archive-menu{max-width:min(260px,85vw)}
+html body .archive-pill-row [data-archive-choice=university] .archive-menu{left:auto;right:0}
+#archiveFilterDialog .archive-dialog-secondary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#archiveFilterDialog .saved-filter{min-height:38px}
+#archiveFilterDialog .saved-filter svg{width:15px;height:15px}
+@media(max-width:850px){html body .filter-shell .filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){html body .filter-shell .archive-pill-row .archive-pill{min-height:44px;height:44px;max-height:44px;font-size:11px;padding-inline:7px;gap:3px}html body .archive-pill-row{gap:5px}html body .archive-pill-row .archive-trigger svg{width:10px;height:10px}#archiveFilterDialog .archive-dialog-actions{gap:6px}#archiveFilterDialog .archive-dialog-actions .btn{min-width:120px}#archiveFilterDialog .archive-dialog-secondary{gap:4px}}
+/* Archive-specific solid header: no moving image or offer strips behind text. */
+body.archive-page::before{content:"";position:fixed;inset:0 0 auto;height:var(--archive-header-bottom,86px);background:#fff;z-index:50;pointer-events:none}
+body.archive-page #hn,body.archive-page #hn.is-scrolled{background:#fff;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+body.archive-page #hn::before{display:none}
+html body.archive-page .filter-shell{top:var(--archive-header-bottom,86px);background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body .filter-shell .archive-search-row .search{border-radius:999px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,#e7e9ee 4%,#ed20247a 32%,#ffb90080 52%,#e7e9ee 100%) border-box;box-shadow:none}
+html body .filter-shell .archive-search-row .search:focus-within{border-color:transparent;box-shadow:none;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#ed2024,#ffb900) border-box}
+html body .filter-shell .archive-pill-row .archive-pill{border-radius:999px;background:#fff}
+html body .filter-shell .archive-pill-row .archive-pill:is(:hover,.is-active,[aria-expanded=true]){border-color:#ed20247a;background:#fff4f4;color:var(--red)}
+html body .archive-pill-row #reset{display:inline-flex!important;align-items:center;justify-content:center;margin:0;flex:none;padding:0 7px;font-size:12px}
+html body .filter-shell .filters{grid-template-columns:minmax(200px,1.25fr) minmax(0,1.75fr)}
+html body .hero h1 .heading-place{white-space:normal}
+.archive-menu-search{display:flex;align-items:center;gap:7px;padding:7px 10px;margin:2px 2px 5px;background:#f1f3f5;border-radius:999px}
+.archive-menu-search svg{width:15px;height:15px;flex:none;color:var(--muted)}
+.archive-menu-search input{width:100%;min-width:0;border:0;outline:none;background:transparent;font:400 12px/1.4 var(--body);color:var(--navy)}
+.archive-menu-search:focus-within{background:#e8ecf0}
+.archive-menu-options{max-height:min(285px,42dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.archive-menu-options [hidden],.archive-menu-empty[hidden]{display:none!important}
+.archive-menu-empty{padding:10px;font:400 12px/1.4 var(--body);color:var(--muted)}
+html body .archive-pill-row :is([data-archive-choice=city],[data-archive-choice=university]) .archive-menu{min-width:min(215px,calc(100vw - 32px));max-width:min(310px,calc(100vw - 32px))}
+@media(max-width:850px){html body .filter-shell .filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){html body.archive-page .filter-shell{top:auto}html body .archive-pill-row{gap:4px}html body .filter-shell .archive-pill-row .archive-pill{padding-inline:6px;font-size:10.5px}html body .archive-pill-row #reset{font-size:10.5px;padding-inline:3px}}
+/* Keep the toolbar unchanged in structure: gradient search on the left, rounded
+   individual filter pills grouped on the right, then the existing Clear all link. */
+html body.archive-page .filter-shell .filters{grid-template-columns:minmax(200px,1.25fr) minmax(0,1.75fr);gap:10px}
+html body.archive-page .filter-shell .archive-search-row .search{border-radius:999px!important;min-height:46px}
+html body.archive-page .filter-shell .archive-pill-row{justify-content:flex-end;align-items:center;gap:8px}
+html body.archive-page .filter-shell .archive-pill-row .archive-pill{border-radius:999px!important;background:linear-gradient(145deg,#fff,#f7f8fa);height:46px;min-height:46px;max-height:46px}
+html body.archive-page .filter-shell .archive-pill-row .archive-pill:is(:hover,.is-active,[aria-expanded=true]){background:#fff4f4;border-color:#ed20247a;color:var(--red)}
+html body.archive-page .filter-shell .archive-pill-row #reset{border-radius:999px;white-space:nowrap}
+@media(max-width:850px){html body.archive-page .filter-shell .filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ html body.archive-page .filter-shell .archive-pill-row{gap:4px}
+ html body.archive-page .filter-shell .archive-pill-row .archive-pill{height:44px;min-height:44px;max-height:44px;font-size:10.5px;padding-inline:6px}
+ html body.archive-page .filter-shell .archive-pill-row #reset{padding-inline:3px;font-size:10.5px}
+}
+
+/* Original lead-magnet design from 3a4173d: the inline card rules and animation
+   are restored unchanged. Only the outside rail is constrained to the viewport. */
+@media(min-width:851px){
+ html body .results-layout>.ae-guidance-rail{position:sticky;top:calc(var(--archive-header-bottom,86px) + var(--archive-filter-height,62px) + 16px);align-self:start;max-height:none;overflow:visible;border-radius:28px}
+}
+@media(max-width:850px){html body .results-layout>.ae-guidance-rail{position:static;top:auto;max-height:none;overflow:visible}}
+
+/* A compact, clean destination menu: one selected state and alphabetic options. */
+html body .archive-pill-row .archive-menu{background:#fff;border:1px solid #e7e5e3;border-radius:18px;padding:7px;box-shadow:0 12px 30px #15243d14}
+html body .archive-menu-search{margin:0 0 6px;padding:8px 12px;background:#f5f5f6}
+html body .archive-menu-search:focus-within{background:#efeff1}
+html body .archive-menu-options{max-height:min(260px,38dvh);scrollbar-width:thin}
+html body .archive-menu-options button{border-radius:10px;min-height:36px;padding:8px 12px;font-size:13px}
+html body .archive-menu-options button[aria-selected=false]:hover,html body .archive-menu-options button[aria-selected=false]:focus-visible{background:#f4f4f5;color:var(--navy)}
+html body .archive-menu-options button[aria-selected=true]{background:#fff2f2;color:#ed2024}
+
+/* Mobile destination menus use the toolbar width, not the narrow trigger width.
+   Keep the approved pill row intact and give real touch/keyboard access to options. */
+html body .archive-pill-row :is(.archive-pill,#reset):focus-visible{outline:2px solid #ed2024;outline-offset:2px}
+html body .archive-menu-search:focus-within{outline:2px solid #ed2024;outline-offset:1px}
+html body .archive-menu-options button:focus-visible,html body .archive-menu>[role=option]:focus-visible{outline:2px solid #ed2024;outline-offset:-2px}
+@media(max-width:560px){
+ html body.archive-page .filter-shell .archive-pill-row{position:relative}
+ html body.archive-page .archive-pill-row .archive-choice{position:static}
+ html body.archive-page .archive-pill-row .archive-choice .archive-menu,
+ html body.archive-page .archive-pill-row .archive-choice .archive-menu.align-right{left:0;right:0;top:calc(100% + 8px);width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+ html body.archive-page .archive-menu-search input{font-size:16px}
+ html body.archive-page .archive-pill-row .archive-menu [role=option]{min-height:44px;font-size:13px}
+ html body.archive-page .archive-menu-options{max-height:min(280px,40dvh)}
+ html body.archive-page .archive-pill-row .archive-menu [role=option] span{white-space:normal;overflow-wrap:anywhere;text-align:left}
+}
+@media(max-width:359px){
+ html body.archive-page .filter-shell .archive-pill-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ html body.archive-page .filter-shell .archive-pill-row .archive-choice .archive-trigger{width:100%}
+ html body.archive-page .filter-shell .archive-pill-row .archive-all{grid-column:1/3;width:100%;justify-content:center}
+ html body.archive-page .filter-shell .archive-pill-row #reset{width:100%}
+}
+
+/* Results pagination stays in the left results column, below the last card. */
+html body .archive-pagination[hidden]{display:none!important}
+html body .archive-pagination{display:flex;flex-direction:column;align-items:center;gap:12px;margin:30px 0 0;padding:22px 0 8px;border-top:1px solid #e9e6e3}
+.archive-pagination .archive-page-summary{margin:0;color:#526078;font:400 13px/1.5 var(--body);text-align:center}
+.archive-pagination .archive-page-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+html body .archive-pagination button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 13px;border:1px solid #e6e3e0;border-radius:999px;background:#fff;color:#15243d;font:500 13px/1.25 var(--body);cursor:pointer}
+html body .archive-pagination button[aria-current=page]{border-color:#ed2024;background:#ed2024;color:#fff}
+html body .archive-pagination button:not(:disabled):not([aria-current=page]):hover{border-color:#ed2024;color:#ed2024;background:#fff4f4}
+html body .archive-pagination button:focus-visible{outline:2px solid #ed2024;outline-offset:2px}
+html body .archive-pagination button:disabled{opacity:.42;cursor:default}
+.archive-page-ellipsis{padding:0 3px;color:#526078}
+@media(max-width:560px){.archive-pagination .archive-page-controls{gap:5px}html body .archive-pagination button{min-width:40px;min-height:44px;padding:0 10px}.archive-pagination .archive-page-word{display:none}}
+
+/* The yellow guidance card never scrolls independently. Stick only when
+   the full card fits below the toolbar; short viewports use natural page flow. */
+html body .results-layout>.ae-guidance-rail{max-height:none!important;height:auto!important;overflow:visible!important;overscroll-behavior:auto}
+@media(min-width:851px){
+ html body .results-layout>.ae-guidance-rail:not(.ae-rail-fits){position:static!important;top:auto!important}
+ html body .results-layout>.ae-guidance-rail.ae-rail-fits{position:sticky}
+ html body .ae-guidance-card{min-height:0}
+}
+@media(min-width:851px) and (max-height:820px){
+ html body .ae-guidance-card{gap:12px;padding:18px 16px 20px}
+ html body .ae-guidance-intro h2{margin-bottom:7px;font-size:22px!important}
+ html body .ae-guidance-pills{margin-top:4px;gap:7px}
+ html body .ae-guidance-pills li{min-height:37px;padding-block:5px}
+ html body .ae-guidance-offer .ae-guidance-cta{min-height:45px}
+ html body .ae-ticket-slot{height:142px;margin-top:-12px}
+ html body .ae-savings-ticket{min-height:112px;padding:20px 12px 10px}
+ html body .ae-savings-ticket strong{font-size:43px;line-height:1.12}
+}
+
+/* Compact results toolbar: count on the left and a single segmented control on the right. */
+html body .archive-pagination{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 0;padding:12px 14px;background:#faf9f8;border:1px solid #e9e5e2;border-radius:18px}
+.archive-pagination .archive-page-summary{color:#526078;font-size:12px;text-align:left}
+.archive-pagination .archive-page-summary strong{color:#15243d;font-weight:600}
+.archive-pagination .archive-page-controls{display:flex;flex-wrap:nowrap;gap:3px;padding:4px;border:1px solid #e8e4e1;border-radius:12px;background:#fff}
+html body .archive-pagination button{min-width:40px;min-height:40px;border:0;border-radius:8px;padding:0 11px;background:transparent;font-size:12px}
+html body .archive-pagination button[aria-current=page]{background:#ed2024;color:#fff;box-shadow:0 2px 5px #ed202423}
+html body .archive-pagination button:disabled{opacity:.35}
+.archive-pagination .archive-page-position{display:none}
+@media(max-width:800px){html body .archive-pagination{justify-content:center;gap:10px}.archive-pagination .archive-page-summary{flex-basis:100%;text-align:center}}
+@media(max-width:560px){html body .archive-pagination button{min-width:40px;min-height:44px}.archive-pagination .archive-page-word{display:none}.archive-pagination.has-many-pages button:not(:first-child):not(:last-child):not([aria-current=page]),.archive-pagination.has-many-pages .archive-page-ellipsis{display:none}.archive-pagination.has-many-pages .archive-page-position{display:block;font:400 12px/1.4 var(--body);color:#526078}}
