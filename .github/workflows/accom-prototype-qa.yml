@@ -18,10 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
       - name: Check module syntax, build and tests
         run: |
-          node --check master/app.js
-          node --check master/data.js
+          for f in master/*.js master/assets/*.js; do node --check "$f"; done
           npm run verify-build
           npm test
 

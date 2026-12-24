@@ -65,6 +65,12 @@ components:
     rounded: "{rounded.pill}"
 ---
 
+> **Historical.** This document records the design-iteration history for
+> the original single-property prototype. The brand tokens below (colors,
+> fonts) remain accurate for the live site, but the page structure/routes
+> described further down predate the current multi-page production site —
+> see `ARCHITECTURE.md` at the repo root for what's live today.
+
 # Design System: Accom by Emlen — Property Detail
 
 ## Overview

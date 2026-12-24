@@ -1,5 +1,13 @@
 # Kingston listing QA (2026-12-03)
 
+> **Historical / fully superseded.** The 10 new property IDs this QA pass
+> introduced were merged into production: `kingston-qa-archive.html` and
+> `kingston-qa-property.html` are now 1-line redirects to
+> `listing-archive.html`/`property-listing.html`, and `tests/kingston-qa.test.mjs`
+> asserts its invariants directly against the real `listing-demo-data.js`/
+> `listing-archive.html`/`property-listing.html`, not a separate QA page.
+> See `ARCHITECTURE.md` at the repo root.
+
 Open `public/kingston-qa-archive.html` using the existing static server. It contains existing iQ Kingston plus 10 new property IDs. Each new card opens `kingston-qa-property.html?id=<id>`. These are internal-only, noindex, not bookable, and do not change the existing listing or archive. Melrose is a nearby London control; Arbury Court is New Malden.
 
 Research: source URL and dated advertised price per property; room options are partial, and unconfirmed values are null. Search vs detail pricing can disagree. No copied property imagery, offer guarantees, full contracts, or reviews. Gallery uses labelled placeholders. Synthetic test values are under `qa`, visibly marked and used by the QA archive only. The iQ card retains its original route and record. The QA view uses existing iQ stylesheet/head and header plus a simplified property layout; it is not a pixel-identical clone. 
